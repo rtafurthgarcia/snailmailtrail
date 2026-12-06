@@ -1,41 +1,106 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:snail_mail_trail/presentation/contacts_page.dart';
+import 'package:snail_mail_trail/presentation/mails_page.dart';
 
 void main() {
   runApp(const MainApp());
 }
 
-class MainApp extends StatelessWidget {
+enum NavigationItem { mailsItem, contactsItem }
+
+enum PopUpItem { importContactsItem, importDataItem, exportDataItem }
+
+class MainApp extends StatefulWidget {
   const MainApp({super.key});
 
   @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  var _selectedNavigationItem = NavigationItem.mailsItem;
+  PopUpItem? _selectedPopupItem;
+
+  @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
+    var actions = List<Widget>.empty(growable: true);
+    switch (_selectedNavigationItem) {
+      case NavigationItem.mailsItem:
+        actions = [
+          IconButton(
+            onPressed: () => {},
+            tooltip: "Register mail from a photo",
+            icon: Icon(Icons.add_a_photo),
+          ),
+          IconButton(
+            tooltip: "Register mail manually",
+            onPressed: () => {},
+            icon: Icon(Icons.library_add),
+          ),
+          IconButton(
+            onPressed: () => {},
+            tooltip: "Plan next mail",
+            icon: Icon(Icons.more_time),
+          ),
+          PopupMenuButton(
+            initialValue: _selectedPopupItem,
+            onSelected: (value) => {
+              setState(() {
+                _selectedPopupItem = value;
+              }),
+            },
+            itemBuilder: (BuildContext context) => <PopupMenuEntry<PopUpItem>>[
+              const PopupMenuItem<PopUpItem>(
+                value: PopUpItem.exportDataItem,
+                child: Text('Export data to a .json file'),
+              ),
+              const PopupMenuItem<PopUpItem>(
+                value: PopUpItem.importDataItem,
+                child: Text('Import data from a .json file'),
+              ),
+            ],
+          ),
+        ];
+      default:
+        actions = [
+          IconButton(
+            tooltip: "Add a new contact",
+            onPressed: () => {},
+            icon: Icon(Icons.library_add),
+          ),
+          PopupMenuButton(
+            initialValue: _selectedPopupItem,
+            onSelected: (value) => {
+              setState(() {
+                _selectedPopupItem = value;
+              }),
+            },
+            itemBuilder: (BuildContext context) => <PopupMenuEntry<PopUpItem>>[
+              const PopupMenuItem<PopUpItem>(
+                value: PopUpItem.importContactsItem,
+                child: Text('Import contacts'),
+              ),
+            ],
+          ),
+        ];
+    }
+
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
           title: const Text("Snail mail overview"),
-          actions: [
-            IconButton(
-              onPressed: () => {},
-              tooltip: "Register mail from a photo", 
-              icon: Icon(Icons.add_a_photo)), 
-            IconButton(
-              tooltip: "Register mail manually",
-              onPressed: () => {}, 
-              icon: Icon(Icons.library_add)),
-            IconButton(
-              onPressed: () => {}, 
-              tooltip: "Plan next mail",
-              icon: Icon(Icons.more_time))
-          ], 
+          actions: actions,
         ),
-        body: Center(child: Text('Hello World!')),
+        body: _selectedNavigationItem == NavigationItem.mailsItem ? MailsPage(key: Key("0")) : ContactsPage(key: Key("1"),),
         bottomNavigationBar: NavigationBar(
+          selectedIndex: _selectedNavigationItem.index,
+          onDestinationSelected: (int index) {
+            setState(() {
+              _selectedNavigationItem = NavigationItem.values[index];
+            });
+          },
           destinations: [
-            NavigationDestination(
-              icon: Icon(Icons.mail_sharp),
-              label: 'Mails',
-            ),
+            NavigationDestination(icon: Icon(Icons.mail_sharp), label: 'Mails'),
             NavigationDestination(
               icon: Icon(Icons.contact_mail_sharp),
               label: 'Contacts',
