@@ -86,28 +86,84 @@ class _MainAppState extends State<MainApp> {
     }
 
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text("Snail mail overview"),
-          actions: actions,
-        ),
-        body: _selectedNavigationItem == NavigationItem.mailsItem ? MailsPage(key: Key("0")) : ContactsPage(key: Key("1"),),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedNavigationItem.index,
-          onDestinationSelected: (int index) {
-            setState(() {
-              _selectedNavigationItem = NavigationItem.values[index];
-            });
-          },
-          destinations: [
-            NavigationDestination(icon: Icon(Icons.mail_sharp), label: 'Mails'),
-            NavigationDestination(
-              icon: Icon(Icons.contact_mail_sharp),
-              label: 'Contacts',
-            ),
-          ],
+      home: SafeArea(
+        child: Scaffold(
+          appBar: AppBar(
+            titleSpacing: 8.0,
+            title: _selectedNavigationItem == NavigationItem.mailsItem
+                ? null
+                : ContactsSearchBar(),
+            actions: actions,
+          ),
+          body: _selectedNavigationItem == NavigationItem.mailsItem
+              ? MailsPage(key: Key("0"))
+              : ContactsPage(key: Key("1")),
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: _selectedNavigationItem.index,
+            onDestinationSelected: (int index) {
+              setState(() {
+                _selectedNavigationItem = NavigationItem.values[index];
+              });
+            },
+            destinations: [
+              NavigationDestination(icon: Icon(Icons.mail_sharp), label: 'Mails'),
+              NavigationDestination(
+                icon: Icon(Icons.contact_mail_sharp),
+                label: 'Contacts',
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+class ContactsSearchBar extends StatefulWidget {
+  const new({super.key});
+
+  @override
+  State<ContactsSearchBar> createState() => _ContactsSearchBarState();
+}
+
+class _ContactsSearchBarState extends State<ContactsSearchBar> {
+  @override
+  Widget build(BuildContext context) {
+    return SearchAnchor(
+      builder: (BuildContext context, SearchController controller) {
+        return Container(
+          margin: EdgeInsets.only(top: 8, bottom: 8),
+          child: SearchBar(
+            controller: controller,
+            elevation: const WidgetStatePropertyAll<double>(0),
+            padding: const WidgetStatePropertyAll<EdgeInsets>(
+              EdgeInsets.symmetric(horizontal: 16.0),
+            ),
+            onTap: () {
+              controller.openView();
+            },
+            onChanged: (_) {
+              controller.openView();
+            },
+            leading: Row(
+              children: [const Icon(Icons.search), const Text("Search contacts")],
+            ),
+          ),
+        );
+      },
+      suggestionsBuilder: (BuildContext context, SearchController controller) {
+        return List<ListTile>.generate(5, (int index) {
+          final String item = 'item $index';
+          return ListTile(
+            title: Text(item),
+            onTap: () {
+              setState(() {
+                controller.closeView(item);
+              });
+            },
+          );
+        });
+      },
     );
   }
 }
