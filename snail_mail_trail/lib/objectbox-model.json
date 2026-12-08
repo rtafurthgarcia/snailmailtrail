@@ -1,0 +1,366 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:1095970300245143054",
+      "lastPropertyId": "7:9022992951816968197",
+      "name": "Address",
+      "properties": [
+        {
+          "id": "1:4440364619189834209",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:4058317987740490871",
+          "name": "line",
+          "type": 9
+        },
+        {
+          "id": "3:2671930495926495820",
+          "name": "lineOptional",
+          "type": 9
+        },
+        {
+          "id": "4:6727232744427413809",
+          "name": "zipCode",
+          "type": 9
+        },
+        {
+          "id": "5:5173724597611554724",
+          "name": "city",
+          "type": 9
+        },
+        {
+          "id": "6:5743637363984731339",
+          "name": "stateProvinceCanton",
+          "type": 9
+        },
+        {
+          "id": "7:9022992951816968197",
+          "name": "country",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "3:1545507151524121790",
+      "lastPropertyId": "8:2000143398357029545",
+      "name": "Mail",
+      "properties": [
+        {
+          "id": "1:5265099020531320899",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:3905949934800048473",
+          "name": "object",
+          "indexId": "3:2393024945145354625",
+          "type": 9,
+          "flags": 2048
+        },
+        {
+          "id": "3:223463546368457217",
+          "name": "body",
+          "indexId": "4:6238365026031872305",
+          "type": 9,
+          "flags": 2048
+        },
+        {
+          "id": "4:3298199938139085005",
+          "name": "receivedOrSentAt",
+          "type": 10
+        },
+        {
+          "id": "5:1317383359979862066",
+          "name": "cost",
+          "type": 8,
+          "flags": 8192
+        },
+        {
+          "id": "6:8727966093514882658",
+          "name": "typeId",
+          "indexId": "5:7549625513148753605",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "MailType"
+        },
+        {
+          "id": "7:5911216586277197199",
+          "name": "senderId",
+          "indexId": "6:4246141292600747496",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "AddressOfContact"
+        },
+        {
+          "id": "8:2000143398357029545",
+          "name": "receiverId",
+          "indexId": "7:8866490048600930272",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "AddressOfContact"
+        }
+      ],
+      "relations": [
+        {
+          "id": "1:2823645013109464434",
+          "name": "tags",
+          "targetId": "8:4882241858115050015"
+        }
+      ]
+    },
+    {
+      "id": "4:601498573946769718",
+      "lastPropertyId": "2:1751699142297550715",
+      "name": "MailType",
+      "properties": [
+        {
+          "id": "1:2296170270993351031",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:1751699142297550715",
+          "name": "name",
+          "indexId": "8:8797056546473518613",
+          "type": 9,
+          "flags": 2080
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "6:7581869606834904958",
+      "lastPropertyId": "9:8065922955899168095",
+      "name": "Photo",
+      "properties": [
+        {
+          "id": "1:7168698703825096750",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:2246590526500039254",
+          "name": "pageNumber",
+          "type": 6
+        },
+        {
+          "id": "3:2704946486431902052",
+          "name": "addedOn",
+          "type": 10
+        },
+        {
+          "id": "4:6563139294102745447",
+          "name": "uri",
+          "type": 9
+        },
+        {
+          "id": "5:8744323651811308137",
+          "name": "parsedContent",
+          "type": 9
+        },
+        {
+          "id": "6:5170232774224027400",
+          "name": "metadata",
+          "type": 9
+        },
+        {
+          "id": "7:8757167005213901154",
+          "name": "ocrEngine",
+          "type": 9
+        },
+        {
+          "id": "8:5374248978799027209",
+          "name": "fromMailId",
+          "indexId": "12:3777887326592865144",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Mail"
+        },
+        {
+          "id": "9:8065922955899168095",
+          "name": "typeId",
+          "indexId": "13:5413826143705121353",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "PhotoType"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "7:1457368276658059692",
+      "lastPropertyId": "2:3987024077890403861",
+      "name": "PhotoType",
+      "properties": [
+        {
+          "id": "1:6141484937226744593",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:3987024077890403861",
+          "name": "name",
+          "indexId": "14:2080133472917998295",
+          "type": 9,
+          "flags": 2080
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "8:4882241858115050015",
+      "lastPropertyId": "2:8986499571395235769",
+      "name": "Tag",
+      "properties": [
+        {
+          "id": "1:7563849920597555120",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:8986499571395235769",
+          "name": "value",
+          "indexId": "15:5682609929204511425",
+          "type": 9,
+          "flags": 2080
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "9:7234311178138439813",
+      "lastPropertyId": "6:8237545401621717910",
+      "name": "AddressOfContact",
+      "properties": [
+        {
+          "id": "1:185816456575454378",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:679683999566162653",
+          "name": "contactId",
+          "indexId": "16:5051707120679067101",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Contact"
+        },
+        {
+          "id": "3:3422337593990233298",
+          "name": "addressId",
+          "indexId": "17:4189351252871537869",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Address"
+        },
+        {
+          "id": "4:3135231751325366967",
+          "name": "latest",
+          "type": 1
+        },
+        {
+          "id": "5:7462895783602815116",
+          "name": "since",
+          "type": 10
+        },
+        {
+          "id": "6:8237545401621717910",
+          "name": "until",
+          "type": 10
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "10:8058862836551634477",
+      "lastPropertyId": "6:73212178413171051",
+      "name": "Contact",
+      "properties": [
+        {
+          "id": "1:1033746015270225522",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:3674910265668417935",
+          "name": "fullName",
+          "indexId": "18:8238918783676286641",
+          "type": 9,
+          "flags": 2048
+        },
+        {
+          "id": "3:6951157732010144322",
+          "name": "middleName",
+          "indexId": "19:1259640022987267021",
+          "type": 9,
+          "flags": 2048
+        },
+        {
+          "id": "4:7761469630441720389",
+          "name": "lastName",
+          "indexId": "20:7334955107017260623",
+          "type": 9,
+          "flags": 2048
+        },
+        {
+          "id": "5:1761052796790368326",
+          "name": "dateOfBirth",
+          "type": 10
+        },
+        {
+          "id": "6:73212178413171051",
+          "name": "isMe",
+          "type": 1
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "10:8058862836551634477",
+  "lastIndexId": "20:7334955107017260623",
+  "lastRelationId": "1:2823645013109464434",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [
+    2965039450944456073,
+    985874910678950121
+  ],
+  "retiredIndexUids": [
+    1082719820731631889,
+    2369596501662907200,
+    1552401689963420434,
+    5339829827579910949,
+    6248116571865651427
+  ],
+  "retiredPropertyUids": [
+    1365906480125344869,
+    8717087591687739630,
+    265532354364227266,
+    8841373995283778754,
+    1743052579895541190,
+    5964936419136322362,
+    3823796793575257233,
+    1059492478396411699,
+    9020530270817079206,
+    5288996437764950365,
+    5183540879446496260,
+    484915734645688165
+  ],
+  "retiredRelationUids": [],
+  "version": 1
+}

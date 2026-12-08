@@ -1,8 +1,15 @@
+import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/presentation/contacts_page.dart';
 import 'package:snail_mail_trail/presentation/mails_page.dart';
 
+final GetIt locator = GetIt.instance;
+
 void main() {
+  // This is required so ObjectBox can get the application directory
+  // to store the database in.
+  WidgetsFlutterBinding.ensureInitialized();
+
   runApp(const MainApp());
 }
 
@@ -11,6 +18,7 @@ enum NavigationItem { mailsItem, contactsItem }
 enum PopUpItem { importContactsItem, importDataItem, exportDataItem }
 
 class MainApp extends StatefulWidget {
+
   const MainApp({super.key});
 
   @override
