@@ -360,7 +360,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(10, 8058862836551634477),
     name: 'Contact',
-    lastPropertyId: const obx_int.IdUid(6, 73212178413171051),
+    lastPropertyId: const obx_int.IdUid(7, 1543271070059787739),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -368,13 +368,6 @@ final _entities = <obx_int.ModelEntity>[
         name: 'id',
         type: 6,
         flags: 1,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 3674910265668417935),
-        name: 'fullName',
-        type: 9,
-        flags: 2048,
-        indexId: const obx_int.IdUid(18, 8238918783676286641),
       ),
       obx_int.ModelProperty(
         id: const obx_int.IdUid(3, 6951157732010144322),
@@ -401,6 +394,13 @@ final _entities = <obx_int.ModelEntity>[
         name: 'isMe',
         type: 1,
         flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(7, 1543271070059787739),
+        name: 'firstName',
+        type: 9,
+        flags: 2048,
+        indexId: const obx_int.IdUid(21, 2281616963250861899),
       ),
     ],
     relations: <obx_int.ModelRelation>[],
@@ -448,7 +448,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
     lastEntityId: const obx_int.IdUid(10, 8058862836551634477),
-    lastIndexId: const obx_int.IdUid(20, 7334955107017260623),
+    lastIndexId: const obx_int.IdUid(21, 2281616963250861899),
     lastRelationId: const obx_int.IdUid(1, 2823645013109464434),
     lastSequenceId: const obx_int.IdUid(0, 0),
     retiredEntityUids: const [2965039450944456073, 985874910678950121],
@@ -458,6 +458,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       1552401689963420434,
       5339829827579910949,
       6248116571865651427,
+      8238918783676286641,
     ],
     retiredPropertyUids: const [
       1365906480125344869,
@@ -472,6 +473,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       5288996437764950365,
       5183540879446496260,
       484915734645688165,
+      3674910265668417935,
     ],
     retiredRelationUids: const [],
     modelVersion: 5,
@@ -909,22 +911,22 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (Contact object, fb.Builder fbb) {
-        final fullNameOffset = object.fullName == null
-            ? null
-            : fbb.writeString(object.fullName!);
         final middleNameOffset = object.middleName == null
             ? null
             : fbb.writeString(object.middleName!);
         final lastNameOffset = object.lastName == null
             ? null
             : fbb.writeString(object.lastName!);
-        fbb.startTable(7);
+        final firstNameOffset = object.firstName == null
+            ? null
+            : fbb.writeString(object.firstName!);
+        fbb.startTable(8);
         fbb.addInt64(0, object.id);
-        fbb.addOffset(1, fullNameOffset);
         fbb.addOffset(2, middleNameOffset);
         fbb.addOffset(3, lastNameOffset);
         fbb.addInt64(4, object.dateOfBirth?.millisecondsSinceEpoch);
         fbb.addBool(5, object.isMe);
+        fbb.addOffset(6, firstNameOffset);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -938,8 +940,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
         );
         final object = Contact()
           ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
-          ..fullName = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 6)
           ..middleName = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 8)
           ..lastName = const fb.StringReader(asciiOptimization: true)
@@ -952,7 +952,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
             rootOffset,
             14,
             false,
-          );
+          )
+          ..firstName = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 16);
 
         return object;
       },
@@ -1170,28 +1172,28 @@ class Contact_ {
     _entities[7].properties[0],
   );
 
-  /// See [Contact.fullName].
-  static final fullName = obx.QueryStringProperty<Contact>(
-    _entities[7].properties[1],
-  );
-
   /// See [Contact.middleName].
   static final middleName = obx.QueryStringProperty<Contact>(
-    _entities[7].properties[2],
+    _entities[7].properties[1],
   );
 
   /// See [Contact.lastName].
   static final lastName = obx.QueryStringProperty<Contact>(
-    _entities[7].properties[3],
+    _entities[7].properties[2],
   );
 
   /// See [Contact.dateOfBirth].
   static final dateOfBirth = obx.QueryDateProperty<Contact>(
-    _entities[7].properties[4],
+    _entities[7].properties[3],
   );
 
   /// See [Contact.isMe].
   static final isMe = obx.QueryBooleanProperty<Contact>(
+    _entities[7].properties[4],
+  );
+
+  /// See [Contact.firstName].
+  static final firstName = obx.QueryStringProperty<Contact>(
     _entities[7].properties[5],
   );
 }

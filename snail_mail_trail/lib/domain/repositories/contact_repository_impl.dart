@@ -1,7 +1,21 @@
 import 'package:snail_mail_trail/data/models.dart';
+import 'package:snail_mail_trail/domain/services/database_service.dart';
 import 'package:snail_mail_trail/domain/repositories/contact_repository.dart';
+import 'package:snail_mail_trail/objectbox.g.dart';
 
-class ContactRepositoryImpl extends ContactRepository {
+class ContactRepositoryImpl implements ContactRepository {
+  final DatabaseService _database;
+  late final Box<Contact> _contactBox;
+  final List<Contact> displayedContacts = List.empty(growable: true); 
+
+  ContactRepositoryImpl(this._database) {
+    if (_database.store == null) {
+      throw ObjectBoxException("Data store not initialised!");
+    }
+
+    _contactBox = _database.store!.box<Contact>();
+  }
+
   @override
   Future<void> deleteAddressOfContact(int id, Contact originalContact) {
     // TODO: implement deleteAddressOfContact
@@ -15,9 +29,11 @@ class ContactRepositoryImpl extends ContactRepository {
   }
 
   @override
-  Future<List<Contact>> getContacts() {
-    // TODO: implement getContacts
-    throw UnimplementedError();
+  Future<List<Contact>> getContacts({int offset = 0, int limit = 20}) async {    
+    final query = _contactBox.query().build()
+      ..offset = offset
+      ..limit = limit;
+    return query.find();
   }
 
   @override

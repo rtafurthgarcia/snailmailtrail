@@ -1,14 +1,13 @@
-import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:snail_mail_trail/dependencies.dart';
 import 'package:snail_mail_trail/presentation/contacts_page.dart';
 import 'package:snail_mail_trail/presentation/mails_page.dart';
 
-final GetIt locator = GetIt.instance;
-
-void main() {
+void main() async {
   // This is required so ObjectBox can get the application directory
   // to store the database in.
   WidgetsFlutterBinding.ensureInitialized();
+  setupDependencies();
 
   runApp(const MainApp());
 }
@@ -104,8 +103,8 @@ class _MainAppState extends State<MainApp> {
             actions: actions,
           ),
           body: _selectedNavigationItem == NavigationItem.mailsItem
-              ? MailsPage(key: Key("0"))
-              : ContactsPage(key: Key("1")),
+              ? MailsPage()
+              : ContactsPage(),
           bottomNavigationBar: NavigationBar(
             selectedIndex: _selectedNavigationItem.index,
             onDestinationSelected: (int index) {
@@ -114,10 +113,11 @@ class _MainAppState extends State<MainApp> {
               });
             },
             destinations: [
-              NavigationDestination(icon: Icon(Icons.mail_sharp), label: 'Mails'),
+              NavigationDestination(icon: Icon(Icons.mail_sharp), label: 'Mails', key: Key("NVMails"),),
               NavigationDestination(
                 icon: Icon(Icons.contact_mail_sharp),
                 label: 'Contacts',
+                key: Key("NVContacts")
               ),
             ],
           ),

@@ -86,7 +86,7 @@ class Contact {
   int id = 0;
 
   @Index()
-  String? fullName;
+  String? firstName;
 
   @Index()
   String? middleName;
