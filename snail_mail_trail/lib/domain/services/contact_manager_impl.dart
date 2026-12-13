@@ -9,10 +9,8 @@ class ContactManagerImpl implements ContactManager {
   ContactManagerImpl(this._repository);
 
   @override
-  late final loadContactsCommand = Command.createAsync<int, List<Contact>>((
-    offset,
-  ) async {
-    return await this._repository.getContacts(offset: offset);
-  }, initialValue: List<Contact>.empty());
-
+  late final loadContactsCommand = Command.createAsyncNoParam<List<Contact>>(
+    () async => await _repository.getContacts(),
+    initialValue: List<Contact>.empty(),
+  );
 }

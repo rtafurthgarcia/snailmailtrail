@@ -1,29 +1,48 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:snail_mail_trail/domain/repositories/contact_repository.dart';
 import 'package:snail_mail_trail/domain/services/contact_manager.dart';
 import 'package:watch_it/watch_it.dart';
 
-class ContactsPage extends WatchingStatefulWidget {
+class ContactsPage extends WatchingWidget {
   const ContactsPage({super.key});
 
   @override
-  State<ContactsPage> createState() => _ContactsPageState();
-}
-
-class _ContactsPageState extends State<ContactsPage> {
-
-  @override
-  void initState() {
-    super.initState();
-    di.get<ContactManager>().loadContactsCommand.run();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final contacts = watchValue((ContactManager m) => m.loadContactsCommand);
-    final isLoading = watchValue(
-      (ContactManager m) => m.loadContactsCommand.isRunning,
+    callOnce((_) {
+      di<ContactManager>().loadContactsCommand.run();
+    });
+
+    
+    // Use registerHandler to handle command errors
+    // Shows error dialog or snackbar when command fails
+    registerHandler(
+      select: (ContactManager m) => m.loadContactsCommand.errors,
+      handler: (context, error, _) {
+        // Show error dialog
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Error'),
+            content: Text(error.toString()),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('OK'),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  di<ContactManager>().loadContactsCommand.run();
+                },
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        );
+      },
     );
+
+    final contacts = watchValue((ContactManager m) => m.loadContactsCommand);
+    final isLoading = watchValue((ContactManager m) => m.loadContactsCommand.isRunning);
 
     if (! isLoading) {
       return ListView.separated(
@@ -31,6 +50,7 @@ class _ContactsPageState extends State<ContactsPage> {
         itemCount: contacts.length,
         itemBuilder: (BuildContext context, int index) {
           return Card.filled(
+            key: Key("c${contacts[index].id}"),
             child: ListTile(
               leading: Icon(Icons.person),
               title: Text(

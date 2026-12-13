@@ -11,12 +11,10 @@ import 'package:watch_it/watch_it.dart';
 class MockContactRepository extends Mock implements ContactRepository {}
 
 void main() {
- 
   testWidgets(
     "Test whether the contacts are displayed correctly on the contacts page",
     (tester) async {
       // Arrange
-      //di.pushNewScope(); // Create test scope
       final mockRepository = MockContactRepository();
       // when getContacts() get called, will run the stub
       when(() => mockRepository.getContacts()).thenAnswer(
@@ -52,19 +50,12 @@ void main() {
       // Act
       await tester.pumpWidget(const MainApp());
       await tester.tap(find.byKey(Key("NVContacts")));
-      //await tester.pump();
-      //await tester.ensureVisible(find.byKey(Key("NVContacts")));
-      //final listFinder = find.byType(Scrollable);
-      //final itemFinder = find.text("Rosa");
-      //await tester.scrollUntilVisible(itemFinder, 500.0, scrollable: listFinder);
-      //await tester.pump();
-      //await tester.idle();
+      await tester.ensureVisible(find.byKey(Key("NVContacts")));
+      await tester.pumpAndSettle();
 
       // Assert
-      //expect(find.byElementType(CircularProgressIndicator), findsOne);
-      //expect(find.byElementType(NavigationDestination), findsAtLeastNWidgets(2));
-      //expect(find.byElementType(Card), findsAtLeastNWidgets(3));
-      //expect(find.text('Karl', findRichText: true).hitTestable(), findsOneWidget);
+      expect(find.byKey(Key("c2")).hitTestable(), findsOne);
+      expect(find.bySubtype<Card>(), findsNWidgets(3));
     },
   );
 
