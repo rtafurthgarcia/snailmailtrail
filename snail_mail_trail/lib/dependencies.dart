@@ -1,5 +1,4 @@
 
-import 'package:get_it/get_it.dart';
 import 'package:snail_mail_trail/domain/services/contact_manager.dart';
 import 'package:snail_mail_trail/domain/services/contact_manager_impl.dart';
 import 'package:snail_mail_trail/domain/services/database_service.dart';

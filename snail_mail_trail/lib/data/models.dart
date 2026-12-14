@@ -14,7 +14,6 @@ class Mail {
   @Property(type: PropertyType.date)
   DateTime? receivedOrSentAt;
 
-  @Property(signed: false)
   double? cost;
 
   final type = ToOne<MailType>();

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/dependencies.dart';
 import 'package:snail_mail_trail/presentation/contacts_page.dart';
 import 'package:snail_mail_trail/presentation/mails_page.dart';
+import 'package:watch_it/watch_it.dart';
 
 void main() async {
   // This is required so ObjectBox can get the application directory
@@ -9,15 +10,14 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   setupDependencies();
 
-  runApp(const MainApp());
+  runApp(MaterialApp(home: const MainApp()));
 }
 
 enum NavigationItem { mailsItem, contactsItem }
 
 enum PopUpItem { importContactsItem, importDataItem, exportDataItem }
 
-class MainApp extends StatefulWidget {
-
+class MainApp extends WatchingStatefulWidget {
   const MainApp({super.key});
 
   @override
@@ -92,38 +92,71 @@ class _MainAppState extends State<MainApp> {
         ];
     }
 
-    return MaterialApp(
-      home: SafeArea(
-        child: Scaffold(
-          appBar: AppBar(
-            titleSpacing: 8.0,
-            title: _selectedNavigationItem == NavigationItem.mailsItem
-                ? null
-                : ContactsSearchBar(),
-            actions: actions,
-          ),
-          body: _selectedNavigationItem == NavigationItem.mailsItem
-              ? MailsPage()
-              : ContactsPage(),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _selectedNavigationItem.index,
-            onDestinationSelected: (int index) {
-              setState(() {
-                _selectedNavigationItem = NavigationItem.values[index];
-              });
-            },
-            destinations: [
-              NavigationDestination(icon: Icon(Icons.mail_sharp), label: 'Mails', key: Key("NVMails"),),
-              NavigationDestination(
-                icon: Icon(Icons.contact_mail_sharp),
-                label: 'Contacts',
-                key: Key("NVContacts")
-              ),
-            ],
-          ),
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(
+          titleSpacing: 8.0,
+          title: _selectedNavigationItem == NavigationItem.mailsItem
+              ? null
+              : ContactsSearchBar(),
+          actions: actions,
+        ),
+        body: buildBody(context),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _selectedNavigationItem.index,
+          onDestinationSelected: (int index) {
+            setState(() {
+              _selectedNavigationItem = NavigationItem.values[index];
+            });
+          },
+          destinations: [
+            NavigationDestination(
+              icon: Icon(Icons.mail_sharp),
+              label: 'Mails',
+              key: Key("NVMails"),
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.contact_mail_sharp),
+              label: 'Contacts',
+              key: Key("NVContacts"),
+            ),
+          ],
         ),
       ),
     );
+  }
+
+  Widget buildBody(BuildContext context) {
+    final ready = allReady(
+      timeout: Duration(
+        seconds: 5,
+      ), // its a locally running db so even 5 seconds is too much
+      onError: (_, error) {
+        // Handle timeout or initialization errors
+        // Without onError, exceptions would be thrown!
+        showDialog(
+          context: context,
+          builder: (BuildContext c) => AlertDialog(
+            title: const Text('Error'),
+            content: Text(error.toString()),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(c).pop(),
+                child: const Text('OK'),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    if (!ready) {
+      return Center(child: CircularProgressIndicator());
+    }
+
+    return _selectedNavigationItem == NavigationItem.mailsItem
+        ? MailsPage()
+        : ContactsPage();
   }
 }
 
@@ -154,7 +187,10 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
               controller.openView();
             },
             leading: Row(
-              children: [const Icon(Icons.search), const Text("Search contacts")],
+              children: [
+                const Icon(Icons.search),
+                const Text("Search contacts"),
+              ],
             ),
           ),
         );
