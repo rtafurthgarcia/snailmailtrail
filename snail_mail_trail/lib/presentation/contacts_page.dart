@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:snail_mail_trail/domain/services/contact_manager.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
 import 'package:watch_it/watch_it.dart';
 
 class ContactsPage extends WatchingWidget {
@@ -8,14 +8,14 @@ class ContactsPage extends WatchingWidget {
   @override
   Widget build(BuildContext context) {
     callOnce((_) {
-      di<ContactManager>().loadContactsCommand.run();
+      di<ContactsManager>().loadContactsCommand.run();
     });
 
     
     // Use registerHandler to handle command errors
     // Shows error dialog or snackbar when command fails
     registerHandler(
-      select: (ContactManager m) => m.loadContactsCommand.errors,
+      select: (ContactsManager m) => m.loadContactsCommand.errors,
       handler: (context, error, _) {
         // Show error dialog
         showDialog(
@@ -31,7 +31,7 @@ class ContactsPage extends WatchingWidget {
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop();
-                  di<ContactManager>().loadContactsCommand.run();
+                  di<ContactsManager>().loadContactsCommand.run();
                 },
                 child: const Text('Retry'),
               ),
@@ -41,8 +41,8 @@ class ContactsPage extends WatchingWidget {
       },
     );
 
-    final contacts = watchValue((ContactManager m) => m.loadContactsCommand);
-    final isLoading = watchValue((ContactManager m) => m.loadContactsCommand.isRunning);
+    final contacts = watchValue((ContactsManager m) => m.loadContactsCommand);
+    final isLoading = watchValue((ContactsManager m) => m.loadContactsCommand.isRunning);
 
     if (! isLoading) {
       return ListView.separated(

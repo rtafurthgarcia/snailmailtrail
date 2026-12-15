@@ -1,14 +1,14 @@
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/services/database_service.dart';
-import 'package:snail_mail_trail/domain/repositories/contact_repository.dart';
+import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
 import 'package:snail_mail_trail/objectbox.g.dart';
 
-class ContactRepositoryImpl implements ContactRepository {
+class ContactsRepositoryImpl implements ContactsRepository {
   final DatabaseService _database;
   late final Box<Contact> _contactBox;
   final List<Contact> displayedContacts = List.empty(growable: true); 
 
-  ContactRepositoryImpl(this._database) {
+  ContactsRepositoryImpl(this._database) {
     if (_database.store == null) {
       throw ObjectBoxException("Data store not initialised!");
     }
@@ -64,5 +64,24 @@ class ContactRepositoryImpl implements ContactRepository {
   Future<void> updateAddressOfContact(Address updatedAddress, Contact originalContact) {
     // TODO: implement updateAddressOfContact
     throw UnimplementedError();
+  }
+
+  @override
+  Future<Contact> getContact(int id) {
+    final contact = _contactBox.get(id);
+    if (contact == null) {
+      throw Exception("Contact with id $id not found");
+    }
+    return Future.value(contact);
+  }
+
+  @override
+  Future<void> updateContact(Contact updatedContact){
+    final contact = _contactBox.get(updatedContact.id);
+    if (contact == null) {
+      throw Exception("Contact with id ${updatedContact.id} not found");
+    }
+    _contactBox.put(updatedContact);
+    return Future.value();
   }
 }

@@ -2,13 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:snail_mail_trail/data/models.dart';
-import 'package:snail_mail_trail/domain/repositories/contact_repository.dart';
-import 'package:snail_mail_trail/domain/services/contact_manager.dart';
-import 'package:snail_mail_trail/domain/services/contact_manager_impl.dart';
+import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_manager_impl.dart';
 import 'package:snail_mail_trail/main.dart';
 import 'package:watch_it/watch_it.dart';
 
-class MockContactRepository extends Mock implements ContactRepository {}
+class MockContactRepository extends Mock implements ContactsRepository {}
 
 void main() {
   testWidgets(
@@ -40,11 +40,11 @@ void main() {
         ),
       );
 
-      di.registerSingleton<ContactRepository>(
+      di.registerSingleton<ContactsRepository>(
         mockRepository,
       ); // Shadow with mock
-      di.registerSingleton<ContactManager>(
-        ContactManagerImpl(di.get<ContactRepository>())
+      di.registerSingleton<ContactsManager>(
+        ContactsManagerImpl(di.get<ContactsRepository>())
       );
 
       // Act

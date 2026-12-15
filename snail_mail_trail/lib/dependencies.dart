@@ -1,10 +1,10 @@
 
-import 'package:snail_mail_trail/domain/services/contact_manager.dart';
-import 'package:snail_mail_trail/domain/services/contact_manager_impl.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_manager_impl.dart';
 import 'package:snail_mail_trail/domain/services/database_service.dart';
 import 'package:snail_mail_trail/domain/services/database_service_impl.dart';
-import 'package:snail_mail_trail/domain/repositories/contact_repository.dart';
-import 'package:snail_mail_trail/domain/repositories/contact_repository_impl.dart';
+import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
+import 'package:snail_mail_trail/domain/repositories/contacts_repository_impl.dart';
 import 'package:watch_it/watch_it.dart';
 
 final GetIt locator = GetIt.instance;
@@ -15,6 +15,6 @@ Future<void> setupDependencies() async {
     await db.initStore();
     return db;
   });
-  di.registerSingletonWithDependencies<ContactRepository>(() => ContactRepositoryImpl(di.get()), dependsOn: [DatabaseService]);
-  di.registerSingletonWithDependencies<ContactManager>(() => ContactManagerImpl(di.get()), dependsOn: [ContactRepository]);
+  di.registerSingletonWithDependencies<ContactsRepository>(() => ContactsRepositoryImpl(di.get()), dependsOn: [DatabaseService]);
+  di.registerSingletonWithDependencies<ContactsManager>(() => ContactsManagerImpl(di.get()), dependsOn: [ContactsRepository]);
 }

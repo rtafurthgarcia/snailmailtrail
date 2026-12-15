@@ -104,7 +104,8 @@ class Address {
   int id = 0;
 
   String? line;
-  String? lineOptional; 
+  String? lineOptional1;
+  String? lineOptional2; 
   String? zipCode;
   String? city;
   String? stateProvinceCanton;
@@ -118,10 +119,6 @@ class AddressOfContact {
 
   final contact = ToOne<Contact>();
   final address = ToOne<Address>();
-  bool latest = true;
-
-  @Property(type: PropertyType.date)
-  DateTime? since;
-  @Property(type: PropertyType.date)
-  DateTime? until;
+  String? label;
+  bool preferred = true;
 }

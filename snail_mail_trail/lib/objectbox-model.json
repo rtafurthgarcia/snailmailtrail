@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:3069052066041942559",
-      "lastPropertyId": "7:3691564756140614387",
+      "lastPropertyId": "9:8920833778109164474",
       "name": "Address",
       "properties": [
         {
@@ -17,11 +17,6 @@
         {
           "id": "2:4421747882556010806",
           "name": "line",
-          "type": 9
-        },
-        {
-          "id": "3:2310023481161275915",
-          "name": "lineOptional",
           "type": 9
         },
         {
@@ -43,13 +38,23 @@
           "id": "7:3691564756140614387",
           "name": "country",
           "type": 9
+        },
+        {
+          "id": "8:509501212031623349",
+          "name": "lineOptional1",
+          "type": 9
+        },
+        {
+          "id": "9:8920833778109164474",
+          "name": "lineOptional2",
+          "type": 9
         }
       ],
       "relations": []
     },
     {
       "id": "2:3409051809620794368",
-      "lastPropertyId": "6:4780709547572345931",
+      "lastPropertyId": "8:114402335740227220",
       "name": "AddressOfContact",
       "properties": [
         {
@@ -75,19 +80,14 @@
           "relationTarget": "Address"
         },
         {
-          "id": "4:6747066721775531293",
-          "name": "latest",
+          "id": "7:3315099393489145911",
+          "name": "label",
+          "type": 9
+        },
+        {
+          "id": "8:114402335740227220",
+          "name": "preferred",
           "type": 1
-        },
-        {
-          "id": "5:1914293983505831373",
-          "name": "since",
-          "type": 10
-        },
-        {
-          "id": "6:4780709547572345931",
-          "name": "until",
-          "type": 10
         }
       ],
       "relations": []
@@ -337,7 +337,12 @@
   "modelVersionParserMinimum": 5,
   "retiredEntityUids": [],
   "retiredIndexUids": [],
-  "retiredPropertyUids": [],
+  "retiredPropertyUids": [
+    2310023481161275915,
+    6747066721775531293,
+    1914293983505831373,
+    4780709547572345931
+  ],
   "retiredRelationUids": [],
   "version": 1
 }

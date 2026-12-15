@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/dependencies.dart';
+import 'package:snail_mail_trail/presentation/contact_page.dart';
 import 'package:snail_mail_trail/presentation/contacts_page.dart';
 import 'package:snail_mail_trail/presentation/mails_page.dart';
 import 'package:watch_it/watch_it.dart';
@@ -72,7 +73,13 @@ class _MainAppState extends State<MainApp> {
         actions = [
           IconButton(
             tooltip: "Add a new contact",
-            onPressed: () => {},
+            onPressed: () => {
+              Navigator.of( context).push(
+                MaterialPageRoute(
+                  builder: (context) => ContactPage(),
+                ),
+              )
+            },
             icon: Icon(Icons.library_add),
           ),
           PopupMenuButton(

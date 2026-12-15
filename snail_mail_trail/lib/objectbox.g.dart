@@ -22,7 +22,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 3069052066041942559),
     name: 'Address',
-    lastPropertyId: const obx_int.IdUid(7, 3691564756140614387),
+    lastPropertyId: const obx_int.IdUid(9, 8920833778109164474),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -34,12 +34,6 @@ final _entities = <obx_int.ModelEntity>[
       obx_int.ModelProperty(
         id: const obx_int.IdUid(2, 4421747882556010806),
         name: 'line',
-        type: 9,
-        flags: 0,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 2310023481161275915),
-        name: 'lineOptional',
         type: 9,
         flags: 0,
       ),
@@ -67,6 +61,18 @@ final _entities = <obx_int.ModelEntity>[
         type: 9,
         flags: 0,
       ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(8, 509501212031623349),
+        name: 'lineOptional1',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(9, 8920833778109164474),
+        name: 'lineOptional2',
+        type: 9,
+        flags: 0,
+      ),
     ],
     relations: <obx_int.ModelRelation>[],
     backlinks: <obx_int.ModelBacklink>[],
@@ -74,7 +80,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(2, 3409051809620794368),
     name: 'AddressOfContact',
-    lastPropertyId: const obx_int.IdUid(6, 4780709547572345931),
+    lastPropertyId: const obx_int.IdUid(8, 114402335740227220),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -102,21 +108,15 @@ final _entities = <obx_int.ModelEntity>[
         relationTarget: 'Address',
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(4, 6747066721775531293),
-        name: 'latest',
+        id: const obx_int.IdUid(7, 3315099393489145911),
+        name: 'label',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(8, 114402335740227220),
+        name: 'preferred',
         type: 1,
-        flags: 0,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(5, 1914293983505831373),
-        name: 'since',
-        type: 10,
-        flags: 0,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(6, 4780709547572345931),
-        name: 'until',
-        type: 10,
         flags: 0,
       ),
     ],
@@ -453,7 +453,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
     lastSequenceId: const obx_int.IdUid(0, 0),
     retiredEntityUids: const [],
     retiredIndexUids: const [],
-    retiredPropertyUids: const [],
+    retiredPropertyUids: const [
+      2310023481161275915,
+      6747066721775531293,
+      1914293983505831373,
+      4780709547572345931,
+    ],
     retiredRelationUids: const [],
     modelVersion: 5,
     modelVersionParserMinimum: 5,
@@ -473,9 +478,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final lineOffset = object.line == null
             ? null
             : fbb.writeString(object.line!);
-        final lineOptionalOffset = object.lineOptional == null
-            ? null
-            : fbb.writeString(object.lineOptional!);
         final zipCodeOffset = object.zipCode == null
             ? null
             : fbb.writeString(object.zipCode!);
@@ -488,14 +490,21 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final countryOffset = object.country == null
             ? null
             : fbb.writeString(object.country!);
-        fbb.startTable(8);
+        final lineOptional1Offset = object.lineOptional1 == null
+            ? null
+            : fbb.writeString(object.lineOptional1!);
+        final lineOptional2Offset = object.lineOptional2 == null
+            ? null
+            : fbb.writeString(object.lineOptional2!);
+        fbb.startTable(10);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, lineOffset);
-        fbb.addOffset(2, lineOptionalOffset);
         fbb.addOffset(3, zipCodeOffset);
         fbb.addOffset(4, cityOffset);
         fbb.addOffset(5, stateProvinceCantonOffset);
         fbb.addOffset(6, countryOffset);
+        fbb.addOffset(7, lineOptional1Offset);
+        fbb.addOffset(8, lineOptional2Offset);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -507,8 +516,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
           ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
           ..line = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 6)
-          ..lineOptional = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 8)
           ..zipCode = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 10)
           ..city = const fb.StringReader(asciiOptimization: true)
@@ -516,7 +523,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
           ..stateProvinceCanton = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 14)
           ..country = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 16);
+              .vTableGetNullable(buffer, rootOffset, 16)
+          ..lineOptional1 = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 18)
+          ..lineOptional2 = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 20);
 
         return object;
       },
@@ -533,43 +544,32 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (AddressOfContact object, fb.Builder fbb) {
-        fbb.startTable(7);
+        final labelOffset = object.label == null
+            ? null
+            : fbb.writeString(object.label!);
+        fbb.startTable(9);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.contact.targetId);
         fbb.addInt64(2, object.address.targetId);
-        fbb.addBool(3, object.latest);
-        fbb.addInt64(4, object.since?.millisecondsSinceEpoch);
-        fbb.addInt64(5, object.until?.millisecondsSinceEpoch);
+        fbb.addOffset(6, labelOffset);
+        fbb.addBool(7, object.preferred);
         fbb.finish(fbb.endTable());
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
         final buffer = fb.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final sinceValue = const fb.Int64Reader().vTableGetNullable(
-          buffer,
-          rootOffset,
-          12,
-        );
-        final untilValue = const fb.Int64Reader().vTableGetNullable(
-          buffer,
-          rootOffset,
-          14,
-        );
+
         final object = AddressOfContact()
           ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
-          ..latest = const fb.BoolReader().vTableGet(
+          ..label = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 16)
+          ..preferred = const fb.BoolReader().vTableGet(
             buffer,
             rootOffset,
-            10,
+            18,
             false,
-          )
-          ..since = sinceValue == null
-              ? null
-              : DateTime.fromMillisecondsSinceEpoch(sinceValue)
-          ..until = untilValue == null
-              ? null
-              : DateTime.fromMillisecondsSinceEpoch(untilValue);
+          );
         object.contact.targetId = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,
@@ -955,29 +955,34 @@ class Address_ {
     _entities[0].properties[1],
   );
 
-  /// See [Address.lineOptional].
-  static final lineOptional = obx.QueryStringProperty<Address>(
-    _entities[0].properties[2],
-  );
-
   /// See [Address.zipCode].
   static final zipCode = obx.QueryStringProperty<Address>(
-    _entities[0].properties[3],
+    _entities[0].properties[2],
   );
 
   /// See [Address.city].
   static final city = obx.QueryStringProperty<Address>(
-    _entities[0].properties[4],
+    _entities[0].properties[3],
   );
 
   /// See [Address.stateProvinceCanton].
   static final stateProvinceCanton = obx.QueryStringProperty<Address>(
-    _entities[0].properties[5],
+    _entities[0].properties[4],
   );
 
   /// See [Address.country].
   static final country = obx.QueryStringProperty<Address>(
+    _entities[0].properties[5],
+  );
+
+  /// See [Address.lineOptional1].
+  static final lineOptional1 = obx.QueryStringProperty<Address>(
     _entities[0].properties[6],
+  );
+
+  /// See [Address.lineOptional2].
+  static final lineOptional2 = obx.QueryStringProperty<Address>(
+    _entities[0].properties[7],
   );
 }
 
@@ -998,19 +1003,14 @@ class AddressOfContact_ {
     _entities[1].properties[2],
   );
 
-  /// See [AddressOfContact.latest].
-  static final latest = obx.QueryBooleanProperty<AddressOfContact>(
+  /// See [AddressOfContact.label].
+  static final label = obx.QueryStringProperty<AddressOfContact>(
     _entities[1].properties[3],
   );
 
-  /// See [AddressOfContact.since].
-  static final since = obx.QueryDateProperty<AddressOfContact>(
+  /// See [AddressOfContact.preferred].
+  static final preferred = obx.QueryBooleanProperty<AddressOfContact>(
     _entities[1].properties[4],
-  );
-
-  /// See [AddressOfContact.until].
-  static final until = obx.QueryDateProperty<AddressOfContact>(
-    _entities[1].properties[5],
   );
 }
 
