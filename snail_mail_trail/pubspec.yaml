@@ -19,6 +19,8 @@ dependencies:
   objectbox: ^6.0.0-rc.1
   objectbox_flutter_libs: any
   flutter_form_builder: ^11.0.0
+  form_builder_validators: ^11.3.0
+  country_codes_plus: ^5.2.1
 
 dev_dependencies:
   flutter_test:

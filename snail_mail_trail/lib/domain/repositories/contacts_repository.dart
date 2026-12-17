@@ -8,6 +8,7 @@ abstract class ContactsRepository {
   Future<void> deleteContact(int id);
   Future<void> importContactsLocal();
   Future<void> importContactsFile(String path);
+  Future<Address> getSpecificAddress(int addressOfContactId);
   Future<void> insertAddressToContact(Address newAddress, Contact originalContact);
   Future<void> updateAddressOfContact(Address updatedAddress, Contact originalContact);
   Future<void> deleteAddressOfContact(int id, Contact originalContact); 

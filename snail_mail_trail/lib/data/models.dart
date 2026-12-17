@@ -96,6 +96,15 @@ class Contact {
   @Property(type: PropertyType.date)
   DateTime? dateOfBirth;
   late bool isMe;
+
+  @Backlink('contact')
+  final addresses = ToMany<AddressOfContact>();
+
+  @Backlink('sender')
+  final sentMails = ToMany<Mail>();
+
+  @Backlink('receiver')
+  final receivedMails = ToMany<Mail>();
 }
 
 @Entity()
@@ -103,13 +112,38 @@ class Address {
   @Id()
   int id = 0;
 
-  String? line;
-  String? lineOptional1;
-  String? lineOptional2; 
-  String? zipCode;
+  /// Formatted address string.
+  String? formatted;
+
+  /// Street address.
+  String? street;
+
+  /// City.
   String? city;
-  String? stateProvinceCanton;
+
+  /// State or province.
+  String? state;
+
+  /// Postal or ZIP code.
+  String? postalCode;
+
+  /// Country name.
   String? country;
+
+  /// ISO 3166-1 alpha-2 country code (iOS only, e.g., "US", "GB", "FR").
+  String? isoCountryCode;
+
+  /// Sub-administrative area (iOS only, e.g., county).
+  String? subAdministrativeArea;
+
+  /// Sub-locality (iOS only, e.g., neighborhood or district).
+  String? subLocality;
+
+  /// P.O. Box (Android only, e.g., "PO Box 123").
+  String? poBox;
+
+  /// Neighborhood (Android only, e.g., "Greenwich Village").
+  String? neighborhood;
 }
 
 @Entity()
@@ -119,6 +153,6 @@ class AddressOfContact {
 
   final contact = ToOne<Contact>();
   final address = ToOne<Address>();
-  String? label;
+  String label = "Home";
   bool preferred = true;
 }

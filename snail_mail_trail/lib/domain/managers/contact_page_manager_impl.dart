@@ -1,8 +1,8 @@
+import 'package:command_it/command_it.dart';
 import 'package:listen/src/listen.dart';
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
-import 'package:watch_it/watch_it.dart';
 
 class ContactPageManagerImpl implements ContactPageManager {
 
@@ -20,29 +20,37 @@ class ContactPageManagerImpl implements ContactPageManager {
   final dateOfBirth = ValueNotifier<DateTime?>(null);
   @override
   final isMe = ValueNotifier<bool>(false);
+  @override
+  final addresses = ValueNotifier<List<AddressOfContact>>([]);
 
   ContactPageManagerImpl(this._repository);
+  late final Contact _contact;
 
   @override
-  void fromContact(Contact contact) {
-    id.value = contact.id;
-    firstName.value = contact.firstName;
-    lastName.value = contact.lastName;
-    middleName.value = contact.middleName;
-    dateOfBirth.value = contact.dateOfBirth;
-    isMe.value = contact.isMe;
-  }
-
+  late final loadContactFromIdCommand = Command.createAsyncNoResult<int>(
+    (id) async {
+      final _contact = await _repository.getContact(id);
+      firstName.value = _contact.firstName;
+      lastName.value = _contact.lastName;
+      middleName.value = _contact.middleName;
+      dateOfBirth.value = _contact.dateOfBirth;
+      isMe.value = _contact.isMe;
+      addresses.value = _contact.addresses;
+    }
+  );
+  
   @override
-  Future<void> updateContact() async{
-    await _repository.updateContact(
-      Contact()
+  late final updateContactCommand = Command.createAsyncNoParamNoResult(
+    () async {
+      _contact
         ..id = id.value
-        ..firstName = firstName.value
-        ..lastName = lastName.value
+        ..firstName = firstName.value ?? ''
+        ..lastName = lastName.value ?? ''
         ..middleName = middleName.value
         ..dateOfBirth = dateOfBirth.value
-        ..isMe = isMe.value,
-    );
-  }
+        ..isMe = isMe.value;
+      
+      //await _repository.updateContact(contact);
+    }
+  );
 }

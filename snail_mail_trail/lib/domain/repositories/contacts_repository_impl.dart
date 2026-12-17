@@ -6,6 +6,7 @@ import 'package:snail_mail_trail/objectbox.g.dart';
 class ContactsRepositoryImpl implements ContactsRepository {
   final DatabaseService _database;
   late final Box<Contact> _contactBox;
+  late final Box<AddressOfContact> _addressBox;
   final List<Contact> displayedContacts = List.empty(growable: true); 
 
   ContactsRepositoryImpl(this._database) {
@@ -33,7 +34,7 @@ class ContactsRepositoryImpl implements ContactsRepository {
     final query = _contactBox.query().build()
       ..offset = offset
       ..limit = limit;
-    return query.find();
+    return query.findAsync();
   }
 
   @override
@@ -67,21 +68,29 @@ class ContactsRepositoryImpl implements ContactsRepository {
   }
 
   @override
-  Future<Contact> getContact(int id) {
-    final contact = _contactBox.get(id);
+  Future<Contact> getContact(int id) async {
+    final contact = await _contactBox.getAsync(id);
     if (contact == null) {
       throw Exception("Contact with id $id not found");
     }
-    return Future.value(contact);
+    return contact;
   }
 
   @override
-  Future<void> updateContact(Contact updatedContact){
-    final contact = _contactBox.get(updatedContact.id);
+  Future<void> updateContact(Contact updatedContact) async {
+    final contact = await _contactBox.getAsync(updatedContact.id);
     if (contact == null) {
       throw Exception("Contact with id ${updatedContact.id} not found");
     }
-    _contactBox.put(updatedContact);
-    return Future.value();
+    await _contactBox.putAsync(updatedContact);
+  }
+
+  @override
+  Future<Address> getSpecificAddress(int addressOfContactId) async {
+    final address = await _addressBox.getAsync(addressOfContactId);
+    if (address == null || address.address.target == null) {
+      throw Exception("Address of contact with id $addressOfContactId not found");
+    }
+    return address.address.target!;
   }
 }

@@ -145,6 +145,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.2"
+  country_codes_plus:
+    dependency: "direct main"
+    description:
+      name: country_codes_plus
+      sha256: "1607a13ece2df8eae3142149dc1f33bfe843fa017f849376d928e858b1eac5dd"
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.2.1"
   crypto:
     dependency: transitive
     description:
@@ -240,6 +248,19 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_web_plugins:
+    dependency: transitive
+    description: flutter
+    source: sdk
+    version: "0.0.0"
+  form_builder_validators:
+    dependency: "direct main"
+    description:
+      name: form_builder_validators
+      sha256: cd9a06b35abaed8bf050467c1239e3ee1c8795f42d4cb6568c08dbb8a4d6bd36
+      url: "https://pub.dev"
+    source: hosted
+    version: "11.3.0"
   get_it:
     dependency: "direct main"
     description:

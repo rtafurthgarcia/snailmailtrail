@@ -170,7 +170,23 @@ final _entities = <obx_int.ModelEntity>[
       ),
     ],
     relations: <obx_int.ModelRelation>[],
-    backlinks: <obx_int.ModelBacklink>[],
+    backlinks: <obx_int.ModelBacklink>[
+      obx_int.ModelBacklink(
+        name: 'addresses',
+        srcEntity: 'AddressOfContact',
+        srcField: 'contact',
+      ),
+      obx_int.ModelBacklink(
+        name: 'sentMails',
+        srcEntity: 'Mail',
+        srcField: 'sender',
+      ),
+      obx_int.ModelBacklink(
+        name: 'receivedMails',
+        srcEntity: 'Mail',
+        srcField: 'receiver',
+      ),
+    ],
   ),
   obx_int.ModelEntity(
     id: const obx_int.IdUid(4, 9027780761484983903),
@@ -590,7 +606,23 @@ obx_int.ModelDefinition getObjectBoxModel() {
     Contact: obx_int.EntityDefinition<Contact>(
       model: _entities[2],
       toOneRelations: (Contact object) => [],
-      toManyRelations: (Contact object) => {},
+      toManyRelations: (Contact object) => {
+        obx_int.RelInfo<AddressOfContact>.toOneBacklink(
+          2,
+          object.id,
+          (AddressOfContact srcObject) => srcObject.contact,
+        ): object.addresses,
+        obx_int.RelInfo<Mail>.toOneBacklink(
+          7,
+          object.id,
+          (Mail srcObject) => srcObject.sender,
+        ): object.sentMails,
+        obx_int.RelInfo<Mail>.toOneBacklink(
+          8,
+          object.id,
+          (Mail srcObject) => srcObject.receiver,
+        ): object.receivedMails,
+      },
       getId: (Contact object) => object.id,
       setId: (Contact object, int id) {
         object.id = id;
@@ -640,7 +672,33 @@ obx_int.ModelDefinition getObjectBoxModel() {
             14,
             false,
           );
-
+        obx_int.InternalToManyAccess.setRelInfo<Contact>(
+          object.addresses,
+          store,
+          obx_int.RelInfo<AddressOfContact>.toOneBacklink(
+            2,
+            object.id,
+            (AddressOfContact srcObject) => srcObject.contact,
+          ),
+        );
+        obx_int.InternalToManyAccess.setRelInfo<Contact>(
+          object.sentMails,
+          store,
+          obx_int.RelInfo<Mail>.toOneBacklink(
+            7,
+            object.id,
+            (Mail srcObject) => srcObject.sender,
+          ),
+        );
+        obx_int.InternalToManyAccess.setRelInfo<Contact>(
+          object.receivedMails,
+          store,
+          obx_int.RelInfo<Mail>.toOneBacklink(
+            8,
+            object.id,
+            (Mail srcObject) => srcObject.receiver,
+          ),
+        );
         return object;
       },
     ),
@@ -1044,6 +1102,19 @@ class Contact_ {
   /// See [Contact.isMe].
   static final isMe = obx.QueryBooleanProperty<Contact>(
     _entities[2].properties[5],
+  );
+
+  /// see [Contact.addresses]
+  static final addresses = obx.QueryBacklinkToMany<AddressOfContact, Contact>(
+    AddressOfContact_.contact,
+  );
+
+  /// see [Contact.sentMails]
+  static final sentMails = obx.QueryBacklinkToMany<Mail, Contact>(Mail_.sender);
+
+  /// see [Contact.receivedMails]
+  static final receivedMails = obx.QueryBacklinkToMany<Mail, Contact>(
+    Mail_.receiver,
   );
 }
 
