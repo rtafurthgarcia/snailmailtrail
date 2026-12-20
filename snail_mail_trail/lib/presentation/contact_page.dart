@@ -71,6 +71,8 @@ class _ContactPageState extends State<ContactPage> {
                       _formKey.currentState?.saveAndValidate() ?? false;
                   if (isValid) {
                     di<ContactPageManager>().updateContactCommand.run();
+                    
+                    Navigator.of(context).pop();
                   }
                 },
               ),
