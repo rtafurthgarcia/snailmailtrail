@@ -1,4 +1,5 @@
 import 'package:command_it/command_it.dart';
+import 'package:flutter/foundation.dart';
 import 'package:listen/src/listen.dart';
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
@@ -21,7 +22,7 @@ class ContactPageManagerImpl implements ContactPageManager {
   @override
   final isMe = ValueNotifier<bool>(false);
   @override
-  final addresses = ValueNotifier<List<AddressOfContact>>([]);
+  ListNotifier<AddressOfContact> addresses = ListNotifier<AddressOfContact>();
 
   ContactPageManagerImpl(this._repository);
   late final Contact _contact;
@@ -35,7 +36,7 @@ class ContactPageManagerImpl implements ContactPageManager {
       middleName.value = _contact.middleName;
       dateOfBirth.value = _contact.dateOfBirth;
       isMe.value = _contact.isMe;
-      addresses.value = _contact.addresses;
+      addresses = ListNotifier<AddressOfContact>(data: _contact.addresses);
     }
   );
   

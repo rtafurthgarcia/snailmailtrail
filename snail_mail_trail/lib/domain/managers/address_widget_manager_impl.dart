@@ -51,8 +51,12 @@ class AddressWidgetManagerImpl implements AddressWidgetManager {
   @override
   late final loadAddressFromContactIdCommand = Command.createAsyncNoResult<AddressOfContact>(
     (addressOfContact) async {
-      final address = await _repository.getSpecificAddress(addressOfContact.id);
-      this.id.value = address.id;
+      var address = Address();
+      if (addressOfContact.id > 0) {
+        address = await _repository.getSpecificAddress(addressOfContact.id);
+      } 
+
+      id.value = address.id;
       city.value = address.city;
       country.value = address.country;
       label.value = addressOfContact.label;

@@ -406,7 +406,7 @@ packages:
     source: hosted
     version: "1.0.1"
   listen_it:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: listen_it
       sha256: "137f2576048c1982863141547db0a3c5a200541f47216b507f9fe6545ea696f5"

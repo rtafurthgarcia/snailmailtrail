@@ -1,4 +1,6 @@
 
+import 'package:snail_mail_trail/domain/managers/address_widget_manager.dart';
+import 'package:snail_mail_trail/domain/managers/address_widget_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
@@ -20,4 +22,5 @@ Future<void> setupDependencies() async {
   di.registerSingletonWithDependencies<ContactsRepository>(() => ContactsRepositoryImpl(di.get()), dependsOn: [DatabaseService]);
   di.registerSingletonWithDependencies<ContactsManager>(() => ContactsManagerImpl(di.get()), dependsOn: [ContactsRepository]);
   di.registerCachedFactory<ContactPageManager>(() => ContactPageManagerImpl(di.get()));
+  di.registerCachedFactory<AddressWidgetManager>(() => AddressWidgetManagerImpl(di.get()));
 }

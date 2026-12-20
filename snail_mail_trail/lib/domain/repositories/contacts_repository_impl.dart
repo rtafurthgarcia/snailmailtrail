@@ -15,6 +15,7 @@ class ContactsRepositoryImpl implements ContactsRepository {
     }
 
     _contactBox = _database.store!.box<Contact>();
+    _addressBox = _database.store!.box<AddressOfContact>();
   }
 
   @override

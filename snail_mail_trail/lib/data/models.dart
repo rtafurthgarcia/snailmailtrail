@@ -17,7 +17,6 @@ class Mail {
   double? cost;
 
   final type = ToOne<MailType>();
-
   final tags = ToMany<Tag>();
 
   @Backlink('fromMail')
@@ -99,12 +98,6 @@ class Contact {
 
   @Backlink('contact')
   final addresses = ToMany<AddressOfContact>();
-
-  @Backlink('sender')
-  final sentMails = ToMany<Mail>();
-
-  @Backlink('receiver')
-  final receivedMails = ToMany<Mail>();
 }
 
 @Entity()

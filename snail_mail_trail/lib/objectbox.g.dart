@@ -20,56 +20,80 @@ export 'package:objectbox/objectbox.dart'; // so that callers only have to impor
 
 final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(1, 3069052066041942559),
+    id: const obx_int.IdUid(1, 9165972952056502028),
     name: 'Address',
-    lastPropertyId: const obx_int.IdUid(9, 8920833778109164474),
+    lastPropertyId: const obx_int.IdUid(12, 5618676657778291291),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 935508035489213348),
+        id: const obx_int.IdUid(1, 804872449519134629),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 4421747882556010806),
-        name: 'line',
+        id: const obx_int.IdUid(2, 2200746520637335102),
+        name: 'formatted',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(4, 2440670569150360058),
-        name: 'zipCode',
+        id: const obx_int.IdUid(3, 2670690593586990141),
+        name: 'street',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(5, 3362456761364575890),
+        id: const obx_int.IdUid(4, 925634308663954341),
         name: 'city',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(6, 4431245786942497894),
-        name: 'stateProvinceCanton',
+        id: const obx_int.IdUid(5, 6396025985246068249),
+        name: 'state',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(7, 3691564756140614387),
+        id: const obx_int.IdUid(6, 1558436922776429213),
+        name: 'postalCode',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(7, 6691053356570226607),
         name: 'country',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(8, 509501212031623349),
-        name: 'lineOptional1',
+        id: const obx_int.IdUid(8, 8099541436439930657),
+        name: 'isoCountryCode',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(9, 8920833778109164474),
-        name: 'lineOptional2',
+        id: const obx_int.IdUid(9, 4740421215445064371),
+        name: 'subAdministrativeArea',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(10, 8839670196449972032),
+        name: 'subLocality',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(11, 4410180721401220981),
+        name: 'poBox',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(12, 5618676657778291291),
+        name: 'neighborhood',
         type: 9,
         flags: 0,
       ),
@@ -78,43 +102,43 @@ final _entities = <obx_int.ModelEntity>[
     backlinks: <obx_int.ModelBacklink>[],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(2, 3409051809620794368),
+    id: const obx_int.IdUid(2, 1253938278773978609),
     name: 'AddressOfContact',
-    lastPropertyId: const obx_int.IdUid(8, 114402335740227220),
+    lastPropertyId: const obx_int.IdUid(5, 5514375364436213123),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 6482968489672865187),
+        id: const obx_int.IdUid(1, 2330261150188310933),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 2600853112229965994),
+        id: const obx_int.IdUid(2, 141039943880253669),
         name: 'contactId',
         type: 11,
         flags: 520,
-        indexId: const obx_int.IdUid(1, 6342190576126870755),
+        indexId: const obx_int.IdUid(1, 1428716067480191302),
         relationField: 'contact',
         relationTarget: 'Contact',
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 1450557470823978743),
+        id: const obx_int.IdUid(3, 3549974885373709936),
         name: 'addressId',
         type: 11,
         flags: 520,
-        indexId: const obx_int.IdUid(2, 2238868060304584795),
+        indexId: const obx_int.IdUid(2, 589327952200788358),
         relationField: 'address',
         relationTarget: 'Address',
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(7, 3315099393489145911),
+        id: const obx_int.IdUid(4, 3905284359862976306),
         name: 'label',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(8, 114402335740227220),
+        id: const obx_int.IdUid(5, 5514375364436213123),
         name: 'preferred',
         type: 1,
         flags: 0,
@@ -124,46 +148,46 @@ final _entities = <obx_int.ModelEntity>[
     backlinks: <obx_int.ModelBacklink>[],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(3, 5248091418510950319),
+    id: const obx_int.IdUid(3, 7087953389863388328),
     name: 'Contact',
-    lastPropertyId: const obx_int.IdUid(6, 2144082384223965797),
+    lastPropertyId: const obx_int.IdUid(6, 7131745696616409501),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 5325112484809724424),
+        id: const obx_int.IdUid(1, 4788168189829626781),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 1385042434645889009),
+        id: const obx_int.IdUid(2, 1829044097151314898),
         name: 'firstName',
         type: 9,
         flags: 2048,
-        indexId: const obx_int.IdUid(3, 8435809399299303380),
+        indexId: const obx_int.IdUid(3, 5067203967758906733),
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 852379441259459501),
+        id: const obx_int.IdUid(3, 2087562462937049261),
         name: 'middleName',
         type: 9,
         flags: 2048,
-        indexId: const obx_int.IdUid(4, 6169996155789468668),
+        indexId: const obx_int.IdUid(4, 3340571812555778854),
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(4, 5241658843731514330),
+        id: const obx_int.IdUid(4, 2508198393184001893),
         name: 'lastName',
         type: 9,
         flags: 2048,
-        indexId: const obx_int.IdUid(5, 2179167494956313060),
+        indexId: const obx_int.IdUid(5, 232260678047853088),
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(5, 2529932547433400611),
+        id: const obx_int.IdUid(5, 1884297545147536563),
         name: 'dateOfBirth',
         type: 10,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(6, 2144082384223965797),
+        id: const obx_int.IdUid(6, 7131745696616409501),
         name: 'isMe',
         type: 1,
         flags: 0,
@@ -176,89 +200,79 @@ final _entities = <obx_int.ModelEntity>[
         srcEntity: 'AddressOfContact',
         srcField: 'contact',
       ),
-      obx_int.ModelBacklink(
-        name: 'sentMails',
-        srcEntity: 'Mail',
-        srcField: 'sender',
-      ),
-      obx_int.ModelBacklink(
-        name: 'receivedMails',
-        srcEntity: 'Mail',
-        srcField: 'receiver',
-      ),
     ],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(4, 9027780761484983903),
+    id: const obx_int.IdUid(4, 2306001756828484766),
     name: 'Mail',
-    lastPropertyId: const obx_int.IdUid(8, 7212414288632953632),
+    lastPropertyId: const obx_int.IdUid(8, 3738807499948571430),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 5672693900972586249),
+        id: const obx_int.IdUid(1, 6360704632250509408),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 1796499043727735440),
+        id: const obx_int.IdUid(2, 2590734001075193774),
         name: 'object',
         type: 9,
         flags: 2048,
-        indexId: const obx_int.IdUid(6, 1373549509787811066),
+        indexId: const obx_int.IdUid(6, 3897215592042072503),
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 6562707937364108145),
+        id: const obx_int.IdUid(3, 8387296212635871248),
         name: 'body',
         type: 9,
         flags: 2048,
-        indexId: const obx_int.IdUid(7, 7197051285504781659),
+        indexId: const obx_int.IdUid(7, 2878695091759929894),
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(4, 2595877767112472142),
+        id: const obx_int.IdUid(4, 1726403543354165942),
         name: 'receivedOrSentAt',
         type: 10,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(5, 1925213741075761344),
+        id: const obx_int.IdUid(5, 3086650996281685865),
         name: 'cost',
         type: 8,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(6, 4566149632970711939),
+        id: const obx_int.IdUid(6, 3936714425663530611),
         name: 'typeId',
         type: 11,
         flags: 520,
-        indexId: const obx_int.IdUid(8, 7514821461604811391),
+        indexId: const obx_int.IdUid(8, 3365877193237717526),
         relationField: 'type',
         relationTarget: 'MailType',
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(7, 654933593084573539),
+        id: const obx_int.IdUid(7, 2982920917854135763),
         name: 'senderId',
         type: 11,
         flags: 520,
-        indexId: const obx_int.IdUid(9, 5371863354764908942),
+        indexId: const obx_int.IdUid(9, 905176875208120362),
         relationField: 'sender',
         relationTarget: 'AddressOfContact',
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(8, 7212414288632953632),
+        id: const obx_int.IdUid(8, 3738807499948571430),
         name: 'receiverId',
         type: 11,
         flags: 520,
-        indexId: const obx_int.IdUid(10, 2813266505421222712),
+        indexId: const obx_int.IdUid(10, 5273804987775075454),
         relationField: 'receiver',
         relationTarget: 'AddressOfContact',
       ),
     ],
     relations: <obx_int.ModelRelation>[
       obx_int.ModelRelation(
-        id: const obx_int.IdUid(1, 6022469607697191764),
+        id: const obx_int.IdUid(1, 5628804798470484577),
         name: 'tags',
-        targetId: const obx_int.IdUid(8, 9068859067718499788),
+        targetId: const obx_int.IdUid(8, 5769418774636060229),
       ),
     ],
     backlinks: <obx_int.ModelBacklink>[
@@ -270,23 +284,23 @@ final _entities = <obx_int.ModelEntity>[
     ],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(5, 3587207843655541443),
+    id: const obx_int.IdUid(5, 4745415287004288350),
     name: 'MailType',
-    lastPropertyId: const obx_int.IdUid(2, 4483456888180333681),
+    lastPropertyId: const obx_int.IdUid(2, 8092074981684771957),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 3953222309161827534),
+        id: const obx_int.IdUid(1, 3052009135843931206),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 4483456888180333681),
+        id: const obx_int.IdUid(2, 8092074981684771957),
         name: 'name',
         type: 9,
         flags: 2080,
-        indexId: const obx_int.IdUid(11, 6763857774350332212),
+        indexId: const obx_int.IdUid(11, 7800267593868275644),
       ),
     ],
     relations: <obx_int.ModelRelation>[],
@@ -299,68 +313,68 @@ final _entities = <obx_int.ModelEntity>[
     ],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(6, 6550975589166605472),
+    id: const obx_int.IdUid(6, 3413399980072186615),
     name: 'Photo',
-    lastPropertyId: const obx_int.IdUid(9, 240025839420097239),
+    lastPropertyId: const obx_int.IdUid(9, 6664726388235364169),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 990612373676166744),
+        id: const obx_int.IdUid(1, 8591713110349176325),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 4924852326710836944),
+        id: const obx_int.IdUid(2, 5541791776983502321),
         name: 'pageNumber',
         type: 6,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 5689180035242864961),
+        id: const obx_int.IdUid(3, 4269094686401376767),
         name: 'addedOn',
         type: 10,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(4, 6132734341420426331),
+        id: const obx_int.IdUid(4, 1821652847168637863),
         name: 'uri',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(5, 5251145601057784246),
+        id: const obx_int.IdUid(5, 3624796866865384568),
         name: 'parsedContent',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(6, 8088158862939234758),
+        id: const obx_int.IdUid(6, 4939495685775977563),
         name: 'metadata',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(7, 4657390807513631613),
+        id: const obx_int.IdUid(7, 4557893457265829940),
         name: 'ocrEngine',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(8, 4045033811535377984),
+        id: const obx_int.IdUid(8, 8124972724722435593),
         name: 'fromMailId',
         type: 11,
         flags: 520,
-        indexId: const obx_int.IdUid(12, 3305415321281385803),
+        indexId: const obx_int.IdUid(12, 3828437221623139996),
         relationField: 'fromMail',
         relationTarget: 'Mail',
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(9, 240025839420097239),
+        id: const obx_int.IdUid(9, 6664726388235364169),
         name: 'typeId',
         type: 11,
         flags: 520,
-        indexId: const obx_int.IdUid(13, 6429865488845385123),
+        indexId: const obx_int.IdUid(13, 4497444009461910862),
         relationField: 'type',
         relationTarget: 'PhotoType',
       ),
@@ -369,23 +383,23 @@ final _entities = <obx_int.ModelEntity>[
     backlinks: <obx_int.ModelBacklink>[],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(7, 8099672970064741541),
+    id: const obx_int.IdUid(7, 6347762654028719753),
     name: 'PhotoType',
-    lastPropertyId: const obx_int.IdUid(2, 8122417171461145611),
+    lastPropertyId: const obx_int.IdUid(2, 1250322560906891753),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 1663808662816988009),
+        id: const obx_int.IdUid(1, 6245854836876821917),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 8122417171461145611),
+        id: const obx_int.IdUid(2, 1250322560906891753),
         name: 'name',
         type: 9,
         flags: 2080,
-        indexId: const obx_int.IdUid(14, 4262891639561598911),
+        indexId: const obx_int.IdUid(14, 2144125913536296815),
       ),
     ],
     relations: <obx_int.ModelRelation>[],
@@ -398,23 +412,23 @@ final _entities = <obx_int.ModelEntity>[
     ],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(8, 9068859067718499788),
+    id: const obx_int.IdUid(8, 5769418774636060229),
     name: 'Tag',
-    lastPropertyId: const obx_int.IdUid(2, 777018905203747024),
+    lastPropertyId: const obx_int.IdUid(2, 2163087442989014452),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 5554024446941606185),
+        id: const obx_int.IdUid(1, 4259563978243271112),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 777018905203747024),
+        id: const obx_int.IdUid(2, 2163087442989014452),
         name: 'value',
         type: 9,
         flags: 2080,
-        indexId: const obx_int.IdUid(15, 6938321161153559886),
+        indexId: const obx_int.IdUid(15, 4877867885223883742),
       ),
     ],
     relations: <obx_int.ModelRelation>[],
@@ -463,18 +477,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
     // Typically, this is done with `dart run build_runner build`.
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(8, 9068859067718499788),
-    lastIndexId: const obx_int.IdUid(15, 6938321161153559886),
-    lastRelationId: const obx_int.IdUid(1, 6022469607697191764),
+    lastEntityId: const obx_int.IdUid(8, 5769418774636060229),
+    lastIndexId: const obx_int.IdUid(15, 4877867885223883742),
+    lastRelationId: const obx_int.IdUid(1, 5628804798470484577),
     lastSequenceId: const obx_int.IdUid(0, 0),
     retiredEntityUids: const [],
     retiredIndexUids: const [],
-    retiredPropertyUids: const [
-      2310023481161275915,
-      6747066721775531293,
-      1914293983505831373,
-      4780709547572345931,
-    ],
+    retiredPropertyUids: const [],
     retiredRelationUids: const [],
     modelVersion: 5,
     modelVersionParserMinimum: 5,
@@ -491,36 +500,52 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (Address object, fb.Builder fbb) {
-        final lineOffset = object.line == null
+        final formattedOffset = object.formatted == null
             ? null
-            : fbb.writeString(object.line!);
-        final zipCodeOffset = object.zipCode == null
+            : fbb.writeString(object.formatted!);
+        final streetOffset = object.street == null
             ? null
-            : fbb.writeString(object.zipCode!);
+            : fbb.writeString(object.street!);
         final cityOffset = object.city == null
             ? null
             : fbb.writeString(object.city!);
-        final stateProvinceCantonOffset = object.stateProvinceCanton == null
+        final stateOffset = object.state == null
             ? null
-            : fbb.writeString(object.stateProvinceCanton!);
+            : fbb.writeString(object.state!);
+        final postalCodeOffset = object.postalCode == null
+            ? null
+            : fbb.writeString(object.postalCode!);
         final countryOffset = object.country == null
             ? null
             : fbb.writeString(object.country!);
-        final lineOptional1Offset = object.lineOptional1 == null
+        final isoCountryCodeOffset = object.isoCountryCode == null
             ? null
-            : fbb.writeString(object.lineOptional1!);
-        final lineOptional2Offset = object.lineOptional2 == null
+            : fbb.writeString(object.isoCountryCode!);
+        final subAdministrativeAreaOffset = object.subAdministrativeArea == null
             ? null
-            : fbb.writeString(object.lineOptional2!);
-        fbb.startTable(10);
+            : fbb.writeString(object.subAdministrativeArea!);
+        final subLocalityOffset = object.subLocality == null
+            ? null
+            : fbb.writeString(object.subLocality!);
+        final poBoxOffset = object.poBox == null
+            ? null
+            : fbb.writeString(object.poBox!);
+        final neighborhoodOffset = object.neighborhood == null
+            ? null
+            : fbb.writeString(object.neighborhood!);
+        fbb.startTable(13);
         fbb.addInt64(0, object.id);
-        fbb.addOffset(1, lineOffset);
-        fbb.addOffset(3, zipCodeOffset);
-        fbb.addOffset(4, cityOffset);
-        fbb.addOffset(5, stateProvinceCantonOffset);
+        fbb.addOffset(1, formattedOffset);
+        fbb.addOffset(2, streetOffset);
+        fbb.addOffset(3, cityOffset);
+        fbb.addOffset(4, stateOffset);
+        fbb.addOffset(5, postalCodeOffset);
         fbb.addOffset(6, countryOffset);
-        fbb.addOffset(7, lineOptional1Offset);
-        fbb.addOffset(8, lineOptional2Offset);
+        fbb.addOffset(7, isoCountryCodeOffset);
+        fbb.addOffset(8, subAdministrativeAreaOffset);
+        fbb.addOffset(9, subLocalityOffset);
+        fbb.addOffset(10, poBoxOffset);
+        fbb.addOffset(11, neighborhoodOffset);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -530,20 +555,29 @@ obx_int.ModelDefinition getObjectBoxModel() {
 
         final object = Address()
           ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
-          ..line = const fb.StringReader(asciiOptimization: true)
+          ..formatted = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 6)
-          ..zipCode = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 10)
+          ..street = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 8)
           ..city = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 10)
+          ..state = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 12)
-          ..stateProvinceCanton = const fb.StringReader(asciiOptimization: true)
+          ..postalCode = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 14)
           ..country = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 16)
-          ..lineOptional1 = const fb.StringReader(asciiOptimization: true)
+          ..isoCountryCode = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 18)
-          ..lineOptional2 = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 20);
+          ..subAdministrativeArea = const fb.StringReader(
+            asciiOptimization: true,
+          ).vTableGetNullable(buffer, rootOffset, 20)
+          ..subLocality = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 22)
+          ..poBox = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 24)
+          ..neighborhood = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 26);
 
         return object;
       },
@@ -560,15 +594,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (AddressOfContact object, fb.Builder fbb) {
-        final labelOffset = object.label == null
-            ? null
-            : fbb.writeString(object.label!);
-        fbb.startTable(9);
+        final labelOffset = fbb.writeString(object.label);
+        fbb.startTable(6);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.contact.targetId);
         fbb.addInt64(2, object.address.targetId);
-        fbb.addOffset(6, labelOffset);
-        fbb.addBool(7, object.preferred);
+        fbb.addOffset(3, labelOffset);
+        fbb.addBool(4, object.preferred);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -579,11 +611,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final object = AddressOfContact()
           ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
           ..label = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 16)
+              .vTableGet(buffer, rootOffset, 10, '')
           ..preferred = const fb.BoolReader().vTableGet(
             buffer,
             rootOffset,
-            18,
+            12,
             false,
           );
         object.contact.targetId = const fb.Int64Reader().vTableGet(
@@ -612,16 +644,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
           object.id,
           (AddressOfContact srcObject) => srcObject.contact,
         ): object.addresses,
-        obx_int.RelInfo<Mail>.toOneBacklink(
-          7,
-          object.id,
-          (Mail srcObject) => srcObject.sender,
-        ): object.sentMails,
-        obx_int.RelInfo<Mail>.toOneBacklink(
-          8,
-          object.id,
-          (Mail srcObject) => srcObject.receiver,
-        ): object.receivedMails,
       },
       getId: (Contact object) => object.id,
       setId: (Contact object, int id) {
@@ -679,24 +701,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
             2,
             object.id,
             (AddressOfContact srcObject) => srcObject.contact,
-          ),
-        );
-        obx_int.InternalToManyAccess.setRelInfo<Contact>(
-          object.sentMails,
-          store,
-          obx_int.RelInfo<Mail>.toOneBacklink(
-            7,
-            object.id,
-            (Mail srcObject) => srcObject.sender,
-          ),
-        );
-        obx_int.InternalToManyAccess.setRelInfo<Contact>(
-          object.receivedMails,
-          store,
-          obx_int.RelInfo<Mail>.toOneBacklink(
-            8,
-            object.id,
-            (Mail srcObject) => srcObject.receiver,
           ),
         );
         return object;
@@ -1008,13 +1012,13 @@ class Address_ {
     _entities[0].properties[0],
   );
 
-  /// See [Address.line].
-  static final line = obx.QueryStringProperty<Address>(
+  /// See [Address.formatted].
+  static final formatted = obx.QueryStringProperty<Address>(
     _entities[0].properties[1],
   );
 
-  /// See [Address.zipCode].
-  static final zipCode = obx.QueryStringProperty<Address>(
+  /// See [Address.street].
+  static final street = obx.QueryStringProperty<Address>(
     _entities[0].properties[2],
   );
 
@@ -1023,24 +1027,44 @@ class Address_ {
     _entities[0].properties[3],
   );
 
-  /// See [Address.stateProvinceCanton].
-  static final stateProvinceCanton = obx.QueryStringProperty<Address>(
+  /// See [Address.state].
+  static final state = obx.QueryStringProperty<Address>(
     _entities[0].properties[4],
+  );
+
+  /// See [Address.postalCode].
+  static final postalCode = obx.QueryStringProperty<Address>(
+    _entities[0].properties[5],
   );
 
   /// See [Address.country].
   static final country = obx.QueryStringProperty<Address>(
-    _entities[0].properties[5],
-  );
-
-  /// See [Address.lineOptional1].
-  static final lineOptional1 = obx.QueryStringProperty<Address>(
     _entities[0].properties[6],
   );
 
-  /// See [Address.lineOptional2].
-  static final lineOptional2 = obx.QueryStringProperty<Address>(
+  /// See [Address.isoCountryCode].
+  static final isoCountryCode = obx.QueryStringProperty<Address>(
     _entities[0].properties[7],
+  );
+
+  /// See [Address.subAdministrativeArea].
+  static final subAdministrativeArea = obx.QueryStringProperty<Address>(
+    _entities[0].properties[8],
+  );
+
+  /// See [Address.subLocality].
+  static final subLocality = obx.QueryStringProperty<Address>(
+    _entities[0].properties[9],
+  );
+
+  /// See [Address.poBox].
+  static final poBox = obx.QueryStringProperty<Address>(
+    _entities[0].properties[10],
+  );
+
+  /// See [Address.neighborhood].
+  static final neighborhood = obx.QueryStringProperty<Address>(
+    _entities[0].properties[11],
   );
 }
 
@@ -1107,14 +1131,6 @@ class Contact_ {
   /// see [Contact.addresses]
   static final addresses = obx.QueryBacklinkToMany<AddressOfContact, Contact>(
     AddressOfContact_.contact,
-  );
-
-  /// see [Contact.sentMails]
-  static final sentMails = obx.QueryBacklinkToMany<Mail, Contact>(Mail_.sender);
-
-  /// see [Contact.receivedMails]
-  static final receivedMails = obx.QueryBacklinkToMany<Mail, Contact>(
-    Mail_.receiver,
   );
 }
 
