@@ -55,9 +55,10 @@ class ContactPageManagerImpl implements ContactPageManager {
         ..isMe = isMe.value;
 
       contact.addresses.addAll(addresses);
-      await _repository.saveContactWithAddresses(contact);
+      contact.id = await _repository.saveContactWithAddresses(contact);
+      id.value = contact.id;
     }
-  );
+  )..pipeToCommand(loadContactFromIdCommand);
 
   @override
   void setPreferredAddress(AddressOfContact? address) {

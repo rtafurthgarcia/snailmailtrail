@@ -2,8 +2,10 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/data/models.dart';
-import 'package:snail_mail_trail/domain/managers/address_widget_manager.dart';
+import 'package:snail_mail_trail/domain/managers/addressofcontact_manager.dart';
+import 'package:snail_mail_trail/domain/managers/addressofcontact_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
+import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
 import 'package:watch_it/watch_it.dart';
 import 'dart:io' show Platform;
 
@@ -13,10 +15,18 @@ class AddressOfWidget extends WatchingWidget {
   final AddressOfContact? addressOfContact;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) {    
     callOnce((_) {
+      // creates a scope when the widget mounts and automatically cleans it up on dispose:
+      pushScope(
+        init: (getIt) {
+          getIt.registerSingleton<AddressOfContactManager>(
+            AddressOfContactManagerImpl(di.get()),
+          );
+        },
+      );
       if (addressOfContact != null) {
-        di<AddressWidgetManager>().loadAddressFromContactIdCommand.run(
+        di<AddressOfContactManager>().loadAddressFromContactIdCommand.run(
           addressOfContact,
         );
       }
@@ -25,16 +35,16 @@ class AddressOfWidget extends WatchingWidget {
     final isLoading = watchValue(
       (ContactPageManager m) => m.loadContactFromIdCommand.isRunning,
     );
-    final street = watchValue((AddressWidgetManager m) => m.street);
-    final city = watchValue((AddressWidgetManager m) => m.city);
-    final state = watchValue((AddressWidgetManager m) => m.state);
-    final postalCode = watchValue((AddressWidgetManager m) => m.postalCode);
-    final country = watchValue((AddressWidgetManager m) => m.country); 
-    final isoCountryCode = watchValue((AddressWidgetManager m) => m.isoCountryCode);
-    final subAdministrativeArea = watchValue((AddressWidgetManager m) => m.subAdministrativeArea);
-    final subLocality = watchValue((AddressWidgetManager m) => m.subLocality);
-    final poBox = watchValue((AddressWidgetManager m) => m.poBox);
-    final neighborhood = watchValue((AddressWidgetManager m) => m.neighborhood);
+    final street = watchValue((AddressOfContactManager m) => m.street);
+    final city = watchValue((AddressOfContactManager m) => m.city);
+    final state = watchValue((AddressOfContactManager m) => m.state);
+    final postalCode = watchValue((AddressOfContactManager m) => m.postalCode);
+    final country = watchValue((AddressOfContactManager m) => m.country); 
+    final isoCountryCode = watchValue((AddressOfContactManager m) => m.isoCountryCode);
+    final subAdministrativeArea = watchValue((AddressOfContactManager m) => m.subAdministrativeArea);
+    final subLocality = watchValue((AddressOfContactManager m) => m.subLocality);
+    final poBox = watchValue((AddressOfContactManager m) => m.poBox);
+    final neighborhood = watchValue((AddressOfContactManager m) => m.neighborhood);
 
     return isLoading ? CircularProgressIndicator() : Column(
       children: [

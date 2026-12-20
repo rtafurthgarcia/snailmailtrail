@@ -1,10 +1,10 @@
 import 'package:command_it/command_it.dart';
 import 'package:listen/src/listen.dart';
 import 'package:snail_mail_trail/data/models.dart';
-import 'package:snail_mail_trail/domain/managers/address_widget_manager.dart';
+import 'package:snail_mail_trail/domain/managers/addressofcontact_manager.dart';
 import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
 
-class AddressWidgetManagerImpl implements AddressWidgetManager {
+class AddressOfContactManagerImpl implements AddressOfContactManager {
   @override
   final id = ValueNotifier<int>(0);
   
@@ -46,7 +46,7 @@ class AddressWidgetManagerImpl implements AddressWidgetManager {
 
   final ContactsRepository _repository;
 
-  AddressWidgetManagerImpl(this._repository);
+  AddressOfContactManagerImpl(this._repository);
 
   @override
   late final loadAddressFromContactIdCommand = Command.createAsyncNoResult<AddressOfContact>(
@@ -68,13 +68,6 @@ class AddressWidgetManagerImpl implements AddressWidgetManager {
       subLocality.value = address.subLocality;
       postalCode.value = address.postalCode;
       preferred.value = addressOfContact.preferred;
-    }
-  );
-  
-  @override
-  late final updateAddressCommand = Command.createAsyncNoResult(
-    (addressOfContact) async {
-      throw UnimplementedError();
     }
   );
 }

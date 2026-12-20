@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/dependencies.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
 import 'package:snail_mail_trail/presentation/contact_page.dart';
 import 'package:snail_mail_trail/presentation/contacts_page.dart';
 import 'package:snail_mail_trail/presentation/mails_page.dart';

@@ -173,12 +173,12 @@ void main() {
 
     test('throws when the contact does not exist', () async {
       await expectLater(
-        repository.saveContactWithAddresses(Contact()..id = 123456),
+        repository.saveContactWithAddresses(Contact()..id = 1),
         throwsA(
           isA<Exception>().having(
             (e) => e.toString(),
             'message',
-            contains('Contact with id 123456 not found'),
+            contains('Contact with id 1 not found'),
           ),
         ),
       );
@@ -213,12 +213,12 @@ void main() {
 
     test('throws when the AddressOfContact does not exist', () async {
       await expectLater(
-        repository.getSpecificAddress(123456),
+        repository.getSpecificAddress(1),
         throwsA(
           isA<Exception>().having(
             (e) => e.toString(),
             'message',
-            contains('Address of contact with id 123456 not found'),
+            contains('Address of contact with id 1 not found'),
           ),
         ),
       );

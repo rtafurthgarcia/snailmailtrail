@@ -1,7 +1,10 @@
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/data/models.dart';
+import 'package:snail_mail_trail/domain/managers/addressofcontact_manager.dart';
+import 'package:snail_mail_trail/domain/managers/addressofcontact_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
+import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
 import 'package:snail_mail_trail/presentation/widgets/addressof_widget.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -36,6 +39,14 @@ class _ContactPageState extends State<ContactPage> {
   @override
   Widget build(BuildContext context) {
     callOnce((_) {
+      // creates a scope when the widget mounts and automatically cleans it up on dispose:
+      pushScope(
+        init: (getIt) {
+          getIt.registerSingleton<ContactPageManager>(
+            ContactPageManagerImpl(di.get()),
+          );
+        },
+      );
       if (widget.contactId != null) {
         di<ContactPageManager>().loadContactFromIdCommand.run(
           widget.contactId!,
@@ -71,7 +82,7 @@ class _ContactPageState extends State<ContactPage> {
                       _formKey.currentState?.saveAndValidate() ?? false;
                   if (isValid) {
                     di<ContactPageManager>().updateContactCommand.run();
-                    
+
                     Navigator.of(context).pop();
                   }
                 },
@@ -103,7 +114,7 @@ class _ContactPageState extends State<ContactPage> {
     final List<ExpansionPanelRadio> adressesWidgets = addresses.map((
       AddressOfContact address,
     ) {
-      counter ++;
+      counter++;
       return ExpansionPanelRadio(
         headerBuilder: (context, isExpanded) => ListTile(
           title: Text(address.label),

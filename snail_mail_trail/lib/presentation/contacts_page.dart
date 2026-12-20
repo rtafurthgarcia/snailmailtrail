@@ -56,7 +56,7 @@ class ContactsPage extends WatchingWidget {
               title: Text(
                 "${contacts[index].firstName} ${contacts[index].lastName}",
               ),
-              subtitle: Text(contacts[index].dateOfBirth.toString()),
+              subtitle: Text(contacts[index].dateOfBirth?.toString() ?? "",),
             ),
           );
         },

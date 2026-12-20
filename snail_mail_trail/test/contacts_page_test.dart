@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:snail_mail_trail/data/models.dart';
-import 'package:snail_mail_trail/domain/managers/address_widget_manager.dart';
-import 'package:snail_mail_trail/domain/managers/address_widget_manager_impl.dart';
+import 'package:snail_mail_trail/domain/managers/addressofcontact_manager.dart';
+import 'package:snail_mail_trail/domain/managers/addressofcontact_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
@@ -45,7 +45,7 @@ void main() {
       ]),
     );
     when(() => mockRepository.saveContactWithAddresses(any())).thenAnswer(
-      (_) async {},
+      (_) async => 1,
     );
     when(() => mockRepository.getContact(any())).thenAnswer(
       (invocation) async =>
@@ -60,8 +60,8 @@ void main() {
     di.registerCachedFactory<ContactPageManager>(
       () => ContactPageManagerImpl(di<ContactsRepository>()),
     );
-    di.registerCachedFactory<AddressWidgetManager>(
-      () => AddressWidgetManagerImpl(di<ContactsRepository>()),
+    di.registerCachedFactory<AddressOfContactManager>(
+      () => AddressOfContactManagerImpl(di<ContactsRepository>()),
     );
   });
 

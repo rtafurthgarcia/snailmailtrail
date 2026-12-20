@@ -60,12 +60,8 @@ class ContactsRepositoryImpl implements ContactsRepository {
   }
 
   @override
-  Future<void> saveContactWithAddresses(Contact updatedContact) async {
-    final contact = await _contactBox.getAsync(updatedContact.id);
-    if (contact == null) {
-      throw Exception("Contact with id ${updatedContact.id} not found");
-    }
-    await _contactBox.putAsync(updatedContact);
+  Future<int> saveContactWithAddresses(Contact updatedContact) async {
+    return _contactBox.putAsync(updatedContact);
   }
 
   @override
