@@ -14,4 +14,9 @@ abstract class ContactPageManager {
 
   Command<int, void> get loadContactFromIdCommand;
   Command<void, void> get updateContactCommand;
+
+  /// Marks [address] as the single preferred address, unsetting the flag on
+  /// every other address. Passing `null` clears the preferred flag on all
+  /// addresses.
+  void setPreferredAddress(AddressOfContact? address);
 }

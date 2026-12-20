@@ -51,24 +51,6 @@ class ContactsRepositoryImpl implements ContactsRepository {
   }
 
   @override
-  Future<void> insertAddressToContact(Address newAddress, Contact originalContact) {
-    // TODO: implement insertAddressToContact
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<void> insertContact(Contact newContact) {
-    // TODO: implement insertContact
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<void> updateAddressOfContact(Address updatedAddress, Contact originalContact) {
-    // TODO: implement updateAddressOfContact
-    throw UnimplementedError();
-  }
-
-  @override
   Future<Contact> getContact(int id) async {
     final contact = await _contactBox.getAsync(id);
     if (contact == null) {
@@ -78,7 +60,7 @@ class ContactsRepositoryImpl implements ContactsRepository {
   }
 
   @override
-  Future<void> updateContact(Contact updatedContact) async {
+  Future<void> saveContactWithAddresses(Contact updatedContact) async {
     final contact = await _contactBox.getAsync(updatedContact.id);
     if (contact == null) {
       throw Exception("Contact with id ${updatedContact.id} not found");

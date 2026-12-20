@@ -21,7 +21,7 @@ class _ContactPageState extends State<ContactPage> {
   final FocusNode middleNameFocusNode = FocusNode();
   final FocusNode newAddressFocusNode = FocusNode();
 
-  final _formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormBuilderState>();
 
   @override
   void dispose() {
@@ -63,9 +63,16 @@ class _ContactPageState extends State<ContactPage> {
                 : Text("New Contact"),
             actions: [
               IconButton(
+                key: const Key('contact_save'),
                 icon: const Icon(Icons.save),
                 tooltip: "Save contact",
-                onPressed: () {},
+                onPressed: () {
+                  final isValid =
+                      _formKey.currentState?.saveAndValidate() ?? false;
+                  if (isValid) {
+                    di<ContactPageManager>().updateContactCommand.run();
+                  }
+                },
               ),
               IconButton(
                 icon: const Icon(Icons.delete),
@@ -118,15 +125,21 @@ class _ContactPageState extends State<ContactPage> {
             child: Column(
               children: [
                 FormBuilderTextField(
+                  key: const Key('contact_firstName'),
                   decoration: InputDecoration(labelText: "First name"),
                   name: 'firstName',
                   initialValue: firstName ?? "",
                   autofocus: true,
+                  onChanged: (value) =>
+                      di<ContactPageManager>().firstName.value = value,
                 ),
                 if (middleName != null)
                   FormBuilderTextField(
+                    key: const Key('contact_middleName'),
                     name: 'middleName',
                     initialValue: middleName,
+                    onChanged: (value) =>
+                        di<ContactPageManager>().middleName.value = value,
                     focusNode: middleNameFocusNode,
                     decoration: InputDecoration(
                       labelText: 'Middle name',
@@ -139,12 +152,16 @@ class _ContactPageState extends State<ContactPage> {
                     ),
                   ),
                 FormBuilderTextField(
+                  key: const Key('contact_lastName'),
                   decoration: InputDecoration(labelText: "Last name"),
                   name: 'lastName',
                   initialValue: lastName ?? "",
+                  onChanged: (value) =>
+                      di<ContactPageManager>().lastName.value = value,
                 ),
                 if (dateOfBirth != null)
                   FormBuilderDateTimePicker(
+                    key: const Key('contact_dateOfBirth'),
                     decoration: InputDecoration(
                       labelText: 'Date of birth',
                       suffix: IconButton(
@@ -155,14 +172,27 @@ class _ContactPageState extends State<ContactPage> {
                       ),
                     ),
                     name: 'dateOfBirth',
+                    lastDate: DateTime.now(),
                     initialValue: dateOfBirth,
                     focusNode: dateOfBirthFocusNode,
+                    onChanged: (value) =>
+                        di<ContactPageManager>().dateOfBirth.value = value,
+                    inputType: InputType.date,
+                    validator: (value) {
+                      if (value != null && value.isAfter(DateTime.now())) {
+                        return 'Date of birth must be in the past';
+                      }
+                      return null;
+                    },
                   ),
 
                 FormBuilderCheckbox(
+                  key: const Key('contact_isMe'),
                   name: 'isMe',
                   title: Text("Is me"),
                   initialValue: isMe,
+                  onChanged: (value) =>
+                      di<ContactPageManager>().isMe.value = value ?? false,
                 ),
                 if (addresses.isNotEmpty)
                   ExpansionPanelList.radio(children: adressesWidgets),

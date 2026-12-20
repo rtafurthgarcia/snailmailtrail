@@ -25,33 +25,46 @@ class ContactPageManagerImpl implements ContactPageManager {
   ListNotifier<AddressOfContact> addresses = ListNotifier<AddressOfContact>();
 
   ContactPageManagerImpl(this._repository);
-  late final Contact _contact;
+
+  Contact? _contact;
 
   @override
   late final loadContactFromIdCommand = Command.createAsyncNoResult<int>(
     (id) async {
-      final _contact = await _repository.getContact(id);
-      firstName.value = _contact.firstName;
-      lastName.value = _contact.lastName;
-      middleName.value = _contact.middleName;
-      dateOfBirth.value = _contact.dateOfBirth;
-      isMe.value = _contact.isMe;
-      addresses = ListNotifier<AddressOfContact>(data: _contact.addresses);
+      final contact = await _repository.getContact(id);
+      _contact = contact;
+      firstName.value = contact.firstName;
+      lastName.value = contact.lastName;
+      middleName.value = contact.middleName;
+      dateOfBirth.value = contact.dateOfBirth;
+      isMe.value = contact.isMe;
+      addresses = ListNotifier<AddressOfContact>(data: contact.addresses);
     }
   );
   
   @override
   late final updateContactCommand = Command.createAsyncNoParamNoResult(
     () async {
-      _contact
+      final contact = _contact ?? Contact();
+      contact
         ..id = id.value
         ..firstName = firstName.value ?? ''
         ..lastName = lastName.value ?? ''
         ..middleName = middleName.value
         ..dateOfBirth = dateOfBirth.value
         ..isMe = isMe.value;
-      
-      //await _repository.updateContact(contact);
+
+      contact.addresses.addAll(addresses);
+      await _repository.saveContactWithAddresses(contact);
     }
   );
+
+  @override
+  void setPreferredAddress(AddressOfContact? address) {
+    addresses.startTransAction();
+    for (final a in addresses) {
+      a.preferred = identical(a, address);
+    }
+    addresses.endTransAction();
+  }
 }

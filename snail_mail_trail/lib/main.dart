@@ -135,11 +135,8 @@ class _MainAppState extends State<MainApp> {
 
   Widget buildBody(BuildContext context) {
     final ready = allReady(
-      timeout: Duration(
-        seconds: 5,
-      ), // its a locally running db so even 5 seconds is too much
       onError: (_, error) {
-        // Handle timeout or initialization errors
+        // Handle initialization errors
         // Without onError, exceptions would be thrown!
         showDialog(
           context: context,
