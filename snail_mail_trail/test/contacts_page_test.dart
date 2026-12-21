@@ -6,8 +6,8 @@ import 'package:snail_mail_trail/domain/managers/address_manager.dart';
 import 'package:snail_mail_trail/domain/managers/address_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
-import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
-import 'package:snail_mail_trail/domain/managers/contacts_manager_impl.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_page_manager.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_page_manager_impl.dart';
 import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
 import 'package:snail_mail_trail/main.dart';
 import 'package:watch_it/watch_it.dart';
@@ -52,10 +52,11 @@ void main() {
           Contact()..id = invocation.positionalArguments.first as int,
     );
 
-    await di.reset();
+    await di.reset(); // TODO: replace by scope!
+    di.registerSingleton<RouteObserver>(RouteObserver<PageRoute>());
     di.registerSingleton<ContactsRepository>(mockRepository);
-    di.registerSingleton<ContactsManager>(
-      ContactsManagerImpl(di<ContactsRepository>()),
+    di.registerSingleton<ContactsPageManager>(
+      ContactsPageManagerImpl(di<ContactsRepository>()),
     );
     di.registerCachedFactory<ContactPageManager>(
       () => ContactPageManagerImpl(di<ContactsRepository>()),

@@ -45,11 +45,9 @@ class _ContactPageState extends State<ContactPage> {
           );
         },
       );
-      if (widget.contactId != null) {
-        di<ContactPageManager>().loadContactFromIdCommand.run(
-          widget.contactId!,
-        );
-      }
+      di<ContactPageManager>().loadContactFromIdCommand.run(
+        widget.contactId,
+      );
     });
 
     final isLoading = watchValue(

@@ -6,11 +6,8 @@ import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
 
 class ContactPageManagerImpl implements ContactPageManager {
-
   final ContactsRepository _repository;
 
-  @override
-  final id = ValueNotifier<int>(0);
   @override
   final firstName = ValueNotifier<String?>(null);
   @override
@@ -28,42 +25,38 @@ class ContactPageManagerImpl implements ContactPageManager {
 
   ContactPageManagerImpl(this._repository);
 
-  Contact? _contact;
+  var _contact = Contact();
 
   @override
-  late final loadContactFromIdCommand = Command.createAsyncNoResult<int>(
-    (id) async {
-      final contact = await _repository.getContact(id);
-      _contact = contact;
-      firstName.value = contact.firstName;
-      lastName.value = contact.lastName;
-      middleName.value = contact.middleName;
-      dateOfBirth.value = contact.dateOfBirth;
-      isMe.value = contact.isMe;
-      addresses = ListNotifier<Address>(data: contact.addresses);
-      preferredAddress.value = contact.preferedAddress.target;
+  late final loadContactFromIdCommand = Command.createAsyncNoResult<int?>((
+    id,
+  ) async {
+    if (id != null) {
+      _contact = await _repository.getContact(id);
     }
-  );
-  
-  @override
-  late final updateContactCommand = Command.createAsyncNoParam<int>(
-    () async {
-      final contact = _contact ?? Contact();
-      contact
-        ..id = id.value
-        ..firstName = firstName.value ?? ''
-        ..lastName = lastName.value ?? ''
-        ..middleName = middleName.value
-        ..dateOfBirth = dateOfBirth.value
-        ..isMe = isMe.value;
+    firstName.value = _contact.firstName;
+    lastName.value = _contact.lastName;
+    middleName.value = _contact.middleName;
+    dateOfBirth.value = _contact.dateOfBirth;
+    isMe.value = _contact.isMe;
+    addresses = ListNotifier<Address>(data: _contact.addresses);
+    preferredAddress.value = _contact.preferedAddress.target;
+  });
 
-      contact.addresses.addAll(addresses);
-      contact.preferedAddress.target = preferredAddress.value;
-      contact.id = await _repository.saveContactWithAddresses(contact);
-      id.value = contact.id;
-      return id.value;
-    }, initialValue: 0
-  )..pipeToCommand(loadContactFromIdCommand);
+  @override
+  late final updateContactCommand = Command.createAsyncNoParam<int>(() async {
+    _contact
+      ..firstName = firstName.value ?? ''
+      ..lastName = lastName.value ?? ''
+      ..middleName = middleName.value
+      ..dateOfBirth = dateOfBirth.value
+      ..isMe = isMe.value;
+
+    _contact.addresses.addAll(addresses);
+    _contact.preferedAddress.target = preferredAddress.value;
+    _repository.saveContactWithAddresses(_contact);
+    return _contact.id;
+  }, initialValue: 0);
 
   @override
   bool isPreferred(Address? address) {
@@ -80,6 +73,6 @@ class ContactPageManagerImpl implements ContactPageManager {
   @override
   void setPreferredAddress(Address? address) {
     preferredAddress.value = address;
-    _contact?.preferedAddress.target = address;
+    _contact.preferedAddress.target = address;
   }
 }

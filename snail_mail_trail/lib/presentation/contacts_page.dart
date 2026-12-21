@@ -1,22 +1,48 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_page_manager.dart';
 import 'package:snail_mail_trail/presentation/widgets/contact_card_widget.dart';
 import 'package:watch_it/watch_it.dart';
 
-class ContactsPage extends WatchingWidget {
+class ContactsPage extends WatchingStatefulWidget {
   const ContactsPage({super.key});
+
+  @override
+  State<ContactsPage> createState() => _ContactsPageState();
+}
+
+class _ContactsPageState extends State<ContactsPage> with RouteAware {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    di<RouteObserver>().subscribe(this, ModalRoute.of(context)!);
+  }
+
+  @override
+  void dispose() {
+    di<RouteObserver>().unsubscribe(this);
+    super.dispose();
+  }
+
+  @override
+  void didPop() {
+    di<ContactsPageManager>().loadContactsCommand.run();
+  }
+
+  @override
+  void didPopNext() {
+    di<ContactsPageManager>().loadContactsCommand.run();
+  }
 
   @override
   Widget build(BuildContext context) {
     callOnce((_) {
-      di<ContactsManager>().loadContactsCommand.run();
+      di<ContactsPageManager>().loadContactsCommand.run();
     });
-
     
     // Use registerHandler to handle command errors
     // Shows error dialog or snackbar when command fails
     registerHandler(
-      select: (ContactsManager m) => m.loadContactsCommand.errors,
+      select: (ContactsPageManager m) => m.loadContactsCommand.errors,
       handler: (context, error, _) {
         // Show error dialog
         showDialog(
@@ -32,7 +58,6 @@ class ContactsPage extends WatchingWidget {
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop();
-                  di<ContactsManager>().loadContactsCommand.run();
                 },
                 child: const Text('Retry'),
               ),
@@ -42,8 +67,8 @@ class ContactsPage extends WatchingWidget {
       },
     );
 
-    final contacts = watchValue((ContactsManager m) => m.loadContactsCommand);
-    final isLoading = watchValue((ContactsManager m) => m.loadContactsCommand.isRunning);
+    final contacts = watchValue((ContactsPageManager m) => m.loadContactsCommand);
+    final isLoading = watchValue((ContactsPageManager m) => m.loadContactsCommand.isRunning);
 
     if (! isLoading) {
       return ListView.separated(

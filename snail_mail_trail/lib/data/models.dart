@@ -106,7 +106,7 @@ class Address {
   @Id()
   int id = 0;
 
-  String? label;
+  String? label = "Home";
 
   /// Formatted address string.
   String? formatted;
