@@ -1,61 +1,60 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/data/models.dart';
-import 'package:snail_mail_trail/domain/managers/addressofcontact_manager.dart';
-import 'package:snail_mail_trail/domain/managers/addressofcontact_manager_impl.dart';
+import 'package:snail_mail_trail/domain/managers/address_manager.dart';
+import 'package:snail_mail_trail/domain/managers/address_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
-import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
 import 'package:watch_it/watch_it.dart';
-import 'dart:io' show Platform;
 
-class AddressOfWidget extends WatchingWidget {
-  const AddressOfWidget({super.key, required this.addressOfContact});
+class AddressWidget extends WatchingWidget {
+  const AddressWidget({super.key, required this.address});
 
-  final AddressOfContact? addressOfContact;
+  final Address? address;
 
   @override
-  Widget build(BuildContext context) {    
+  Widget build(BuildContext context) {
     callOnce((_) {
       // creates a scope when the widget mounts and automatically cleans it up on dispose:
       pushScope(
         init: (getIt) {
-          getIt.registerSingleton<AddressOfContactManager>(
-            AddressOfContactManagerImpl(di.get()),
+          getIt.registerSingleton<AddressManager>(
+            AddressManagerImpl(di.get()),
           );
         },
       );
-      if (addressOfContact != null) {
-        di<AddressOfContactManager>().loadAddressFromContactIdCommand.run(
-          addressOfContact,
-        );
+      if (address != null) {
+        di<AddressManager>().loadAddressCommand.run(address);
       }
     });
 
     final isLoading = watchValue(
       (ContactPageManager m) => m.loadContactFromIdCommand.isRunning,
     );
-    final street = watchValue((AddressOfContactManager m) => m.street);
-    final city = watchValue((AddressOfContactManager m) => m.city);
-    final state = watchValue((AddressOfContactManager m) => m.state);
-    final postalCode = watchValue((AddressOfContactManager m) => m.postalCode);
-    final country = watchValue((AddressOfContactManager m) => m.country); 
-    final isoCountryCode = watchValue((AddressOfContactManager m) => m.isoCountryCode);
-    final subAdministrativeArea = watchValue((AddressOfContactManager m) => m.subAdministrativeArea);
-    final subLocality = watchValue((AddressOfContactManager m) => m.subLocality);
-    final poBox = watchValue((AddressOfContactManager m) => m.poBox);
-    final neighborhood = watchValue((AddressOfContactManager m) => m.neighborhood);
+    watchValue((ContactPageManager m) => m.preferredAddress);
+    final street = watchValue((AddressManager m) => m.street);
+    final city = watchValue((AddressManager m) => m.city);
+    final state = watchValue((AddressManager m) => m.state);
+    final postalCode = watchValue((AddressManager m) => m.postalCode);
+    final country = watchValue((AddressManager m) => m.country);
+    final isoCountryCode = watchValue((AddressManager m) => m.isoCountryCode);
+    final subAdministrativeArea = watchValue((AddressManager m) => m.subAdministrativeArea);
+    final subLocality = watchValue((AddressManager m) => m.subLocality);
+    final poBox = watchValue((AddressManager m) => m.poBox);
+    final neighborhood = watchValue((AddressManager m) => m.neighborhood);
 
-    return isLoading ? CircularProgressIndicator() : Column(
+    return isLoading ? const CircularProgressIndicator() : Column(
       children: [
         FormBuilderTextField(
           key: const Key('address_label'),
           name: 'label',
-          initialValue: addressOfContact?.label,
-          decoration: InputDecoration(labelText: "Label"),
+          initialValue: address?.label,
+          decoration: const InputDecoration(labelText: "Label"),
           onChanged: (value) {
-            if (addressOfContact != null) {
-              addressOfContact!.label = value ?? '';
+            if (address != null) {
+              address!.label = value ?? '';
             }
           },
           validator: (value) {
@@ -65,93 +64,94 @@ class AddressOfWidget extends WatchingWidget {
             }
             final isDuplicate = di<ContactPageManager>().addresses.any(
               (a) =>
-                  !identical(a, addressOfContact) &&
-                  a.label.trim().toLowerCase() == labelText.toLowerCase(),
+                  !identical(a, address) &&
+                  (a.label ?? '').trim().toLowerCase() ==
+                      labelText.toLowerCase(),
             );
             return isDuplicate ? 'Labels must be unique' : null;
           },
         ),
-        
+
         FormBuilderTextField(
           key: const Key('address_street'),
-          decoration: InputDecoration(labelText: "Street"),
+          decoration: const InputDecoration(labelText: "Street"),
           name: 'street',
           initialValue: street ?? "",
           validator: FormBuilderValidators.required(),
         ),
         FormBuilderTextField(
           key: const Key('address_city'),
-          decoration: InputDecoration(labelText: "City"),
+          decoration: const InputDecoration(labelText: "City"),
           name: 'city',
           initialValue: city ?? "",
         ),
         FormBuilderTextField(
           key: const Key('address_state'),
-          decoration: InputDecoration(labelText: "State"),
+          decoration: const InputDecoration(labelText: "State"),
           name: 'state',
           initialValue: state ?? "",
         ),
         FormBuilderTextField(
           key: const Key('address_postalCode'),
-          decoration: InputDecoration(labelText: "Postal code"),
+          decoration: const InputDecoration(labelText: "Postal code"),
           name: 'postalCode',
           initialValue: postalCode ?? "",
           validator: FormBuilderValidators.required(),
         ),
         FormBuilderTextField(
           key: const Key('address_country'),
-          decoration: InputDecoration(labelText: "Country"),
+          decoration: const InputDecoration(labelText: "Country"),
           name: 'country',
           initialValue: country ?? "",
-          validator: FormBuilderValidators.required()
+          validator: FormBuilderValidators.required(),
         ),
-    
+
         if (Platform.isIOS)
           FormBuilderTextField(
             key: const Key('address_isoCountryCode'),
             name: 'isoCountryCode',
             initialValue: isoCountryCode,
-            decoration: InputDecoration(labelText: "ISO Country Code"),
+            decoration: const InputDecoration(labelText: "ISO Country Code"),
           ),
-        if (Platform.isIOS) 
+        if (Platform.isIOS)
           FormBuilderTextField(
             key: const Key('address_subAdministrativeArea'),
             name: 'subAdministrativeArea',
             initialValue: subAdministrativeArea,
-            decoration: InputDecoration(labelText: "Sub administrative area"),
+            decoration: const InputDecoration(labelText: "Sub administrative area"),
           ),
         if (Platform.isIOS)
           FormBuilderTextField(
-              key: const Key('address_subLocality'),
-              name: 'subLocality',
-              initialValue: subLocality,
-              decoration: InputDecoration(labelText: "Sub locality"),
+            key: const Key('address_subLocality'),
+            name: 'subLocality',
+            initialValue: subLocality,
+            decoration: const InputDecoration(labelText: "Sub locality"),
           ),
         if (Platform.isAndroid)
           FormBuilderTextField(
             key: const Key('address_poBox'),
             name: 'poBox',
             initialValue: poBox,
-            decoration: InputDecoration(labelText: "PO Box"),
+            decoration: const InputDecoration(labelText: "PO Box"),
           ),
         if (Platform.isAndroid)
           FormBuilderTextField(
             key: const Key('address_neighborhood'),
             name: 'neighborhood',
             initialValue: neighborhood,
-            decoration: InputDecoration(labelText: "Neighborhood"),
+            decoration: const InputDecoration(labelText: "Neighborhood"),
           ),
-        
+
         FormBuilderCheckbox(
           key: const Key('address_preferred'),
           name: 'preferred',
-          title: Text("Preferred address"),
-          initialValue: addressOfContact?.preferred ?? false,
+          title: const Text("Preferred address"),
+          initialValue: di<ContactPageManager>().isPreferred(address),
           onChanged: (isPreferred) {
-            final address = addressOfContact;
-            if (address == null) return;
+            final current = address;
+            if (current == null) return;
             di<ContactPageManager>().setPreferredAddress(
-              isPreferred == true ? address : null,
+              isPreferred == true ? current : null,
             );
           },
         ),

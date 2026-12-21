@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:snail_mail_trail/data/models.dart';
-import 'package:snail_mail_trail/domain/managers/addressofcontact_manager.dart';
-import 'package:snail_mail_trail/domain/managers/addressofcontact_manager_impl.dart';
+import 'package:snail_mail_trail/domain/managers/address_manager.dart';
+import 'package:snail_mail_trail/domain/managers/address_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
@@ -60,8 +60,8 @@ void main() {
     di.registerCachedFactory<ContactPageManager>(
       () => ContactPageManagerImpl(di<ContactsRepository>()),
     );
-    di.registerCachedFactory<AddressOfContactManager>(
-      () => AddressOfContactManagerImpl(di<ContactsRepository>()),
+    di.registerCachedFactory<AddressManager>(
+      () => AddressManagerImpl(di<ContactsRepository>()),
     );
   });
 
@@ -147,9 +147,18 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('address_label')), findsNWidgets(2));
-      expect(find.text('Labels must be unique'), findsNWidgets(2));
+      // A new address has no label, so it is reported as required.
+      expect(find.text('Label is required'), findsNWidgets(2));
 
-      // Expand the second panel so its fields can be edited.
+      // Expand the first panel and give it a label.
+      await tester.tap(find.byIcon(Icons.expand_more).at(0));
+      await tester.pumpAndSettle();
+
+      final firstLabel = find.byKey(const Key('address_label')).at(0);
+      await tester.enterText(firstLabel, 'Home');
+      await tester.pumpAndSettle();
+
+      // Expand the second panel and reuse the first label: duplicate.
       await tester.tap(find.byIcon(Icons.expand_more).at(1));
       await tester.pumpAndSettle();
 
@@ -159,15 +168,14 @@ void main() {
         matching: find.text('Labels must be unique'),
       );
 
+      await tester.enterText(secondLabel, 'Home');
+      await tester.pumpAndSettle();
+      expect(secondLabelError, findsOneWidget);
+
       // A unique label clears the duplicate error on that address.
       await tester.enterText(secondLabel, 'Work');
       await tester.pumpAndSettle();
       expect(secondLabelError, findsNothing);
-
-      // Reusing an existing label is reported as a duplicate.
-      await tester.enterText(secondLabel, 'Home');
-      await tester.pumpAndSettle();
-      expect(secondLabelError, findsOneWidget);
     },
   );
 
@@ -181,25 +189,24 @@ void main() {
       await tester.tap(find.text('Add address'));
       await tester.pumpAndSettle();
 
-      // New addresses are preferred by default, so there are two at first.
-      expect(find.text('Preferred'), findsNWidgets(2));
+      // No address is preferred by default.
+      expect(find.text('Preferred'), findsNothing);
 
-      // Expand the second panel and toggle its preferred checkbox off and on.
+      // Expand the second panel and mark its address as preferred.
       await tester.tap(find.byIcon(Icons.expand_more).at(1));
       await tester.pumpAndSettle();
 
       final secondPreferred = find.byKey(const Key('address_preferred')).at(1);
       await tester.tap(secondPreferred);
       await tester.pumpAndSettle();
-      await tester.tap(secondPreferred);
-      await tester.pumpAndSettle();
 
       expect(find.text('Preferred'), findsOneWidget);
 
       final addresses = di<ContactPageManager>().addresses;
-      final preferredAddresses = addresses.where((a) => a.preferred).toList();
-      expect(preferredAddresses, hasLength(1));
-      expect(preferredAddresses.single, same(addresses[1]));
+      expect(
+        di<ContactPageManager>().preferredAddress.value,
+        same(addresses[1]),
+      );
     },
   );
 }

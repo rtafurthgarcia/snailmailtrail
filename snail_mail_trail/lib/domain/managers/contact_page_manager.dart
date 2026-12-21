@@ -10,13 +10,16 @@ abstract class ContactPageManager {
   ValueNotifier<bool> get isMe;
   ValueNotifier<String?> get lastName;
   ValueNotifier<String?> get middleName;
-  ListNotifier<AddressOfContact> get addresses;
+  ListNotifier<Address> get addresses;
+  ValueNotifier<Address?> get preferredAddress;
 
   Command<int, void> get loadContactFromIdCommand;
-  Command<void, void> get updateContactCommand;
+  Command<void, int> get updateContactCommand;
 
-  /// Marks [address] as the single preferred address, unsetting the flag on
-  /// every other address. Passing `null` clears the preferred flag on all
-  /// addresses.
-  void setPreferredAddress(AddressOfContact? address);
+  /// Returns whether [address] is the contact's preferred address.
+  bool isPreferred(Address? address);
+
+  /// Sets [address] as the contact's preferred address, or clears the
+  /// preference when [address] is `null`.
+  void setPreferredAddress(Address? address);
 }

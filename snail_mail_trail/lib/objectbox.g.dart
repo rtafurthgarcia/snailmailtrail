@@ -22,7 +22,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 9165972952056502028),
     name: 'Address',
-    lastPropertyId: const obx_int.IdUid(12, 5618676657778291291),
+    lastPropertyId: const obx_int.IdUid(14, 8088440121060992276),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -97,50 +97,19 @@ final _entities = <obx_int.ModelEntity>[
         type: 9,
         flags: 0,
       ),
-    ],
-    relations: <obx_int.ModelRelation>[],
-    backlinks: <obx_int.ModelBacklink>[],
-  ),
-  obx_int.ModelEntity(
-    id: const obx_int.IdUid(2, 1253938278773978609),
-    name: 'AddressOfContact',
-    lastPropertyId: const obx_int.IdUid(5, 5514375364436213123),
-    flags: 0,
-    properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 2330261150188310933),
-        name: 'id',
-        type: 6,
-        flags: 1,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 141039943880253669),
+        id: const obx_int.IdUid(13, 2832473200320698898),
         name: 'contactId',
         type: 11,
         flags: 520,
-        indexId: const obx_int.IdUid(1, 1428716067480191302),
+        indexId: const obx_int.IdUid(16, 2826226648107522647),
         relationField: 'contact',
         relationTarget: 'Contact',
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 3549974885373709936),
-        name: 'addressId',
-        type: 11,
-        flags: 520,
-        indexId: const obx_int.IdUid(2, 589327952200788358),
-        relationField: 'address',
-        relationTarget: 'Address',
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(4, 3905284359862976306),
+        id: const obx_int.IdUid(14, 8088440121060992276),
         name: 'label',
         type: 9,
-        flags: 0,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(5, 5514375364436213123),
-        name: 'preferred',
-        type: 1,
         flags: 0,
       ),
     ],
@@ -150,7 +119,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(3, 7087953389863388328),
     name: 'Contact',
-    lastPropertyId: const obx_int.IdUid(6, 7131745696616409501),
+    lastPropertyId: const obx_int.IdUid(7, 1360230616037171822),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -192,12 +161,21 @@ final _entities = <obx_int.ModelEntity>[
         type: 1,
         flags: 0,
       ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(7, 1360230616037171822),
+        name: 'preferedAddressId',
+        type: 11,
+        flags: 520,
+        indexId: const obx_int.IdUid(17, 3790206438258977538),
+        relationField: 'preferedAddress',
+        relationTarget: 'Address',
+      ),
     ],
     relations: <obx_int.ModelRelation>[],
     backlinks: <obx_int.ModelBacklink>[
       obx_int.ModelBacklink(
         name: 'addresses',
-        srcEntity: 'AddressOfContact',
+        srcEntity: 'Address',
         srcField: 'contact',
       ),
     ],
@@ -256,7 +234,7 @@ final _entities = <obx_int.ModelEntity>[
         flags: 520,
         indexId: const obx_int.IdUid(9, 905176875208120362),
         relationField: 'sender',
-        relationTarget: 'AddressOfContact',
+        relationTarget: 'Address',
       ),
       obx_int.ModelProperty(
         id: const obx_int.IdUid(8, 3738807499948571430),
@@ -265,7 +243,7 @@ final _entities = <obx_int.ModelEntity>[
         flags: 520,
         indexId: const obx_int.IdUid(10, 5273804987775075454),
         relationField: 'receiver',
-        relationTarget: 'AddressOfContact',
+        relationTarget: 'Address',
       ),
     ],
     relations: <obx_int.ModelRelation>[
@@ -478,12 +456,18 @@ obx_int.ModelDefinition getObjectBoxModel() {
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
     lastEntityId: const obx_int.IdUid(8, 5769418774636060229),
-    lastIndexId: const obx_int.IdUid(15, 4877867885223883742),
+    lastIndexId: const obx_int.IdUid(17, 3790206438258977538),
     lastRelationId: const obx_int.IdUid(1, 5628804798470484577),
     lastSequenceId: const obx_int.IdUid(0, 0),
-    retiredEntityUids: const [],
-    retiredIndexUids: const [],
-    retiredPropertyUids: const [],
+    retiredEntityUids: const [1253938278773978609],
+    retiredIndexUids: const [1428716067480191302, 589327952200788358],
+    retiredPropertyUids: const [
+      2330261150188310933,
+      141039943880253669,
+      3549974885373709936,
+      3905284359862976306,
+      5514375364436213123,
+    ],
     retiredRelationUids: const [],
     modelVersion: 5,
     modelVersionParserMinimum: 5,
@@ -493,7 +477,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
   final bindings = <Type, obx_int.EntityDefinition>{
     Address: obx_int.EntityDefinition<Address>(
       model: _entities[0],
-      toOneRelations: (Address object) => [],
+      toOneRelations: (Address object) => [object.contact],
       toManyRelations: (Address object) => {},
       getId: (Address object) => object.id,
       setId: (Address object, int id) {
@@ -533,7 +517,10 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final neighborhoodOffset = object.neighborhood == null
             ? null
             : fbb.writeString(object.neighborhood!);
-        fbb.startTable(13);
+        final labelOffset = object.label == null
+            ? null
+            : fbb.writeString(object.label!);
+        fbb.startTable(15);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, formattedOffset);
         fbb.addOffset(2, streetOffset);
@@ -546,6 +533,8 @@ obx_int.ModelDefinition getObjectBoxModel() {
         fbb.addOffset(9, subLocalityOffset);
         fbb.addOffset(10, poBoxOffset);
         fbb.addOffset(11, neighborhoodOffset);
+        fbb.addInt64(12, object.contact.targetId);
+        fbb.addOffset(13, labelOffset);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -577,72 +566,27 @@ obx_int.ModelDefinition getObjectBoxModel() {
           ..poBox = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 24)
           ..neighborhood = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 26);
-
-        return object;
-      },
-    ),
-    AddressOfContact: obx_int.EntityDefinition<AddressOfContact>(
-      model: _entities[1],
-      toOneRelations: (AddressOfContact object) => [
-        object.contact,
-        object.address,
-      ],
-      toManyRelations: (AddressOfContact object) => {},
-      getId: (AddressOfContact object) => object.id,
-      setId: (AddressOfContact object, int id) {
-        object.id = id;
-      },
-      objectToFB: (AddressOfContact object, fb.Builder fbb) {
-        final labelOffset = fbb.writeString(object.label);
-        fbb.startTable(6);
-        fbb.addInt64(0, object.id);
-        fbb.addInt64(1, object.contact.targetId);
-        fbb.addInt64(2, object.address.targetId);
-        fbb.addOffset(3, labelOffset);
-        fbb.addBool(4, object.preferred);
-        fbb.finish(fbb.endTable());
-        return object.id;
-      },
-      objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
-        final rootOffset = buffer.derefObject(0);
-
-        final object = AddressOfContact()
-          ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
+              .vTableGetNullable(buffer, rootOffset, 26)
           ..label = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 10, '')
-          ..preferred = const fb.BoolReader().vTableGet(
-            buffer,
-            rootOffset,
-            12,
-            false,
-          );
+              .vTableGetNullable(buffer, rootOffset, 30);
         object.contact.targetId = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,
-          6,
+          28,
           0,
         );
         object.contact.attach(store);
-        object.address.targetId = const fb.Int64Reader().vTableGet(
-          buffer,
-          rootOffset,
-          8,
-          0,
-        );
-        object.address.attach(store);
         return object;
       },
     ),
     Contact: obx_int.EntityDefinition<Contact>(
-      model: _entities[2],
-      toOneRelations: (Contact object) => [],
+      model: _entities[1],
+      toOneRelations: (Contact object) => [object.preferedAddress],
       toManyRelations: (Contact object) => {
-        obx_int.RelInfo<AddressOfContact>.toOneBacklink(
-          2,
+        obx_int.RelInfo<Address>.toOneBacklink(
+          13,
           object.id,
-          (AddressOfContact srcObject) => srcObject.contact,
+          (Address srcObject) => srcObject.contact,
         ): object.addresses,
       },
       getId: (Contact object) => object.id,
@@ -659,13 +603,14 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final lastNameOffset = object.lastName == null
             ? null
             : fbb.writeString(object.lastName!);
-        fbb.startTable(7);
+        fbb.startTable(8);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, firstNameOffset);
         fbb.addOffset(2, middleNameOffset);
         fbb.addOffset(3, lastNameOffset);
         fbb.addInt64(4, object.dateOfBirth?.millisecondsSinceEpoch);
         fbb.addBool(5, object.isMe);
+        fbb.addInt64(6, object.preferedAddress.targetId);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -694,20 +639,27 @@ obx_int.ModelDefinition getObjectBoxModel() {
             14,
             false,
           );
+        object.preferedAddress.targetId = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          16,
+          0,
+        );
+        object.preferedAddress.attach(store);
         obx_int.InternalToManyAccess.setRelInfo<Contact>(
           object.addresses,
           store,
-          obx_int.RelInfo<AddressOfContact>.toOneBacklink(
-            2,
+          obx_int.RelInfo<Address>.toOneBacklink(
+            13,
             object.id,
-            (AddressOfContact srcObject) => srcObject.contact,
+            (Address srcObject) => srcObject.contact,
           ),
         );
         return object;
       },
     ),
     Mail: obx_int.EntityDefinition<Mail>(
-      model: _entities[3],
+      model: _entities[2],
       toOneRelations: (Mail object) => [
         object.type,
         object.sender,
@@ -805,7 +757,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
     ),
     MailType: obx_int.EntityDefinition<MailType>(
-      model: _entities[4],
+      model: _entities[3],
       toOneRelations: (MailType object) => [],
       toManyRelations: (MailType object) => {
         obx_int.RelInfo<Mail>.toOneBacklink(
@@ -847,7 +799,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
     ),
     Photo: obx_int.EntityDefinition<Photo>(
-      model: _entities[5],
+      model: _entities[4],
       toOneRelations: (Photo object) => [object.fromMail, object.type],
       toManyRelations: (Photo object) => {},
       getId: (Photo object) => object.id,
@@ -921,7 +873,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
     ),
     PhotoType: obx_int.EntityDefinition<PhotoType>(
-      model: _entities[6],
+      model: _entities[5],
       toOneRelations: (PhotoType object) => [],
       toManyRelations: (PhotoType object) => {
         obx_int.RelInfo<Photo>.toOneBacklink(
@@ -965,7 +917,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
     ),
     Tag: obx_int.EntityDefinition<Tag>(
-      model: _entities[7],
+      model: _entities[6],
       toOneRelations: (Tag object) => [],
       toManyRelations: (Tag object) => {
         obx_int.RelInfo<Mail>.toManyBacklink(1, object.id): object.mails,
@@ -1066,33 +1018,15 @@ class Address_ {
   static final neighborhood = obx.QueryStringProperty<Address>(
     _entities[0].properties[11],
   );
-}
 
-/// [AddressOfContact] entity fields to define ObjectBox queries.
-class AddressOfContact_ {
-  /// See [AddressOfContact.id].
-  static final id = obx.QueryIntegerProperty<AddressOfContact>(
-    _entities[1].properties[0],
+  /// See [Address.contact].
+  static final contact = obx.QueryRelationToOne<Address, Contact>(
+    _entities[0].properties[12],
   );
 
-  /// See [AddressOfContact.contact].
-  static final contact = obx.QueryRelationToOne<AddressOfContact, Contact>(
-    _entities[1].properties[1],
-  );
-
-  /// See [AddressOfContact.address].
-  static final address = obx.QueryRelationToOne<AddressOfContact, Address>(
-    _entities[1].properties[2],
-  );
-
-  /// See [AddressOfContact.label].
-  static final label = obx.QueryStringProperty<AddressOfContact>(
-    _entities[1].properties[3],
-  );
-
-  /// See [AddressOfContact.preferred].
-  static final preferred = obx.QueryBooleanProperty<AddressOfContact>(
-    _entities[1].properties[4],
+  /// See [Address.label].
+  static final label = obx.QueryStringProperty<Address>(
+    _entities[0].properties[13],
   );
 }
 
@@ -1100,79 +1034,84 @@ class AddressOfContact_ {
 class Contact_ {
   /// See [Contact.id].
   static final id = obx.QueryIntegerProperty<Contact>(
-    _entities[2].properties[0],
+    _entities[1].properties[0],
   );
 
   /// See [Contact.firstName].
   static final firstName = obx.QueryStringProperty<Contact>(
-    _entities[2].properties[1],
+    _entities[1].properties[1],
   );
 
   /// See [Contact.middleName].
   static final middleName = obx.QueryStringProperty<Contact>(
-    _entities[2].properties[2],
+    _entities[1].properties[2],
   );
 
   /// See [Contact.lastName].
   static final lastName = obx.QueryStringProperty<Contact>(
-    _entities[2].properties[3],
+    _entities[1].properties[3],
   );
 
   /// See [Contact.dateOfBirth].
   static final dateOfBirth = obx.QueryDateProperty<Contact>(
-    _entities[2].properties[4],
+    _entities[1].properties[4],
   );
 
   /// See [Contact.isMe].
   static final isMe = obx.QueryBooleanProperty<Contact>(
-    _entities[2].properties[5],
+    _entities[1].properties[5],
+  );
+
+  /// See [Contact.preferedAddress].
+  static final preferedAddress = obx.QueryRelationToOne<Contact, Address>(
+    _entities[1].properties[6],
   );
 
   /// see [Contact.addresses]
-  static final addresses = obx.QueryBacklinkToMany<AddressOfContact, Contact>(
-    AddressOfContact_.contact,
+  static final addresses = obx.QueryBacklinkToMany<Address, Contact>(
+    Address_.contact,
   );
 }
 
 /// [Mail] entity fields to define ObjectBox queries.
 class Mail_ {
   /// See [Mail.id].
-  static final id = obx.QueryIntegerProperty<Mail>(_entities[3].properties[0]);
+  static final id = obx.QueryIntegerProperty<Mail>(_entities[2].properties[0]);
 
   /// See [Mail.object].
   static final object = obx.QueryStringProperty<Mail>(
-    _entities[3].properties[1],
+    _entities[2].properties[1],
   );
 
   /// See [Mail.body].
-  static final body = obx.QueryStringProperty<Mail>(_entities[3].properties[2]);
+  static final body = obx.QueryStringProperty<Mail>(_entities[2].properties[2]);
 
   /// See [Mail.receivedOrSentAt].
   static final receivedOrSentAt = obx.QueryDateProperty<Mail>(
-    _entities[3].properties[3],
+    _entities[2].properties[3],
   );
 
   /// See [Mail.cost].
-  static final cost = obx.QueryDoubleProperty<Mail>(_entities[3].properties[4]);
+  static final cost = obx.QueryDoubleProperty<Mail>(_entities[2].properties[4]);
 
   /// See [Mail.type].
   static final type = obx.QueryRelationToOne<Mail, MailType>(
-    _entities[3].properties[5],
+    _entities[2].properties[5],
   );
 
   /// See [Mail.sender].
-  static final sender = obx.QueryRelationToOne<Mail, AddressOfContact>(
-    _entities[3].properties[6],
+  static final sender = obx.QueryRelationToOne<Mail, Address>(
+    _entities[2].properties[6],
   );
 
   /// See [Mail.receiver].
-  static final receiver = obx.QueryRelationToOne<Mail, AddressOfContact>(
-    _entities[3].properties[7],
+  static final receiver = obx.QueryRelationToOne<Mail, Address>(
+    _entities[2].properties[7],
   );
 
   /// see [Mail.tags]
   static final tags = obx.QueryRelationToMany<Mail, Tag>(
-    _entities[3].relations[0],
+    _entities[2].relations[0],
   );
 
   /// see [Mail.photos]
@@ -1183,12 +1122,12 @@ class Mail_ {
 class MailType_ {
   /// See [MailType.id].
   static final id = obx.QueryIntegerProperty<MailType>(
-    _entities[4].properties[0],
+    _entities[3].properties[0],
   );
 
   /// See [MailType.name].
   static final name = obx.QueryStringProperty<MailType>(
-    _entities[4].properties[1],
+    _entities[3].properties[1],
   );
 
   /// see [MailType.ofType]
@@ -1198,44 +1137,44 @@ class MailType_ {
 /// [Photo] entity fields to define ObjectBox queries.
 class Photo_ {
   /// See [Photo.id].
-  static final id = obx.QueryIntegerProperty<Photo>(_entities[5].properties[0]);
+  static final id = obx.QueryIntegerProperty<Photo>(_entities[4].properties[0]);
 
   /// See [Photo.pageNumber].
   static final pageNumber = obx.QueryIntegerProperty<Photo>(
-    _entities[5].properties[1],
+    _entities[4].properties[1],
   );
 
   /// See [Photo.addedOn].
   static final addedOn = obx.QueryDateProperty<Photo>(
-    _entities[5].properties[2],
+    _entities[4].properties[2],
   );
 
   /// See [Photo.uri].
-  static final uri = obx.QueryStringProperty<Photo>(_entities[5].properties[3]);
+  static final uri = obx.QueryStringProperty<Photo>(_entities[4].properties[3]);
 
   /// See [Photo.parsedContent].
   static final parsedContent = obx.QueryStringProperty<Photo>(
-    _entities[5].properties[4],
+    _entities[4].properties[4],
   );
 
   /// See [Photo.metadata].
   static final metadata = obx.QueryStringProperty<Photo>(
-    _entities[5].properties[5],
+    _entities[4].properties[5],
   );
 
   /// See [Photo.ocrEngine].
   static final ocrEngine = obx.QueryStringProperty<Photo>(
-    _entities[5].properties[6],
+    _entities[4].properties[6],
   );
 
   /// See [Photo.fromMail].
   static final fromMail = obx.QueryRelationToOne<Photo, Mail>(
-    _entities[5].properties[7],
+    _entities[4].properties[7],
   );
 
   /// See [Photo.type].
   static final type = obx.QueryRelationToOne<Photo, PhotoType>(
-    _entities[5].properties[8],
+    _entities[4].properties[8],
   );
 }
 
@@ -1243,12 +1182,12 @@ class Photo_ {
 class PhotoType_ {
   /// See [PhotoType.id].
   static final id = obx.QueryIntegerProperty<PhotoType>(
-    _entities[6].properties[0],
+    _entities[5].properties[0],
   );
 
   /// See [PhotoType.name].
   static final name = obx.QueryStringProperty<PhotoType>(
-    _entities[6].properties[1],
+    _entities[5].properties[1],
   );
 
   /// see [PhotoType.ofType]
@@ -1258,8 +1197,8 @@ class PhotoType_ {
 /// [Tag] entity fields to define ObjectBox queries.
 class Tag_ {
   /// See [Tag.id].
-  static final id = obx.QueryIntegerProperty<Tag>(_entities[7].properties[0]);
+  static final id = obx.QueryIntegerProperty<Tag>(_entities[6].properties[0]);
 
   /// See [Tag.value].
-  static final value = obx.QueryStringProperty<Tag>(_entities[7].properties[1]);
+  static final value = obx.QueryStringProperty<Tag>(_entities[6].properties[1]);
 }

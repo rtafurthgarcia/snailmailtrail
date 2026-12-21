@@ -22,6 +22,8 @@ dependencies:
   form_builder_validators: ^11.3.0
   country_codes_plus: ^5.2.1
   listen_it: ^6.0.0
+  intl: ^0.20.3
+  rand: ^6.0.2
 
 dev_dependencies:
   flutter_test:

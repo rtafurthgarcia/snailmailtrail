@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_manager.dart';
+import 'package:snail_mail_trail/presentation/widgets/contact_card_widget.dart';
 import 'package:watch_it/watch_it.dart';
 
 class ContactsPage extends WatchingWidget {
@@ -49,16 +50,7 @@ class ContactsPage extends WatchingWidget {
         padding: const EdgeInsets.all(8),
         itemCount: contacts.length,
         itemBuilder: (BuildContext context, int index) {
-          return Card.filled(
-            key: Key("c${contacts[index].id}"),
-            child: ListTile(
-              leading: Icon(Icons.person),
-              title: Text(
-                "${contacts[index].firstName} ${contacts[index].lastName}",
-              ),
-              subtitle: Text(contacts[index].dateOfBirth?.toString() ?? "",),
-            ),
-          );
+          return ContactCard(contact: contacts[index]);
         },
         separatorBuilder: (BuildContext context, int index) {
           return index % 5 == 0
@@ -75,7 +67,7 @@ class ContactsPage extends WatchingWidget {
         },
       );
     } else {
-      return CircularProgressIndicator();
+      return Center(child: CircularProgressIndicator());
     }
   }
 }

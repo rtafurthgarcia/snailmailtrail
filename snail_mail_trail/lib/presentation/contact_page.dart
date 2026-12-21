@@ -1,11 +1,9 @@
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/data/models.dart';
-import 'package:snail_mail_trail/domain/managers/addressofcontact_manager.dart';
-import 'package:snail_mail_trail/domain/managers/addressofcontact_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
-import 'package:snail_mail_trail/presentation/widgets/addressof_widget.dart';
+import 'package:snail_mail_trail/presentation/widgets/address_widget.dart';
 import 'package:watch_it/watch_it.dart';
 
 class ContactPage extends WatchingStatefulWidget {
@@ -110,20 +108,23 @@ class _ContactPageState extends State<ContactPage> {
     final isMe = watchValue((ContactPageManager m) => m.isMe);
 
     final addresses = watchValue((ContactPageManager m) => m.addresses);
+    watchValue((ContactPageManager m) => m.preferredAddress);
     var counter = 0;
     final List<ExpansionPanelRadio> adressesWidgets = addresses.map((
-      AddressOfContact address,
+      Address address,
     ) {
       counter++;
       return ExpansionPanelRadio(
         headerBuilder: (context, isExpanded) => ListTile(
-          title: Text(address.label),
-          subtitle: address.preferred ? Text("Preferred") : null,
+          title: Text(address.label ?? ''),
+          subtitle: di<ContactPageManager>().isPreferred(address)
+              ? const Text("Preferred")
+              : null,
         ),
         value: counter,
         body: Padding(
           padding: const EdgeInsets.all(16.0),
-          child: AddressOfWidget(addressOfContact: address),
+          child: AddressWidget(address: address),
         ),
       );
     }).toList();
@@ -223,7 +224,7 @@ class _ContactPageState extends State<ContactPage> {
               ElevatedButton.icon(
                 onPressed: () {
                   di.get<ContactPageManager>().addresses.add(
-                    AddressOfContact(),
+                    Address(),
                   );
                 },
                 label: Text("Add address"),

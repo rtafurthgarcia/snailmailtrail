@@ -6,7 +6,7 @@ import 'package:snail_mail_trail/objectbox.g.dart';
 class ContactsRepositoryImpl implements ContactsRepository {
   final DatabaseService _database;
   late final Box<Contact> _contactBox;
-  late final Box<AddressOfContact> _addressBox;
+  late final Box<Address> _addressBox;
   final List<Contact> displayedContacts = List.empty(growable: true); 
 
   ContactsRepositoryImpl(this._database) {
@@ -15,12 +15,12 @@ class ContactsRepositoryImpl implements ContactsRepository {
     }
 
     _contactBox = _database.store!.box<Contact>();
-    _addressBox = _database.store!.box<AddressOfContact>();
+    _addressBox = _database.store!.box<Address>();
   }
 
   @override
-  Future<void> deleteAddressOfContact(int id, Contact originalContact) {
-    // TODO: implement deleteAddressOfContact
+  Future<void> deleteAddress(int id, Contact originalContact) {
+    // TODO: implement deleteAddress
     throw UnimplementedError();
   }
 
@@ -65,11 +65,11 @@ class ContactsRepositoryImpl implements ContactsRepository {
   }
 
   @override
-  Future<Address> getSpecificAddress(int addressOfContactId) async {
-    final address = await _addressBox.getAsync(addressOfContactId);
-    if (address == null || address.address.target == null) {
-      throw Exception("Address of contact with id $addressOfContactId not found");
+  Future<Address> getSpecificAddress(int addressId) async {
+    final address = await _addressBox.getAsync(addressId);
+    if (address == null) {
+      throw Exception("Address with id $addressId not found");
     }
-    return address.address.target!;
+    return address;
   }
 }

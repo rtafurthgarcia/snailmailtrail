@@ -22,7 +22,9 @@ class ContactPageManagerImpl implements ContactPageManager {
   @override
   final isMe = ValueNotifier<bool>(false);
   @override
-  ListNotifier<AddressOfContact> addresses = ListNotifier<AddressOfContact>();
+  ListNotifier<Address> addresses = ListNotifier<Address>();
+  @override
+  final preferredAddress = ValueNotifier<Address?>(null);
 
   ContactPageManagerImpl(this._repository);
 
@@ -38,12 +40,13 @@ class ContactPageManagerImpl implements ContactPageManager {
       middleName.value = contact.middleName;
       dateOfBirth.value = contact.dateOfBirth;
       isMe.value = contact.isMe;
-      addresses = ListNotifier<AddressOfContact>(data: contact.addresses);
+      addresses = ListNotifier<Address>(data: contact.addresses);
+      preferredAddress.value = contact.preferedAddress.target;
     }
   );
   
   @override
-  late final updateContactCommand = Command.createAsyncNoParamNoResult(
+  late final updateContactCommand = Command.createAsyncNoParam<int>(
     () async {
       final contact = _contact ?? Contact();
       contact
@@ -55,17 +58,28 @@ class ContactPageManagerImpl implements ContactPageManager {
         ..isMe = isMe.value;
 
       contact.addresses.addAll(addresses);
+      contact.preferedAddress.target = preferredAddress.value;
       contact.id = await _repository.saveContactWithAddresses(contact);
       id.value = contact.id;
-    }
+      return id.value;
+    }, initialValue: 0
   )..pipeToCommand(loadContactFromIdCommand);
 
   @override
-  void setPreferredAddress(AddressOfContact? address) {
-    addresses.startTransAction();
-    for (final a in addresses) {
-      a.preferred = identical(a, address);
+  bool isPreferred(Address? address) {
+    final preferred = preferredAddress.value;
+    if (address == null || preferred == null) {
+      return false;
     }
-    addresses.endTransAction();
+    if (address.id != 0 && preferred.id != 0) {
+      return address.id == preferred.id;
+    }
+    return identical(address, preferred);
+  }
+
+  @override
+  void setPreferredAddress(Address? address) {
+    preferredAddress.value = address;
+    _contact?.preferedAddress.target = address;
   }
 }

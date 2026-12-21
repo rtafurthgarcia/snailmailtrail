@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:9165972952056502028",
-      "lastPropertyId": "12:5618676657778291291",
+      "lastPropertyId": "14:8088440121060992276",
       "name": "Address",
       "properties": [
         {
@@ -68,53 +68,26 @@
           "id": "12:5618676657778291291",
           "name": "neighborhood",
           "type": 9
-        }
-      ],
-      "relations": []
-    },
-    {
-      "id": "2:1253938278773978609",
-      "lastPropertyId": "5:5514375364436213123",
-      "name": "AddressOfContact",
-      "properties": [
-        {
-          "id": "1:2330261150188310933",
-          "name": "id",
-          "type": 6,
-          "flags": 1
         },
         {
-          "id": "2:141039943880253669",
+          "id": "13:2832473200320698898",
           "name": "contactId",
-          "indexId": "1:1428716067480191302",
+          "indexId": "16:2826226648107522647",
           "type": 11,
           "flags": 520,
           "relationTarget": "Contact"
         },
         {
-          "id": "3:3549974885373709936",
-          "name": "addressId",
-          "indexId": "2:589327952200788358",
-          "type": 11,
-          "flags": 520,
-          "relationTarget": "Address"
-        },
-        {
-          "id": "4:3905284359862976306",
+          "id": "14:8088440121060992276",
           "name": "label",
           "type": 9
-        },
-        {
-          "id": "5:5514375364436213123",
-          "name": "preferred",
-          "type": 1
         }
       ],
       "relations": []
     },
     {
       "id": "3:7087953389863388328",
-      "lastPropertyId": "6:7131745696616409501",
+      "lastPropertyId": "7:1360230616037171822",
       "name": "Contact",
       "properties": [
         {
@@ -153,6 +126,14 @@
           "id": "6:7131745696616409501",
           "name": "isMe",
           "type": 1
+        },
+        {
+          "id": "7:1360230616037171822",
+          "name": "preferedAddressId",
+          "indexId": "17:3790206438258977538",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Address"
         }
       ],
       "relations": []
@@ -206,7 +187,7 @@
           "indexId": "9:905176875208120362",
           "type": 11,
           "flags": 520,
-          "relationTarget": "AddressOfContact"
+          "relationTarget": "Address"
         },
         {
           "id": "8:3738807499948571430",
@@ -214,7 +195,7 @@
           "indexId": "10:5273804987775075454",
           "type": 11,
           "flags": 520,
-          "relationTarget": "AddressOfContact"
+          "relationTarget": "Address"
         }
       ],
       "relations": [
@@ -350,14 +331,25 @@
     }
   ],
   "lastEntityId": "8:5769418774636060229",
-  "lastIndexId": "15:4877867885223883742",
+  "lastIndexId": "17:3790206438258977538",
   "lastRelationId": "1:5628804798470484577",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
   "modelVersionParserMinimum": 5,
-  "retiredEntityUids": [],
-  "retiredIndexUids": [],
-  "retiredPropertyUids": [],
+  "retiredEntityUids": [
+    1253938278773978609
+  ],
+  "retiredIndexUids": [
+    1428716067480191302,
+    589327952200788358
+  ],
+  "retiredPropertyUids": [
+    2330261150188310933,
+    141039943880253669,
+    3549974885373709936,
+    3905284359862976306,
+    5514375364436213123
+  ],
   "retiredRelationUids": [],
   "version": 1
 }

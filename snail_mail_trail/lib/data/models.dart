@@ -22,8 +22,8 @@ class Mail {
   @Backlink('fromMail')
   final photos = ToMany<Photo>();
 
-  final sender = ToOne<AddressOfContact>();
-  final receiver = ToOne<AddressOfContact>();
+  final sender = ToOne<Address>();
+  final receiver = ToOne<Address>();
 }
 
 @Entity()
@@ -94,16 +94,19 @@ class Contact {
 
   @Property(type: PropertyType.date)
   DateTime? dateOfBirth;
-  late bool isMe;
+  bool isMe = false;
 
   @Backlink('contact')
-  final addresses = ToMany<AddressOfContact>();
+  final addresses = ToMany<Address>();
+  final preferedAddress = ToOne<Address>();
 }
 
 @Entity()
 class Address {
   @Id()
   int id = 0;
+
+  String? label;
 
   /// Formatted address string.
   String? formatted;
@@ -137,15 +140,6 @@ class Address {
 
   /// Neighborhood (Android only, e.g., "Greenwich Village").
   String? neighborhood;
-}
-
-@Entity()
-class AddressOfContact {
-  @Id()
-  int id = 0;
 
   final contact = ToOne<Contact>();
-  final address = ToOne<Address>();
-  String label = "Home";
-  bool preferred = true;
 }
