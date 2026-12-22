@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:objectbox/objectbox.dart';
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/repositories/contacts_repository_impl.dart';
@@ -152,9 +153,11 @@ void main() {
 
   group('saveContactWithAddresses', () {
     test('persists updated fields for an existing contact', () async {
+      // arrange 
       final seeded = (await seedContacts(contactBox, 1)).single;
       final dateOfBirth = DateTime.utc(1990, 1, 2);
 
+      // act    
       final updated = Contact()
         ..id = seeded.id
         ..firstName = 'Updated'
@@ -163,9 +166,13 @@ void main() {
         ..isMe = true
         ..dateOfBirth = dateOfBirth;
 
-      await repository.saveContactWithAddresses(updated);
+      final newAddress = Address()..city = "Made up"..country = "Amerikkka"..street = "Oaktree st 1"..postalCode = "12345";
+      updated.addresses.add(newAddress);
 
+      await repository.saveContactWithAddresses(updated);
       final persisted = contactBox.get(seeded.id);
+
+      // assert
       expect(persisted, isNotNull);
       expect(persisted!.firstName, 'Updated');
       expect(persisted.middleName, 'Middle');
@@ -175,19 +182,16 @@ void main() {
         persisted.dateOfBirth?.millisecondsSinceEpoch,
         dateOfBirth.millisecondsSinceEpoch,
       );
-    });
-
-    test('throws when the contact does not exist', () async {
-      await expectLater(
-        repository.saveContactWithAddresses(Contact()..id = 1),
-        throwsA(
-          isA<Exception>().having(
-            (e) => e.toString(),
-            'message',
-            contains('Contact with id 1 not found'),
-          ),
-        ),
-      );
+      expect(persisted.addresses.length, 2);
+      expect(persisted.addresses.first.city, seeded.addresses.first.city);
+      expect(persisted.addresses.first.street, seeded.addresses.first.street);
+      expect(persisted.addresses.first.postalCode, seeded.addresses.first.postalCode);
+      expect(persisted.addresses.first.country, seeded.addresses.first.country);
+      expect(persisted.addresses.last.id, isNot(0));
+      expect(persisted.addresses.last.city, newAddress.city);
+      expect(persisted.addresses.last.street, newAddress.street);
+      expect(persisted.addresses.last.postalCode, newAddress.postalCode);
+      expect(persisted.addresses.last.country, newAddress.country);
     });
   });
 

@@ -14,17 +14,17 @@ class DatabaseServiceImpl implements DatabaseService {
   Store? get store => _store;
 
   @override
-  Future<void> initStore() async {
+  Future<void> initStore({bool isTest = true}) async {
     Directory appsDir;
 
-    if (kDebugMode) {
-      appsDir = await getTemporaryDirectory();
-    } else {
-      appsDir = await getApplicationDocumentsDirectory();
-    }
+    appsDir = await getApplicationDocumentsDirectory();
     
-    _store = await openStore(
-      directory: p.join(appsDir.path, "Snail Mail Trail"),
-    ); // Initializes the ObjectBox database
+    if (kDebugMode || isTest) {
+      _store = Store(getObjectBoxModel(), directory: "memory:test-db");
+    } else {
+      _store = await openStore(
+        directory: p.join(appsDir.path, "Snail Mail Trail"),
+      ); // Initializes the ObjectBox database
+    }
   }
 }

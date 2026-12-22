@@ -52,10 +52,8 @@ class ContactPageManagerImpl implements ContactPageManager {
       ..dateOfBirth = dateOfBirth.value
       ..isMe = isMe.value;
 
-    _contact.addresses.addAll(addresses);
     _contact.preferedAddress.target = preferredAddress.value;
-    _repository.saveContactWithAddresses(_contact);
-    return _contact.id;
+    return _repository.saveContactWithAddresses(_contact);
   }, initialValue: 0);
 
   @override

@@ -14,7 +14,7 @@ Future<void> setupDependencies() async {
   di.registerSingleton<RouteObserver>(RouteObserver<PageRoute>());
   di.registerSingletonAsync<DatabaseService>(() async {
     final db = DatabaseServiceImpl();
-    await db.initStore();
+    await db.initStore(isTest: false);
     return db;
   });
   di.registerSingletonWithDependencies<ContactsRepository>(() => ContactsRepositoryImpl(di.get()), dependsOn: [DatabaseService]);
