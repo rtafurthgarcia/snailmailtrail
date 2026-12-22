@@ -89,6 +89,7 @@ class ContactsRepositoryImpl implements ContactsRepository {
 
   @override
   Future<int> saveContactWithAddresses(Contact contact) async {
+    contact.addresses.where((element) => element.id > 0).forEach(_addressBox.putAsync);
     return _contactBox.putAsync(contact);
   }
 

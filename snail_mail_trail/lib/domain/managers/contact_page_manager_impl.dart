@@ -22,6 +22,8 @@ class ContactPageManagerImpl implements ContactPageManager {
   ListNotifier<Address> addresses = ListNotifier<Address>();
   @override
   final preferredAddress = ValueNotifier<Address?>(null);
+  @override
+  final formOk = ValueNotifier<bool>(true);
 
   ContactPageManagerImpl(this._repository);
 
@@ -39,7 +41,7 @@ class ContactPageManagerImpl implements ContactPageManager {
     middleName.value = _contact.middleName;
     dateOfBirth.value = _contact.dateOfBirth;
     isMe.value = _contact.isMe;
-    addresses = ListNotifier<Address>(data: _contact.addresses);
+    addresses = ListNotifier<Address>(data: _contact.addresses)..sort((a, b) => a.id.compareTo(b.id));
     preferredAddress.value = _contact.preferedAddress.target;
   });
 
@@ -75,15 +77,15 @@ class ContactPageManagerImpl implements ContactPageManager {
   }
 
   @override
-  late final deleteAddressCommand = Command.createAsync<int, bool>((id) async {
-    if (id == 0) {
-      addresses.removeWhere((address) => address.id == id);
+  late final deleteAddressCommand = Command.createAsync<Address, bool>((address) async {
+    if (address.id == 0) {
+      addresses.remove(address);
       return true;
     }
 
-    final result = await _repository.deleteAddress(id);
+    final result = await _repository.deleteAddress(address.id);
     if (result) {
-      addresses.removeWhere((address) => address.id == id);
+      addresses.remove(address);
     }
     return result;
   }, initialValue: false);

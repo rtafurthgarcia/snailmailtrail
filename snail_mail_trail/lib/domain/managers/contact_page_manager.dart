@@ -11,10 +11,11 @@ abstract class ContactPageManager {
   ValueNotifier<String?> get middleName;
   ListNotifier<Address> get addresses;
   ValueNotifier<Address?> get preferredAddress;
+  ValueNotifier<bool> get formOk;
 
   Command<int?, void> get loadContactFromIdCommand;
   Command<void, int> get updateContactCommand;
-  Command<int, bool> get deleteAddressCommand;
+  Command<Address, bool> get deleteAddressCommand;
   Command<int, bool> get deleteContactCommand; 
 
   /// Returns whether [address] is the contact's preferred address.

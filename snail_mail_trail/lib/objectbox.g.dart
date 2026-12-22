@@ -517,7 +517,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final neighborhoodOffset = object.neighborhood == null
             ? null
             : fbb.writeString(object.neighborhood!);
-        final labelOffset = fbb.writeString(object.label);
+        final labelOffset = object.label == null
+            ? null
+            : fbb.writeString(object.label!);
         fbb.startTable(15);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, formattedOffset);
@@ -566,7 +568,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
           ..neighborhood = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 26)
           ..label = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 30, '');
+              .vTableGetNullable(buffer, rootOffset, 30);
         object.contact.targetId = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,

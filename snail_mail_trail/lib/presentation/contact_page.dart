@@ -18,9 +18,9 @@ class ContactPage extends WatchingStatefulWidget {
 class _ContactPageState extends State<ContactPage> {
   bool _hasBeenEdited = false;
 
-  final FocusNode dateOfBirthFocusNode = FocusNode();
-  final FocusNode middleNameFocusNode = FocusNode();
-  final FocusNode newAddressFocusNode = FocusNode();
+  final dateOfBirthFocusNode = FocusNode();
+  final middleNameFocusNode = FocusNode();
+  final newAddressFocusNode = FocusNode();
 
   final _formKey = GlobalKey<FormBuilderState>();
 
@@ -72,9 +72,9 @@ class _ContactPageState extends State<ContactPage> {
                 icon: const Icon(Icons.save),
                 tooltip: "Save contact",
                 onPressed: () {
-                  final isValid =
+                  di<ContactPageManager>().formOk.value =
                       _formKey.currentState?.saveAndValidate() ?? false;
-                  if (isValid) {
+                  if (di<ContactPageManager>().formOk.value) {
                     di<ContactPageManager>().updateContactCommand.run();
 
                     Navigator.of(context).pop();
@@ -102,160 +102,184 @@ class _ContactPageState extends State<ContactPage> {
     final middleName = watchValue((ContactPageManager m) => m.middleName);
     final dateOfBirth = watchValue((ContactPageManager m) => m.dateOfBirth);
     final isMe = watchValue((ContactPageManager m) => m.isMe);
+    final isFormOk = watchValue((ContactPageManager m) => m.formOk);
 
     final addresses = watchValue((ContactPageManager m) => m.addresses);
     watchValue((ContactPageManager m) => m.preferredAddress);
-    var counter = 0;
     final List<ExpansionPanelRadio> adressesWidgets = addresses.map((
       Address address,
     ) {
-      counter++;
       return ExpansionPanelRadio(
         headerBuilder: (context, isExpanded) {
           return isExpanded
               ? SizedBox.shrink()
               : ListTile(
-                  title: Text(address.label),
+                  title: Text(address.label ?? "To be defined!"),
                   subtitle: di<ContactPageManager>().isPreferred(address)
                       ? const Text("Preferred")
                       : null,
                 );
         },
-        value: counter,
+        value: address,
         body: AddressWidget(
-          key: ValueKey("contact_address_$counter"),
+          key: ValueKey("contact_address_${address.hashCode}"),
           address: address,
-          namePrefix: 'address_$counter',
+          namePrefix: 'address_${address.hashCode}',
+          focusNode: address.id > 0 ? newAddressFocusNode : null,
         ),
       );
     }).toList();
 
-    return ListView(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: FormBuilder(
-            autovalidateMode: .always,
-            key: _formKey,
-            child: Column(
-              children: [
-                FormBuilderTextField(
-                  key: const Key('contact_firstName'),
-                  decoration: InputDecoration(labelText: "First name"),
-                  name: 'firstName',
-                  initialValue: firstName ?? "",
-                  autofocus: true,
-                  onChanged: (value) =>
-                      di<ContactPageManager>().firstName.value = value,
-                ),
-                if (middleName != null)
-                  FormBuilderTextField(
-                    key: const Key('contact_middleName'),
-                    name: 'middleName',
-                    initialValue: middleName,
-                    onChanged: (value) =>
-                        di<ContactPageManager>().middleName.value = value,
-                    focusNode: middleNameFocusNode,
-                    decoration: InputDecoration(
-                      labelText: 'Middle name',
-                      suffix: IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          di.get<ContactPageManager>().middleName.value = null;
-                        },
-                      ),
-                    ),
-                  ),
-                FormBuilderTextField(
-                  key: const Key('contact_lastName'),
-                  decoration: InputDecoration(labelText: "Last name"),
-                  name: 'lastName',
-                  initialValue: lastName ?? "",
-                  onChanged: (value) =>
-                      di<ContactPageManager>().lastName.value = value,
-                ),
-                if (dateOfBirth != null)
-                  FormBuilderDateTimePicker(
-                    key: const Key('contact_dateOfBirth'),
-                    decoration: InputDecoration(
-                      labelText: 'Date of birth',
-                      suffix: IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          di<ContactPageManager>().dateOfBirth.value = null;
-                        },
-                      ),
-                    ),
-                    name: 'dateOfBirth',
-                    lastDate: DateTime.now(),
-                    initialValue: dateOfBirth,
-                    focusNode: dateOfBirthFocusNode,
-                    onChanged: (value) =>
-                        di<ContactPageManager>().dateOfBirth.value = value,
-                    inputType: InputType.date,
-                    validator: (value) {
-                      if (value != null && value.isAfter(DateTime.now())) {
-                        return 'Date of birth must be in the past';
-                      }
-                      return null;
-                    },
-                  ),
-
-                FormBuilderCheckbox(
-                  key: const Key('contact_isMe'),
-                  name: 'isMe',
-                  title: Text("Is me"),
-                  initialValue: isMe,
-                  onChanged: (value) =>
-                      di<ContactPageManager>().isMe.value = value ?? false,
-                ),
-                if (addresses.isNotEmpty)
-                  ExpansionPanelList.radio(children: adressesWidgets),
-              ],
-            ),
-          ),
+    return SingleChildScrollView(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 800
         ),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Wrap(
-            direction: Axis.horizontal,
-            spacing: 8.0,
-            runSpacing: 8.0,
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            spacing: 16.0,
             children: [
-              ElevatedButton.icon(
-                onPressed: () {
-                  di.get<ContactPageManager>().addresses.add(Address());
+              FormBuilder(
+                autovalidateMode: .onUserInteraction,
+                onChanged: () {
+                  di<ContactPageManager>().formOk.value = _formKey.currentState!
+                      .validate();
                 },
-                label: Text("Add address"),
-                icon: Icon(Icons.add),
+                key: _formKey,
+                child: Column(
+                  children: [
+                    FormBuilderTextField(
+                      key: const Key('contact_firstName'),
+                      decoration: InputDecoration(labelText: "First name"),
+                      name: 'firstName',
+                      initialValue: firstName ?? "",
+                      autofocus: true,
+                      onChanged: (value) =>
+                          di<ContactPageManager>().firstName.value = value,
+                    ),
+                    if (middleName != null)
+                      FormBuilderTextField(
+                        key: const Key('contact_middleName'),
+                        name: 'middleName',
+                        initialValue: middleName,
+                        onChanged: (value) =>
+                            di<ContactPageManager>().middleName.value = value,
+                        focusNode: middleNameFocusNode,
+                        decoration: InputDecoration(
+                          labelText: 'Middle name',
+                          suffix: IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: () {
+                              di.get<ContactPageManager>().middleName.value = null;
+                            },
+                          ),
+                        ),
+                      ),
+                    FormBuilderTextField(
+                      key: const Key('contact_lastName'),
+                      decoration: InputDecoration(labelText: "Last name"),
+                      name: 'lastName',
+                      initialValue: lastName ?? "",
+                      onChanged: (value) =>
+                          di<ContactPageManager>().lastName.value = value,
+                    ),
+                    if (dateOfBirth != null)
+                      FormBuilderDateTimePicker(
+                        key: const Key('contact_dateOfBirth'),
+                        decoration: InputDecoration(
+                          labelText: 'Date of birth',
+                          suffix: IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: () {
+                              di<ContactPageManager>().dateOfBirth.value = null;
+                            },
+                          ),
+                        ),
+                        name: 'dateOfBirth',
+                        lastDate: DateTime.now(),
+                        initialValue: dateOfBirth,
+                        focusNode: dateOfBirthFocusNode,
+                        onChanged: (value) =>
+                            di<ContactPageManager>().dateOfBirth.value = value,
+                        inputType: InputType.date,
+                        validator: (value) {
+                          if (value != null && value.isAfter(DateTime.now())) {
+                            return 'Date of birth must be in the past';
+                          }
+                          return null;
+                        },
+                      ),
+          
+                    FormBuilderCheckbox(
+                      key: const Key('contact_isMe'),
+                      name: 'isMe',
+                      title: Text("Is me"),
+                      initialValue: isMe,
+                      onChanged: (value) =>
+                          di<ContactPageManager>().isMe.value = value ?? false,
+                    ),
+                    if (addresses.isNotEmpty)
+                      ExpansionPanelList.radio(
+                        initialOpenPanelValue: addresses
+                            .where(
+                              (element) =>
+                                  element.label == null || element.label!.isEmpty,
+                            )
+                            .lastOrNull,
+                        children: adressesWidgets,
+                      ),
+                  ],
+                ),
               ),
-              if (dateOfBirth == null)
-                ElevatedButton.icon(
-                  onPressed: () {
-                    di.get<ContactPageManager>().dateOfBirth.value =
-                        DateTime.now();
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      dateOfBirthFocusNode.requestFocus();
-                    });
-                  },
-                  label: Text("Add birthday"),
-                  icon: Icon(Icons.add),
-                ),
-              if (middleName == null)
-                ElevatedButton.icon(
-                  onPressed: () {
-                    di.get<ContactPageManager>().middleName.value = "";
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      middleNameFocusNode.requestFocus();
-                    });
-                  },
-                  label: Text("Add middle name"),
-                  icon: Icon(Icons.add),
-                ),
+              Wrap(
+                direction: Axis.horizontal,
+                spacing: 8.0,
+                runSpacing: 8.0,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: isFormOk
+                        ? () {
+                            di.get<ContactPageManager>().addresses.add(Address());
+                            di<ContactPageManager>().formOk.value = false;
+          
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              newAddressFocusNode.requestFocus();
+                            });
+                          }
+                        : null,
+                    label: Text("Add address"),
+                    icon: Icon(Icons.add),
+                  ),
+                  if (dateOfBirth == null)
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        di.get<ContactPageManager>().dateOfBirth.value =
+                            DateTime.now();
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          dateOfBirthFocusNode.requestFocus();
+                        });
+                      },
+                      label: Text("Add birthday"),
+                      icon: Icon(Icons.add),
+                    ),
+                  if (middleName == null)
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        di.get<ContactPageManager>().middleName.value = "";
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          middleNameFocusNode.requestFocus();
+                        });
+                      },
+                      label: Text("Add middle name"),
+                      icon: Icon(Icons.add),
+                    ),
+                ],
+              ),
             ],
           ),
-        ), // ... -> add all the widgets in the list to the children of the Wrap
-      ],
+        ),
+      ), // ... -> add all the widgets in the list to the children of the Wrap
     );
   }
 }

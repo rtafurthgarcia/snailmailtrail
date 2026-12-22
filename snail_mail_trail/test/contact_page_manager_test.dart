@@ -297,7 +297,7 @@ void main() {
       final address = Address()..label = 'Home';
       manager.addresses.add(address);
 
-      final result = await manager.deleteAddressCommand.runAsync(address.id);
+      final result = await manager.deleteAddressCommand.runAsync(address);
 
       expect(result, isTrue);
       expect(manager.addresses, isEmpty);
@@ -318,7 +318,7 @@ void main() {
       await manager.loadContactFromIdCommand.runAsync(contact.id);
       final loaded = manager.addresses.single;
 
-      final result = await manager.deleteAddressCommand.runAsync(loaded.id);
+      final result = await manager.deleteAddressCommand.runAsync(loaded);
 
       expect(result, isTrue);
       expect(manager.addresses, isEmpty);
@@ -341,7 +341,7 @@ void main() {
       final loaded = manager.addresses.single;
       await addressBox.removeAsync(loaded.id);
 
-      final result = await manager.deleteAddressCommand.runAsync(loaded.id);
+      final result = await manager.deleteAddressCommand.runAsync(loaded);
 
       expect(result, isFalse);
       expect(manager.addresses, hasLength(1));
