@@ -3,10 +3,10 @@ import 'package:snail_mail_trail/data/models.dart';
 abstract class ContactsRepository {
   Future<List<Contact>> getContacts({int offset = 0, int limit = 20});
   Future<Contact> getContact(int id);
-  Future<int> saveContactWithAddresses(Contact updatedContact);
-  Future<void> deleteContact(int id);
+  Future<int> saveContactWithAddresses(Contact contact);
+  Future<bool> deleteContact(int id);
   Future<void> importContactsLocal();
   Future<void> importContactsFile(String path);
   Future<Address> getSpecificAddress(int addressId);
-  Future<void> deleteAddress(int id, Contact originalContact);
+  Future<bool> deleteAddress(int id);
 }

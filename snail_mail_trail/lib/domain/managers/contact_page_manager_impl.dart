@@ -75,4 +75,21 @@ class ContactPageManagerImpl implements ContactPageManager {
     preferredAddress.value = address;
     _contact.preferedAddress.target = address;
   }
+
+  @override
+  late final deleteAddressCommand = Command.createAsync<Address, bool>((addressToDelete) async {
+    if (addressToDelete.id == 0) {
+      return addresses.remove(addressToDelete);
+    }
+
+    final result = await _repository.deleteAddress(addressToDelete.id);
+    if (result) {
+      addresses.removeWhere((address) => address.id == addressToDelete.id);
+    }
+    return result;
+  }, initialValue: false);
+
+  @override
+  // TODO: implement deleteContactCommand
+  Command<int, bool> get deleteContactCommand => throw UnimplementedError();
 }

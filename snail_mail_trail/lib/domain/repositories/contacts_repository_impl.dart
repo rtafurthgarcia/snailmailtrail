@@ -7,6 +7,7 @@ class ContactsRepositoryImpl implements ContactsRepository {
   final DatabaseService _database;
   late final Box<Contact> _contactBox;
   late final Box<Address> _addressBox;
+  //late final Box<Mail> _mailBox;
   final List<Contact> displayedContacts = List.empty(growable: true); 
 
   ContactsRepositoryImpl(this._database) {
@@ -16,18 +17,45 @@ class ContactsRepositoryImpl implements ContactsRepository {
 
     _contactBox = _database.store!.box<Contact>();
     _addressBox = _database.store!.box<Address>();
+    //_mailBox = _database.store!.box<Mail>();
   }
 
   @override
-  Future<void> deleteAddress(int id, Contact originalContact) {
-    // TODO: implement deleteAddress
-    throw UnimplementedError();
-  }
+  Future<bool> deleteAddress(int id) => _addressBox.removeAsync(id);
 
   @override
-  Future<void> deleteContact(int id) {
-    // TODO: implement deleteContact
-    throw UnimplementedError();
+  Future<bool> deleteContact(int id) async {
+    Contact? contact = await _contactBox.getAsync(id);
+
+    if (contact == null) {
+      throw Exception("Contact with id $id not found");
+    }
+
+    var builder = _contactBox.query(Contact_.id.equals(id));
+    builder
+      .backlink(Address_.contact)
+      .backlink(Mail_.sender);
+    var query = builder.build();
+    final addressesWhereSender = await query.findAsync();
+
+    if (addressesWhereSender.isNotEmpty){
+      throw Exception("Contact with id $id is still referenced by incoming mail");
+    }
+
+    builder = _contactBox.query(Contact_.id.equals(id));
+    builder
+      .backlink(Address_.contact)
+      .backlink(Mail_.receiver);
+    query = builder.build();
+    final addressesWhereReceiver = await query.findAsync();
+
+    if (addressesWhereReceiver.isNotEmpty){
+      throw Exception("Contact with id $id is still referenced by outgoing mail");
+    } 
+
+    _addressBox.removeManyAsync(contact.addresses.map((element) => element.id).toList());
+    contact.addresses.clear();
+    return _contactBox.removeAsync(id);
   }
 
   @override
@@ -60,8 +88,8 @@ class ContactsRepositoryImpl implements ContactsRepository {
   }
 
   @override
-  Future<int> saveContactWithAddresses(Contact updatedContact) async {
-    return _contactBox.putAsync(updatedContact);
+  Future<int> saveContactWithAddresses(Contact contact) async {
+    return _contactBox.putAsync(contact);
   }
 
   @override

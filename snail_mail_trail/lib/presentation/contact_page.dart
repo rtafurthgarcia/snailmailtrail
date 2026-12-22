@@ -45,9 +45,7 @@ class _ContactPageState extends State<ContactPage> {
           );
         },
       );
-      di<ContactPageManager>().loadContactFromIdCommand.run(
-        widget.contactId,
-      );
+      di<ContactPageManager>().loadContactFromIdCommand.run(widget.contactId);
     });
 
     final isLoading = watchValue(
@@ -113,17 +111,16 @@ class _ContactPageState extends State<ContactPage> {
     ) {
       counter++;
       return ExpansionPanelRadio(
-        headerBuilder: (context, isExpanded) => ListTile(
-          title: Text(address.label ?? ''),
-          subtitle: di<ContactPageManager>().isPreferred(address)
-              ? const Text("Preferred")
-              : null,
-        ),
+        headerBuilder: (context, isExpanded) {
+          return isExpanded ? SizedBox.shrink() : ListTile(
+            title: Text(address.label),
+            subtitle: di<ContactPageManager>().isPreferred(address)
+                ? const Text("Preferred")
+                : null,
+          );
+        },
         value: counter,
-        body: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: AddressWidget(address: address),
-        ),
+        body: AddressWidget(address: address),
       );
     }).toList();
 
@@ -221,9 +218,7 @@ class _ContactPageState extends State<ContactPage> {
             children: [
               ElevatedButton.icon(
                 onPressed: () {
-                  di.get<ContactPageManager>().addresses.add(
-                    Address(),
-                  );
+                  di.get<ContactPageManager>().addresses.add(Address());
                 },
                 label: Text("Add address"),
                 icon: Icon(Icons.add),
