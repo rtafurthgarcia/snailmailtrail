@@ -14,7 +14,7 @@ abstract class ContactPageManager {
 
   Command<int?, void> get loadContactFromIdCommand;
   Command<void, int> get updateContactCommand;
-  Command<Address, bool> get deleteAddressCommand;
+  Command<int, bool> get deleteAddressCommand;
   Command<int, bool> get deleteContactCommand; 
 
   /// Returns whether [address] is the contact's preferred address.

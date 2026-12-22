@@ -51,7 +51,7 @@ class ContactPageManagerImpl implements ContactPageManager {
       ..middleName = middleName.value
       ..dateOfBirth = dateOfBirth.value
       ..isMe = isMe.value;
-
+    _contact.addresses.setAll(0, addresses.value);
     _contact.preferedAddress.target = preferredAddress.value;
     return _repository.saveContactWithAddresses(_contact);
   }, initialValue: 0);
@@ -75,14 +75,15 @@ class ContactPageManagerImpl implements ContactPageManager {
   }
 
   @override
-  late final deleteAddressCommand = Command.createAsync<Address, bool>((addressToDelete) async {
-    if (addressToDelete.id == 0) {
-      return addresses.remove(addressToDelete);
+  late final deleteAddressCommand = Command.createAsync<int, bool>((id) async {
+    if (id == 0) {
+      addresses.removeWhere((address) => address.id == id);
+      return true;
     }
 
-    final result = await _repository.deleteAddress(addressToDelete.id);
+    final result = await _repository.deleteAddress(id);
     if (result) {
-      addresses.removeWhere((address) => address.id == addressToDelete.id);
+      addresses.removeWhere((address) => address.id == id);
     }
     return result;
   }, initialValue: false);

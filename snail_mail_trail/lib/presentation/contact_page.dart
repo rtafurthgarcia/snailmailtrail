@@ -112,15 +112,21 @@ class _ContactPageState extends State<ContactPage> {
       counter++;
       return ExpansionPanelRadio(
         headerBuilder: (context, isExpanded) {
-          return isExpanded ? SizedBox.shrink() : ListTile(
-            title: Text(address.label),
-            subtitle: di<ContactPageManager>().isPreferred(address)
-                ? const Text("Preferred")
-                : null,
-          );
+          return isExpanded
+              ? SizedBox.shrink()
+              : ListTile(
+                  title: Text(address.label),
+                  subtitle: di<ContactPageManager>().isPreferred(address)
+                      ? const Text("Preferred")
+                      : null,
+                );
         },
         value: counter,
-        body: AddressWidget(address: address),
+        body: AddressWidget(
+          key: ValueKey("contact_address_$counter"),
+          address: address,
+          namePrefix: 'address_$counter',
+        ),
       );
     }).toList();
 
@@ -176,7 +182,7 @@ class _ContactPageState extends State<ContactPage> {
                       suffix: IconButton(
                         icon: const Icon(Icons.close),
                         onPressed: () {
-                          di.get<ContactPageManager>().dateOfBirth.value = null;
+                          di<ContactPageManager>().dateOfBirth.value = null;
                         },
                       ),
                     ),

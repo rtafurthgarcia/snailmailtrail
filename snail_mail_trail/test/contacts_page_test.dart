@@ -2,8 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:snail_mail_trail/data/models.dart';
-import 'package:snail_mail_trail/domain/managers/address_manager.dart';
-import 'package:snail_mail_trail/domain/managers/address_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_page_manager.dart';
@@ -60,9 +58,6 @@ void main() {
     );
     di.registerCachedFactory<ContactPageManager>(
       () => ContactPageManagerImpl(di<ContactsRepository>()),
-    );
-    di.registerCachedFactory<AddressManager>(
-      () => AddressManagerImpl(di<ContactsRepository>()),
     );
   });
 
