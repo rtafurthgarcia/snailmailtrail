@@ -132,9 +132,7 @@ class _ContactPageState extends State<ContactPage> {
 
     return SingleChildScrollView(
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: 800
-        ),
+        constraints: BoxConstraints(maxWidth: 800),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
@@ -171,7 +169,8 @@ class _ContactPageState extends State<ContactPage> {
                           suffix: IconButton(
                             icon: const Icon(Icons.close),
                             onPressed: () {
-                              di.get<ContactPageManager>().middleName.value = null;
+                              di.get<ContactPageManager>().middleName.value =
+                                  null;
                             },
                           ),
                         ),
@@ -210,7 +209,7 @@ class _ContactPageState extends State<ContactPage> {
                           return null;
                         },
                       ),
-          
+
                     FormBuilderCheckbox(
                       key: const Key('contact_isMe'),
                       name: 'isMe',
@@ -224,7 +223,8 @@ class _ContactPageState extends State<ContactPage> {
                         initialOpenPanelValue: addresses
                             .where(
                               (element) =>
-                                  element.label == null || element.label!.isEmpty,
+                                  element.label == null ||
+                                  element.label!.isEmpty,
                             )
                             .lastOrNull,
                         children: adressesWidgets,
@@ -240,9 +240,11 @@ class _ContactPageState extends State<ContactPage> {
                   ElevatedButton.icon(
                     onPressed: isFormOk
                         ? () {
-                            di.get<ContactPageManager>().addresses.add(Address());
+                            di.get<ContactPageManager>().addresses.add(
+                              Address(),
+                            );
                             di<ContactPageManager>().formOk.value = false;
-          
+
                             WidgetsBinding.instance.addPostFrameCallback((_) {
                               newAddressFocusNode.requestFocus();
                             });

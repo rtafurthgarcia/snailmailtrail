@@ -205,4 +205,47 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    "Test that popup menu items reveal and clear the optional address fields",
+    (tester) async {
+      await openNewContactPage(tester);
+
+      await tester.tap(find.text('Add address'));
+      await tester.pumpAndSettle();
+
+      // Optional fields start hidden.
+      expect(
+        find.byKey(const Key('address_subAdministrativeArea')),
+        findsNothing,
+      );
+      expect(find.byKey(const Key('address_subLocality')), findsNothing);
+      expect(find.byKey(const Key('address_poBox')), findsNothing);
+      expect(find.byKey(const Key('address_neighborhood')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('address_addFieldMenu')));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Add a po box'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('address_poBox')), findsOneWidget);
+
+      // The new field can be cleared again, which hides it.
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('address_poBox')),
+          matching: find.byIcon(Icons.close),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('address_poBox')), findsNothing);
+
+      // Leave the contact page so the widget-scoped get_it scope is dropped
+      // during the test rather than during teardown.
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+    },
+  );
 }

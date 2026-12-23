@@ -126,9 +126,6 @@ class Address {
   /// Country name.
   String? country;
 
-  /// ISO 3166-1 alpha-2 country code (iOS only, e.g., "US", "GB", "FR").
-  String? isoCountryCode;
-
   /// Sub-administrative area (iOS only, e.g., county).
   String? subAdministrativeArea;
 

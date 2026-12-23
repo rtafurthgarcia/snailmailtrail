@@ -68,12 +68,6 @@ final _entities = <obx_int.ModelEntity>[
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(8, 8099541436439930657),
-        name: 'isoCountryCode',
-        type: 9,
-        flags: 0,
-      ),
-      obx_int.ModelProperty(
         id: const obx_int.IdUid(9, 4740421215445064371),
         name: 'subAdministrativeArea',
         type: 9,
@@ -467,6 +461,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       3549974885373709936,
       3905284359862976306,
       5514375364436213123,
+      8099541436439930657,
     ],
     retiredRelationUids: const [],
     modelVersion: 5,
@@ -502,9 +497,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final countryOffset = object.country == null
             ? null
             : fbb.writeString(object.country!);
-        final isoCountryCodeOffset = object.isoCountryCode == null
-            ? null
-            : fbb.writeString(object.isoCountryCode!);
         final subAdministrativeAreaOffset = object.subAdministrativeArea == null
             ? null
             : fbb.writeString(object.subAdministrativeArea!);
@@ -528,7 +520,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
         fbb.addOffset(4, stateOffset);
         fbb.addOffset(5, postalCodeOffset);
         fbb.addOffset(6, countryOffset);
-        fbb.addOffset(7, isoCountryCodeOffset);
         fbb.addOffset(8, subAdministrativeAreaOffset);
         fbb.addOffset(9, subLocalityOffset);
         fbb.addOffset(10, poBoxOffset);
@@ -556,8 +547,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
               .vTableGetNullable(buffer, rootOffset, 14)
           ..country = const fb.StringReader(asciiOptimization: true)
               .vTableGetNullable(buffer, rootOffset, 16)
-          ..isoCountryCode = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 18)
           ..subAdministrativeArea = const fb.StringReader(
             asciiOptimization: true,
           ).vTableGetNullable(buffer, rootOffset, 20)
@@ -994,39 +983,34 @@ class Address_ {
     _entities[0].properties[6],
   );
 
-  /// See [Address.isoCountryCode].
-  static final isoCountryCode = obx.QueryStringProperty<Address>(
-    _entities[0].properties[7],
-  );
-
   /// See [Address.subAdministrativeArea].
   static final subAdministrativeArea = obx.QueryStringProperty<Address>(
-    _entities[0].properties[8],
+    _entities[0].properties[7],
   );
 
   /// See [Address.subLocality].
   static final subLocality = obx.QueryStringProperty<Address>(
-    _entities[0].properties[9],
+    _entities[0].properties[8],
   );
 
   /// See [Address.poBox].
   static final poBox = obx.QueryStringProperty<Address>(
-    _entities[0].properties[10],
+    _entities[0].properties[9],
   );
 
   /// See [Address.neighborhood].
   static final neighborhood = obx.QueryStringProperty<Address>(
-    _entities[0].properties[11],
+    _entities[0].properties[10],
   );
 
   /// See [Address.contact].
   static final contact = obx.QueryRelationToOne<Address, Contact>(
-    _entities[0].properties[12],
+    _entities[0].properties[11],
   );
 
   /// See [Address.label].
   static final label = obx.QueryStringProperty<Address>(
-    _entities[0].properties[13],
+    _entities[0].properties[12],
   );
 }
 
