@@ -64,6 +64,9 @@ class _ContactsPageState extends State<ContactsPage> with RouteAware {
     final isLoading = watchValue(
       (ContactsPageManager m) => m.loadContactsCommand.isRunning,
     );
+    final keywords = watchValue(
+      (ContactsPageManager m) => m.searchKeywords,
+    );
 
     if (!isLoading) {
       return AlphabetScrollView.builder(
@@ -79,7 +82,7 @@ class _ContactsPageState extends State<ContactsPage> with RouteAware {
         ),
         stickyHeaders: true, // default; give the header an opaque background
         itemBuilder: (BuildContext context, int index) {
-          return ContactCard(contact: contacts[index]);
+          return ContactCard(contact: contacts[index], keywords: keywords,);
         },
         letterOf: (int index) =>
             contacts[index].firstName ?? contacts[index].lastName ?? "",

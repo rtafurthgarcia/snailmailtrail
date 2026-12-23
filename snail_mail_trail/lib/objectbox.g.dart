@@ -113,7 +113,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(3, 7087953389863388328),
     name: 'Contact',
-    lastPropertyId: const obx_int.IdUid(7, 1360230616037171822),
+    lastPropertyId: const obx_int.IdUid(8, 62346100379071247),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -163,6 +163,12 @@ final _entities = <obx_int.ModelEntity>[
         indexId: const obx_int.IdUid(17, 3790206438258977538),
         relationField: 'preferedAddress',
         relationTarget: 'Address',
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(8, 62346100379071247),
+        name: 'isImported',
+        type: 1,
+        flags: 0,
       ),
     ],
     relations: <obx_int.ModelRelation>[],
@@ -592,7 +598,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final lastNameOffset = object.lastName == null
             ? null
             : fbb.writeString(object.lastName!);
-        fbb.startTable(8);
+        fbb.startTable(9);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, firstNameOffset);
         fbb.addOffset(2, middleNameOffset);
@@ -600,6 +606,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         fbb.addInt64(4, object.dateOfBirth?.millisecondsSinceEpoch);
         fbb.addBool(5, object.isMe);
         fbb.addInt64(6, object.preferedAddress.targetId);
+        fbb.addBool(7, object.isImported);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -626,6 +633,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
             buffer,
             rootOffset,
             14,
+            false,
+          )
+          ..isImported = const fb.BoolReader().vTableGet(
+            buffer,
+            rootOffset,
+            18,
             false,
           );
         object.preferedAddress.targetId = const fb.Int64Reader().vTableGet(
@@ -1049,6 +1062,11 @@ class Contact_ {
   /// See [Contact.preferedAddress].
   static final preferedAddress = obx.QueryRelationToOne<Contact, Address>(
     _entities[1].properties[6],
+  );
+
+  /// See [Contact.isImported].
+  static final isImported = obx.QueryBooleanProperty<Contact>(
+    _entities[1].properties[7],
   );
 
   /// see [Contact.addresses]

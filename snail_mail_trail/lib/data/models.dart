@@ -99,6 +99,8 @@ class Contact {
   @Backlink('contact')
   final addresses = ToMany<Address>();
   final preferedAddress = ToOne<Address>();
+
+  bool isImported = false;
 }
 
 @Entity()

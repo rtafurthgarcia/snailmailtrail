@@ -834,6 +834,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.14"
+  text_highlight_codespark:
+    dependency: "direct main"
+    description:
+      name: text_highlight_codespark
+      sha256: "838ddbb756282407d948f3727f4b8cd258a31a75221f74208efb3268405de754"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.2.0"
   typed_data:
     dependency: transitive
     description:
