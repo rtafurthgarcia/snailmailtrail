@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     as flutter_l10n;
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/dependencies.dart';
+import 'package:snail_mail_trail/domain/managers/contacts_page_manager.dart';
 import 'package:snail_mail_trail/presentation/contact_page.dart';
 import 'package:snail_mail_trail/presentation/contacts_page.dart';
 import 'package:snail_mail_trail/presentation/mails_page.dart';
@@ -117,7 +118,18 @@ class _MainAppState extends State<MainApp> {
           title: "Who?",
           design: AppBarSearchDesign.pill,
           actions: actions,
-          onSubmitted: (value) => (),
+          onChanged: (value) {
+            if (selectedNavigationItemNotifier.value== NavigationItem.contactsItem) {
+              di<ContactsPageManager>().searchKeywords.value = value;
+              di<ContactsPageManager>().loadContactsCommand.run();
+            }
+          },
+          onClear: () {
+            if (selectedNavigationItemNotifier.value== NavigationItem.contactsItem) {
+              di<ContactsPageManager>().searchKeywords.value = "";
+              di<ContactsPageManager>().loadContactsCommand.run();
+            }
+          },
         ),
 
         body: buildBody(context, selectedNavigationItem),

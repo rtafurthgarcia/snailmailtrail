@@ -123,11 +123,19 @@ class ContactsRepositoryImpl implements ContactsRepository {
   }
 
   @override
-  Future<List<Contact>> getContacts({int offset = 0, int limit = 20}) async {
-    final query = _contactBox.query().build()
-      ..offset = offset
-      ..limit = limit;
-    return Future.value(query.find());
+  Future<List<Contact>> getContacts(String keywords) async {
+    if (keywords == "") {
+      return Future.value(_contactBox.getAll());
+    } else {
+      final list = keywords.split(" ");
+      final query = _contactBox.query(
+        Contact_.firstName.oneOf(list)
+        .or(Contact_.lastName.oneOf(list)
+        .or(Contact_.firstName.startsWith(keywords)
+        .or(Contact_.lastName.startsWith(keywords))))
+      ).build();
+      return Future.value(query.find());
+    }
   }
 
   @override
