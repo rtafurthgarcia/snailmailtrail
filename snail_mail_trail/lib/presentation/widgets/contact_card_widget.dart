@@ -52,10 +52,21 @@ class ContactCard extends WatchingWidget {
                       : .single(_keywords.first),
                   matchedTextStyle: TextStyle(fontWeight: FontWeight.bold),
                 ),
-          subtitle: Text(
-            _contact.dateOfBirth != null
-                ? DateFormat.yMMMMd().format(_contact.dateOfBirth!)
-                : "",
+          subtitle: Row(
+            spacing: 16,
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              Text(
+                _contact.dateOfBirth != null
+                    ? DateFormat.yMMMMd().format(_contact.dateOfBirth!)
+                    : "",
+              ),
+              if (_contact.isImported)
+                Chip(
+                  labelPadding: EdgeInsets.all(0),
+                  label: const Text('Imported'),
+                )
+            ],
           ),
         ),
       ),

@@ -13,8 +13,11 @@ class ContactsPageManagerImpl implements ContactsPageManager {
   final searchKeywords = ValueNotifier<String>("");
 
   @override
+  final importedOnly = ValueNotifier<bool>(false);
+
+  @override
   late final loadContactsCommand = Command.createAsyncNoParam<List<Contact>>(
-    () async => await _repository.getContacts(searchKeywords.value),
+    () async => await _repository.searchContacts(searchKeywords.value, importedOnly.value),
     initialValue: List<Contact>.empty(),
   );
 }

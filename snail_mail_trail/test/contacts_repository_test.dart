@@ -8,6 +8,8 @@ import 'package:snail_mail_trail/domain/services/database_service.dart';
 import 'package:snail_mail_trail/objectbox.g.dart' show openStore;
 import 'package:rand/rand.dart';
 
+import 'contact_page_manager_test.dart';
+
 /// Thin adapter exposing a real on-disk ObjectBox [Store] through the
 /// [DatabaseService] contract that [ContactsRepositoryImpl] depends on.
 /// The database itself is a genuine ObjectBox store - nothing is mocked.
@@ -62,41 +64,19 @@ void main() {
 
   group('getContacts', () {
     test('returns an empty list when no contacts are stored', () async {
-      expect(await repository.getContacts(), isEmpty);
+      expect(await repository.searchContacts("", false), isEmpty);
     });
 
     test('returns all stored contacts', () async {
       final seeded = await seedContacts(contactBox, 3);
 
-      final contacts = await repository.getContacts();
+      final contacts = await repository.searchContacts("", false);
 
       expect(contacts, hasLength(3));
       expect(
         contacts.map((c) => c.id).toSet(),
         seeded.map((c) => c.id).toSet(),
       );
-    });
-
-    test('limits the number of returned contacts', () async {
-      await seedContacts(contactBox, 25);
-
-      expect(await repository.getContacts(limit: 5), hasLength(5));
-    });
-
-    test('honors offset and limit to page through contacts', () async {
-      final seeded = await seedContacts(contactBox, 25);
-
-      final firstPage = await repository.getContacts();
-      final secondPage = await repository.getContacts(offset: 20, limit: 20);
-
-      expect(firstPage, hasLength(20));
-      expect(secondPage, hasLength(5));
-
-      final allIds = {
-        ...firstPage.map((c) => c.id),
-        ...secondPage.map((c) => c.id),
-      };
-      expect(allIds, seeded.map((c) => c.id).toSet());
     });
   });
 

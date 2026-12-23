@@ -64,28 +64,56 @@ class _ContactsPageState extends State<ContactsPage> with RouteAware {
     final isLoading = watchValue(
       (ContactsPageManager m) => m.loadContactsCommand.isRunning,
     );
-    final keywords = watchValue(
-      (ContactsPageManager m) => m.searchKeywords,
-    );
+    final keywords = watchValue((ContactsPageManager m) => m.searchKeywords);
+    final importsOnly = watchValue((ContactsPageManager m) => m.importedOnly);
 
     if (!isLoading) {
-      return AlphabetScrollView.builder(
-        padding: const EdgeInsets.all(8),
-        itemCount: contacts.length,
-        sectionHeaderBuilder: (context, letter) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(8.0)
+      return Column(
+        crossAxisAlignment: .start,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 200, 
+              minWidth: 100
+            ),
+            child: CheckboxListTile.adaptive(
+              title: const Text("Imports only"),
+              value: importsOnly,
+              tristate: false,
+              onChanged: (bool? value) {
+                di<ContactsPageManager>().importedOnly.value = !importsOnly;
+                di<ContactsPageManager>().loadContactsCommand.run();
+              }
+            ),
           ),
-          child: Text(letter),
-        ),
-        stickyHeaders: true, // default; give the header an opaque background
-        itemBuilder: (BuildContext context, int index) {
-          return ContactCard(contact: contacts[index], keywords: keywords,);
-        },
-        letterOf: (int index) =>
-            contacts[index].firstName ?? contacts[index].lastName ?? "",
+          Expanded(
+            child: AlphabetScrollView.builder(
+              padding: const EdgeInsets.all(8),
+              itemCount: contacts.length,
+              sectionHeaderBuilder: (context, letter) => Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+                child: Text(letter),
+              ),
+              stickyHeaders:
+                  true, // default; give the header an opaque background
+              itemBuilder: (BuildContext context, int index) {
+                return ContactCard(
+                  contact: contacts[index],
+                  keywords: keywords,
+                );
+              },
+              letterOf: (int index) =>
+                  contacts[index].firstName ?? contacts[index].lastName ?? "",
+            ),
+          ),
+        ],
       );
     } else {
       return Center(child: CircularProgressIndicator());

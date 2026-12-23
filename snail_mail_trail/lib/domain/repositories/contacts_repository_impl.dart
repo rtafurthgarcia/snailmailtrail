@@ -38,6 +38,7 @@ class ContactsRepositoryImpl implements ContactsRepository {
         ..lastName = Rand.lastName()
         ..middleName = Rand.boolean() ? Rand.firstName() : null
         ..dateOfBirth = Rand.dateTime(max: DateTime.now())
+        ..isImported = Rand.boolean(trueChance: 30.0)
         ..isMe = i == 0
         ..addresses.add(
           Address()
@@ -123,19 +124,31 @@ class ContactsRepositoryImpl implements ContactsRepository {
   }
 
   @override
-  Future<List<Contact>> getContacts(String keywords) async {
-    if (keywords == "") {
-      return Future.value(_contactBox.getAll());
-    } else {
-      final list = keywords.split(" ");
-      final query = _contactBox.query(
-        Contact_.firstName.oneOf(list)
-        .or(Contact_.lastName.oneOf(list)
-        .or(Contact_.firstName.startsWith(keywords)
-        .or(Contact_.lastName.startsWith(keywords))))
-      ).build();
-      return Future.value(query.find());
+  Future<List<Contact>> searchContacts(String keywords, bool importedOnly) async {
+    Condition<Contact>? conditions;
+    
+    if (importedOnly) {
+      conditions = (Contact_.isImported.equals(true));
     }
+
+    if (keywords != "") {
+      final list = keywords.split(" ");
+
+      if (conditions != null) {
+        conditions = conditions & (Contact_.firstName.oneOf(list)
+          | Contact_.lastName.oneOf(list)
+          | Contact_.firstName.contains(keywords)
+          | Contact_.lastName.contains(keywords));
+      } else {
+        conditions = Contact_.firstName.oneOf(list)
+          | Contact_.lastName.oneOf(list)
+          | Contact_.firstName.contains(keywords)
+          | Contact_.lastName.contains(keywords);
+      }
+    }
+
+    final query = _contactBox.query(conditions);
+    return Future.value(query.build().find());
   }
 
   @override

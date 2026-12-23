@@ -24,7 +24,7 @@ void main() {
     di.pushNewScope();
     mockRepository = MockContactRepository();
 
-    when(() => mockRepository.getContacts()).thenAnswer(
+    when(() => mockRepository.searchContacts("", false)).thenAnswer(
       (_) async => List<Contact>.of([
         Contact()
           ..firstName = "Frederick"

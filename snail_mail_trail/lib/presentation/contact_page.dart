@@ -28,7 +28,7 @@ class _ContactPageState extends State<ContactPage> {
     // Clean up the focus node when the Form is disposed.
     _dateOfBirthFocusNode.dispose();
     _middleNameFocusNode.dispose();
-    _newAddressFocusNode.dispose();
+    //_newAddressFocusNode.dispose();
 
     super.dispose();
   }
