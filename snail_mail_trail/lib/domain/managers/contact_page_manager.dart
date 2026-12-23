@@ -12,9 +12,11 @@ abstract class ContactPageManager {
   ListNotifier<Address> get addresses;
   ValueNotifier<Address?> get preferredAddress;
   ValueNotifier<bool> get formOk;
+  ValueNotifier<bool> get formModified;
 
   Command<int?, void> get loadContactFromIdCommand;
   Command<void, int> get updateContactCommand;
+  Command<void, void> get addAddressCommand;
   Command<Address, bool> get deleteAddressCommand;
   Command<int, bool> get deleteContactCommand; 
 

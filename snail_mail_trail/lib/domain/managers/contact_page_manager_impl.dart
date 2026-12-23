@@ -25,6 +25,8 @@ class ContactPageManagerImpl implements ContactPageManager {
   @override
   final formOk = ValueNotifier<bool>(true);
 
+  final formModified = ValueNotifier<bool>(false);
+
   ContactPageManagerImpl(this._repository);
 
   var _contact = Contact();
@@ -74,7 +76,16 @@ class ContactPageManagerImpl implements ContactPageManager {
   void setPreferredAddress(Address? address) {
     preferredAddress.value = address;
     _contact.preferedAddress.target = address;
+    formModified.value = true;
+    
   }
+  
+  @override
+  late final addAddressCommand = Command.createSyncNoParamNoResult(() {
+    addresses.add(Address());
+    formModified.value = true; 
+    formOk.value = false;
+  },);
 
   @override
   late final deleteAddressCommand = Command.createAsync<Address, bool>((address) async {
@@ -87,6 +98,8 @@ class ContactPageManagerImpl implements ContactPageManager {
     if (result) {
       addresses.remove(address);
     }
+
+    formModified.value = true;
     return result;
   }, initialValue: false);
 

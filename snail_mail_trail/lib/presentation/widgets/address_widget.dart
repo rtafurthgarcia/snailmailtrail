@@ -1,8 +1,12 @@
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:form_builder_extra_fields/form_builder_extra_fields.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:watch_it/watch_it.dart';
+import 'package:world_picker/model/country_model.dart';
+import 'package:world_picker/services/world_picker_service.dart';
 
 enum PopUpItem {
   addSubAdministrativeArea,
@@ -12,23 +16,26 @@ enum PopUpItem {
 }
 
 class AddressWidget extends WatchingWidget {
-  const AddressWidget({
+  AddressWidget({
     super.key,
     required this._address,
     required this._namePrefix, // because each field has to be unique, otherwise gets overwritten in the form!!
-    this._focusNode,
   });
 
   final Address _address;
   final String _namePrefix;
-  final FocusNode? _focusNode;
+  final postalCodeFocusNode = createOnce(
+    () => FocusNode(),
+    dispose: (node) => node.dispose(),
+  );
+  final labelFocusNode = createOnce(
+    () => FocusNode(),
+    dispose: (node) => node.dispose(),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final revision = createOnce(
-      () => ValueNotifier<int>(0),
-      dispose: (notifier) => notifier.dispose(),
-    );
+    final revision = createOnce(() => ValueNotifier<int>(0));
     watch(revision);
 
     final subAdministrativeAreaFocusNode = createOnce(
@@ -47,6 +54,10 @@ class AddressWidget extends WatchingWidget {
       () => FocusNode(),
       dispose: (node) => node.dispose(),
     );
+
+    callOnce((context) {
+      FocusScope.of(context).requestFocus(labelFocusNode);
+    });
 
     final hasSubAdministrativeArea = _address.subAdministrativeArea != null;
     final hasSubLocality = _address.subLocality != null;
@@ -70,14 +81,13 @@ class AddressWidget extends WatchingWidget {
           _address.neighborhood = '';
       }
       revision.value++;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        focusNode.requestFocus();
-      });
+      FocusScope.of(context).requestFocus(focusNode);
     }
 
     void clearField(void Function() clear) {
       clear();
       revision.value++;
+      di<ContactPageManager>().formModified.value = true;
     }
 
     return Padding(
@@ -88,7 +98,7 @@ class AddressWidget extends WatchingWidget {
             key: const Key('address_label'),
             name: '${_namePrefix}_label',
             initialValue: _address.label,
-            focusNode: _focusNode,
+            focusNode: labelFocusNode,
             decoration: InputDecoration(
               labelText: "Label",
               suffix: Focus(
@@ -107,6 +117,7 @@ class AddressWidget extends WatchingWidget {
             ),
             onChanged: (value) {
               _address.label = value;
+              di<ContactPageManager>().formModified.value = true;
             },
             validator: (value) {
               final labelText = value?.trim() ?? '';
@@ -128,6 +139,7 @@ class AddressWidget extends WatchingWidget {
             initialValue: _address.street ?? "",
             onChanged: (value) {
               _address.street = value ?? '';
+              di<ContactPageManager>().formModified.value = true;
             },
           ),
           Row(
@@ -140,6 +152,7 @@ class AddressWidget extends WatchingWidget {
                   initialValue: _address.city ?? "",
                   onChanged: (value) {
                     _address.city = value ?? '';
+                    di<ContactPageManager>().formModified.value = true; 
                   },
                 ),
               ),
@@ -151,6 +164,7 @@ class AddressWidget extends WatchingWidget {
                   initialValue: _address.state ?? "",
                   onChanged: (value) {
                     _address.state = value ?? '';
+                    di<ContactPageManager>().formModified.value = true; 
                   },
                 ),
               ),
@@ -159,25 +173,67 @@ class AddressWidget extends WatchingWidget {
           Row(
             children: [
               Expanded(
-                child: FormBuilderTextField(
-                  key: const Key('address_postalCode'),
-                  decoration: const InputDecoration(labelText: "Postal code"),
-                  name: '${_namePrefix}_postalCode',
-                  initialValue: _address.postalCode ?? "",
-                  onChanged: (value) {
-                    _address.postalCode = value ?? '';
+                child: FormBuilderTypeAhead<String>(
+                  key: const Key('address_country'),
+                  direction: .up,
+                  decoration: const InputDecoration(labelText: "Country"),
+                  name: '${_namePrefix}_country',
+                  initialValue: _address.country != null
+                      ? WorldPickerService.fromCountryName(_address.country!)
+                            .firstOrNull?.name
+                      : null,
+                  validator: FormBuilderValidators.country(countryWhitelist: WorldPickerService.countries.map((e) => e.name).toList(), checkNullOrEmpty: false),
+                  onSelected: (selection) {
+                    _address.country = selection;
+                    di<ContactPageManager>().formModified.value = true; 
+                    FocusScope.of(context).requestFocus(postalCodeFocusNode); //nextFocus is the focusNode to which you want to give focus. you have to assign this focus node that textField
+                  },
+                  itemBuilder: (BuildContext context, String value) {
+                    final country = WorldPickerService.fromCountryName(value).first;
+                    return ListTile(
+                      title: Text("${country.name} - ${country.isoCode}"),
+                    );
+                  },
+                  selectionToTextTransformer: (suggestion) => suggestion,
+                  suggestionsCallback: (String value) {
+                    final countries = WorldPickerService.fromCountryName(value);
+                    final foundIsoCode = WorldPickerService.fromIsoCode(value);
+
+                    if (foundIsoCode != null) {
+                      countries.add(foundIsoCode);
+                    }
+                    return countries.map((e) => e.name)
+                        .toList();
                   },
                 ),
               ),
               Expanded(
                 child: FormBuilderTextField(
-                  key: const Key('address_country'),
-                  decoration: const InputDecoration(labelText: "Country"),
-                  name: '${_namePrefix}_country',
-                  initialValue: _address.country ?? "",
+                  key: const Key('address_postalCode'),
+                  decoration: const InputDecoration(labelText: "Postal code"),
+                  name: '${_namePrefix}_postalCode',
+                  initialValue: _address.postalCode ?? "",
+                  focusNode: postalCodeFocusNode,
                   onChanged: (value) {
-                    _address.country = value ?? '';
+                    _address.postalCode = value ?? '';
+                    di<ContactPageManager>().formModified.value = true;
                   },
+                  validator: _address.country != null
+                      ? FormBuilderValidators.match(
+                          errorText: "Invalid postal code",
+                          checkNullOrEmpty: false,
+                          RegExp(
+                            WorldPickerService.countries
+                                    .where(
+                                      (element) =>
+                                          element.name == _address.country!,
+                                    )
+                                    .firstOrNull
+                                    ?.zipCodePattern ??
+                                r'.*',
+                          ),
+                        )
+                      : null,
                 ),
               ),
             ],
@@ -200,6 +256,7 @@ class AddressWidget extends WatchingWidget {
               ),
               onChanged: (value) {
                 _address.subAdministrativeArea = value ?? '';
+                di<ContactPageManager>().formModified.value = true;
               },
             ),
           if (hasSubLocality)
@@ -219,6 +276,7 @@ class AddressWidget extends WatchingWidget {
               ),
               onChanged: (value) {
                 _address.subLocality = value ?? '';
+                di<ContactPageManager>().formModified.value = true;
               },
             ),
           if (hasPoBox)
@@ -238,6 +296,7 @@ class AddressWidget extends WatchingWidget {
               ),
               onChanged: (value) {
                 _address.poBox = value ?? '';
+                di<ContactPageManager>().formModified.value = true;
               },
             ),
           if (hasNeighborhood)
@@ -257,6 +316,7 @@ class AddressWidget extends WatchingWidget {
               ),
               onChanged: (value) {
                 _address.neighborhood = value ?? '';
+                di<ContactPageManager>().formModified.value = true;
               },
             ),
 

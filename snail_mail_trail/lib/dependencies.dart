@@ -10,7 +10,7 @@ import 'package:watch_it/watch_it.dart';
 
 final GetIt locator = GetIt.instance;
 
-Future<void> setupDependencies() async {
+Future<void> registerDependencies() async {
   di.registerSingleton<RouteObserver>(RouteObserver<PageRoute>());
   di.registerSingletonAsync<DatabaseService>(() async {
     final db = DatabaseServiceImpl();

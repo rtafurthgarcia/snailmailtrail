@@ -20,6 +20,7 @@ void main() {
   });
 
   setUp(() async {
+    di.pushNewScope();
     mockRepository = MockContactRepository();
 
     when(() => mockRepository.getContacts()).thenAnswer(
@@ -49,8 +50,6 @@ void main() {
       (invocation) async =>
           Contact()..id = invocation.positionalArguments.first as int,
     );
-
-    await di.reset(); // TODO: replace by scope!
     di.registerSingleton<RouteObserver>(RouteObserver<PageRoute>());
     di.registerSingleton<ContactsRepository>(mockRepository);
     di.registerSingleton<ContactsPageManager>(
@@ -59,6 +58,10 @@ void main() {
     di.registerCachedFactory<ContactPageManager>(
       () => ContactPageManagerImpl(di<ContactsRepository>()),
     );
+  });
+
+  tearDown(() async {
+    di.popScope();
   });
 
   Future<void> pumpMainApp(WidgetTester tester) async {
@@ -137,41 +140,47 @@ void main() {
     (tester) async {
       await openNewContactPage(tester);
 
+      // Add the first address and give it a label. The "Add address" button is
+      // disabled while the most recently added address has no label, so each
+      // address must be labelled before another one can be added.
       await tester.tap(find.text('Add address'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Add address'));
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const Key('address_label')), findsNWidgets(2));
-      // A new address has no label, so it is reported as required.
-      expect(find.text('Label is required'), findsNWidgets(2));
-
-      // Expand the first panel and give it a label.
-      await tester.tap(find.byIcon(Icons.expand_more).at(0));
-      await tester.pumpAndSettle();
-
-      final firstLabel = find.byKey(const Key('address_label')).at(0);
+      final firstLabel = find.byKey(const Key('address_label'));
+      await tester.ensureVisible(firstLabel);
       await tester.enterText(firstLabel, 'Home');
       await tester.pumpAndSettle();
 
-      // Expand the second panel and reuse the first label: duplicate.
-      await tester.tap(find.byIcon(Icons.expand_more).at(1));
+      // Add a second address and open its panel.
+      await tester.ensureVisible(find.text('Add address'));
+      await tester.tap(find.text('Add address'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.expand_more).last);
       await tester.pumpAndSettle();
 
-      final secondLabel = find.byKey(const Key('address_label')).at(1);
-      final secondLabelError = find.descendant(
-        of: secondLabel,
-        matching: find.text('Labels must be unique'),
-      );
-
+      // Reusing the first label on the second address reports a duplicate.
+      final secondLabel = find.byKey(const Key('address_label')).last;
+      await tester.ensureVisible(secondLabel);
       await tester.enterText(secondLabel, 'Home');
       await tester.pumpAndSettle();
-      expect(secondLabelError, findsOneWidget);
+
+      expect(
+        find.descendant(
+          of: secondLabel,
+          matching: find.text('Labels must be unique'),
+        ),
+        findsOneWidget,
+      );
 
       // A unique label clears the duplicate error on that address.
       await tester.enterText(secondLabel, 'Work');
       await tester.pumpAndSettle();
-      expect(secondLabelError, findsNothing);
+      expect(
+        find.descendant(
+          of: secondLabel,
+          matching: find.text('Labels must be unique'),
+        ),
+        findsNothing,
+      );
     },
   );
 
@@ -180,28 +189,52 @@ void main() {
     (tester) async {
       await openNewContactPage(tester);
 
+      // Add two addresses, labelling each one so the "Add address" button is
+      // re-enabled in between.
       await tester.tap(find.text('Add address'));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('address_label')));
+      await tester.enterText(find.byKey(const Key('address_label')), 'Home');
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Add address'));
       await tester.tap(find.text('Add address'));
       await tester.pumpAndSettle();
-
-      // No address is preferred by default.
-      expect(find.text('Preferred'), findsNothing);
-
-      // Expand the second panel and mark its address as preferred.
-      await tester.tap(find.byIcon(Icons.expand_more).at(1));
+      await tester.tap(find.byIcon(Icons.expand_more).last);
       await tester.pumpAndSettle();
-
-      final secondPreferred = find.byKey(const Key('address_preferred')).at(1);
-      await tester.tap(secondPreferred);
+      final secondLabel = find.byKey(const Key('address_label')).last;
+      await tester.ensureVisible(secondLabel);
+      await tester.enterText(secondLabel, 'Work');
       await tester.pumpAndSettle();
-
-      expect(find.text('Preferred'), findsOneWidget);
 
       final addresses = di<ContactPageManager>().addresses;
+
+      // No address is preferred by default.
+      expect(di<ContactPageManager>().preferredAddress.value, isNull);
+
+      // Mark the second address as preferred.
+      await tester.tap(find.byKey(const Key('address_preferred')).last);
+      await tester.pumpAndSettle();
+
       expect(
         di<ContactPageManager>().preferredAddress.value,
-        same(addresses[1]),
+        same(addresses.last),
+      );
+      expect(
+        di<ContactPageManager>().isPreferred(addresses.first),
+        isFalse,
+      );
+
+      // Marking a different address preferred moves the preference.
+      di<ContactPageManager>().setPreferredAddress(addresses.first);
+      await tester.pumpAndSettle();
+      expect(
+        di<ContactPageManager>().preferredAddress.value,
+        same(addresses.first),
+      );
+      expect(
+        di<ContactPageManager>().isPreferred(addresses.last),
+        isFalse,
       );
     },
   );
@@ -248,4 +281,6 @@ void main() {
       await tester.pumpAndSettle();
     },
   );
+
+
 }

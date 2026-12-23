@@ -9,7 +9,7 @@ void main() async {
   // This is required so ObjectBox can get the application directory
   // to store the database in.
   WidgetsFlutterBinding.ensureInitialized();
-  setupDependencies();
+  registerDependencies();
 
   runApp(MaterialApp(
     home: const MainApp(),
@@ -29,13 +29,17 @@ class MainApp extends WatchingStatefulWidget {
 }
 
 class _MainAppState extends State<MainApp> {
-  var _selectedNavigationItem = NavigationItem.mailsItem;
-  PopUpItem? _selectedPopupItem;
-
   @override
   Widget build(BuildContext context) {
+    final selectedNavigationItemNotifier =
+        createOnce(() => ValueNotifier(NavigationItem.mailsItem));
+    final selectedNavigationItem = watch(selectedNavigationItemNotifier).value;
+    final selectedPopupItemNotifier =
+        createOnce(() => ValueNotifier<PopUpItem?>(null));
+    final selectedPopupItem = watch(selectedPopupItemNotifier).value;
+
     var actions = List<Widget>.empty(growable: true);
-    switch (_selectedNavigationItem) {
+    switch (selectedNavigationItem) {
       case NavigationItem.mailsItem:
         actions = [
           IconButton(
@@ -54,12 +58,8 @@ class _MainAppState extends State<MainApp> {
             icon: Icon(Icons.more_time),
           ),
           PopupMenuButton(
-            initialValue: _selectedPopupItem,
-            onSelected: (value) => {
-              setState(() {
-                _selectedPopupItem = value;
-              }),
-            },
+            initialValue: selectedPopupItem,
+            onSelected: (value) => selectedPopupItemNotifier.value = value,
             itemBuilder: (BuildContext context) => <PopupMenuEntry<PopUpItem>>[
               const PopupMenuItem<PopUpItem>(
                 value: PopUpItem.exportDataItem,
@@ -86,12 +86,8 @@ class _MainAppState extends State<MainApp> {
             icon: Icon(Icons.library_add),
           ),
           PopupMenuButton(
-            initialValue: _selectedPopupItem,
-            onSelected: (value) => {
-              setState(() {
-                _selectedPopupItem = value;
-              }),
-            },
+            initialValue: selectedPopupItem,
+            onSelected: (value) => selectedPopupItemNotifier.value = value,
             itemBuilder: (BuildContext context) => <PopupMenuEntry<PopUpItem>>[
               const PopupMenuItem<PopUpItem>(
                 value: PopUpItem.importContactsItem,
@@ -106,18 +102,17 @@ class _MainAppState extends State<MainApp> {
       child: Scaffold(
         appBar: AppBar(
           titleSpacing: 8.0,
-          title: _selectedNavigationItem == NavigationItem.mailsItem
+          title: selectedNavigationItem == NavigationItem.mailsItem
               ? null
               : ContactsSearchBar(),
           actions: actions,
         ),
-        body: buildBody(context),
+        body: buildBody(context, selectedNavigationItem),
         bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedNavigationItem.index,
+          selectedIndex: selectedNavigationItem.index,
           onDestinationSelected: (int index) {
-            setState(() {
-              _selectedNavigationItem = NavigationItem.values[index];
-            });
+            selectedNavigationItemNotifier.value =
+                NavigationItem.values[index];
           },
           destinations: [
             NavigationDestination(
@@ -136,7 +131,10 @@ class _MainAppState extends State<MainApp> {
     );
   }
 
-  Widget buildBody(BuildContext context) {
+  Widget buildBody(
+    BuildContext context,
+    NavigationItem selectedNavigationItem,
+  ) {
     final ready = allReady(
       onError: (_, error) {
         // Handle initialization errors
@@ -161,20 +159,15 @@ class _MainAppState extends State<MainApp> {
       return Center(child: CircularProgressIndicator());
     }
 
-    return _selectedNavigationItem == NavigationItem.mailsItem
+    return selectedNavigationItem == NavigationItem.mailsItem
         ? MailsPage()
         : ContactsPage();
   }
 }
 
-class ContactsSearchBar extends StatefulWidget {
-  const new({super.key});
+class ContactsSearchBar extends StatelessWidget {
+  const ContactsSearchBar({super.key});
 
-  @override
-  State<ContactsSearchBar> createState() => _ContactsSearchBarState();
-}
-
-class _ContactsSearchBarState extends State<ContactsSearchBar> {
   @override
   Widget build(BuildContext context) {
     return SearchAnchor(
@@ -207,11 +200,7 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
           final String item = 'item $index';
           return ListTile(
             title: Text(item),
-            onTap: () {
-              setState(() {
-                controller.closeView(item);
-              });
-            },
+            onTap: () => controller.closeView(item),
           );
         });
       },

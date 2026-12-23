@@ -7,21 +7,21 @@ import 'package:watch_it/watch_it.dart';
 
 class ContactCard extends WatchingWidget {
   ContactCard({super.key, required this._contact});
-
-  final _isHovering = ValueNotifier<bool>(false);
   final Contact _contact;
 
   @override
   Widget build(BuildContext context) {
+    final _isHovering = createOnce(() => ValueNotifier(false));
+    
     final isHovering = watch(_isHovering).value;
 
     return InkWell(
       onTap: () => {
-        Navigator.of( context).push(
+        Navigator.of(context).push(
           MaterialPageRoute(
             builder: (context) => ContactPage(contactId: _contact.id),
           ),
-        )
+        ),
       },
       onHover: (hovering) {
         _isHovering.value = hovering;

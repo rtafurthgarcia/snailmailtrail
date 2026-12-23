@@ -16,20 +16,18 @@ class ContactPage extends WatchingStatefulWidget {
 }
 
 class _ContactPageState extends State<ContactPage> {
-  bool _hasBeenEdited = false;
-
-  final dateOfBirthFocusNode = FocusNode();
-  final middleNameFocusNode = FocusNode();
-  final newAddressFocusNode = FocusNode();
+  final _dateOfBirthFocusNode = FocusNode();
+  final _middleNameFocusNode = FocusNode();
+  final _newAddressFocusNode = FocusNode();
 
   final _formKey = GlobalKey<FormBuilderState>();
 
   @override
   void dispose() {
     // Clean up the focus node when the Form is disposed.
-    dateOfBirthFocusNode.dispose();
-    middleNameFocusNode.dispose();
-    newAddressFocusNode.dispose();
+    _dateOfBirthFocusNode.dispose();
+    _middleNameFocusNode.dispose();
+    _newAddressFocusNode.dispose();
 
     super.dispose();
   }
@@ -52,6 +50,22 @@ class _ContactPageState extends State<ContactPage> {
       (ContactPageManager m) => m.loadContactFromIdCommand.isRunning,
     );
 
+    final errors = watchValue(
+      (ContactPageManager m) => m.updateContactCommand.errors,
+    );
+
+    if (errors != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          showCloseIcon: true,
+          content: Text(
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+            "Failed to save contact details: $errors",
+          ),
+        ),
+      );
+    }
+
     return MaterialApp(
       home: SafeArea(
         child: Scaffold(
@@ -59,8 +73,43 @@ class _ContactPageState extends State<ContactPage> {
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
               tooltip: "Back",
-              onPressed: () {
-                Navigator.of(context).pop();
+              onPressed: () async {
+                if (di<ContactPageManager>().formModified.value) {
+                  await showAdaptiveDialog(
+                    context: context,
+                    builder: (context) {
+                      return AlertDialog.adaptive(
+                        title: const Text('Discard modifications?'),
+                        content: const Text(
+                          "All modifications here will be lost.",
+                        ),
+                        actions: <Widget>[
+                          TextButton(
+                            style: TextButton.styleFrom(
+                              textStyle: Theme.of(context).textTheme.labelLarge,
+                            ),
+                            child: const Text('Cancel'),
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                          TextButton(
+                            style: TextButton.styleFrom(
+                              textStyle: Theme.of(context).textTheme.labelLarge,
+                            ),
+                            child: const Text('Discard'),
+                            onPressed: () {
+                              Navigator.of(context)
+                                  .popUntil((route) => route.isFirst);
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                } else {
+                  Navigator.of(context).pop();
+                }
               },
             ),
             title: widget.contactId != null
@@ -125,7 +174,6 @@ class _ContactPageState extends State<ContactPage> {
           key: ValueKey("contact_address_${address.hashCode}"),
           address: address,
           namePrefix: 'address_${address.hashCode}',
-          focusNode: address.id > 0 ? newAddressFocusNode : null,
         ),
       );
     }).toList();
@@ -143,6 +191,7 @@ class _ContactPageState extends State<ContactPage> {
                 onChanged: () {
                   di<ContactPageManager>().formOk.value = _formKey.currentState!
                       .validate();
+                  di<ContactPageManager>().formModified.value = true;
                 },
                 key: _formKey,
                 child: Column(
@@ -163,7 +212,7 @@ class _ContactPageState extends State<ContactPage> {
                         initialValue: middleName,
                         onChanged: (value) =>
                             di<ContactPageManager>().middleName.value = value,
-                        focusNode: middleNameFocusNode,
+                        focusNode: _middleNameFocusNode,
                         decoration: InputDecoration(
                           labelText: 'Middle name',
                           suffix: IconButton(
@@ -171,6 +220,8 @@ class _ContactPageState extends State<ContactPage> {
                             onPressed: () {
                               di.get<ContactPageManager>().middleName.value =
                                   null;
+                              di<ContactPageManager>().formModified.value =
+                                  true;
                             },
                           ),
                         ),
@@ -192,13 +243,15 @@ class _ContactPageState extends State<ContactPage> {
                             icon: const Icon(Icons.close),
                             onPressed: () {
                               di<ContactPageManager>().dateOfBirth.value = null;
+                              di<ContactPageManager>().formModified.value =
+                                  true;
                             },
                           ),
                         ),
                         name: 'dateOfBirth',
                         lastDate: DateTime.now(),
                         initialValue: dateOfBirth,
-                        focusNode: dateOfBirthFocusNode,
+                        focusNode: _dateOfBirthFocusNode,
                         onChanged: (value) =>
                             di<ContactPageManager>().dateOfBirth.value = value,
                         inputType: InputType.date,
@@ -240,13 +293,10 @@ class _ContactPageState extends State<ContactPage> {
                   ElevatedButton.icon(
                     onPressed: isFormOk
                         ? () {
-                            di.get<ContactPageManager>().addresses.add(
-                              Address(),
-                            );
-                            di<ContactPageManager>().formOk.value = false;
+                            di<ContactPageManager>().addAddressCommand.run();
 
                             WidgetsBinding.instance.addPostFrameCallback((_) {
-                              newAddressFocusNode.requestFocus();
+                              _newAddressFocusNode.requestFocus();
                             });
                           }
                         : null,
@@ -258,8 +308,9 @@ class _ContactPageState extends State<ContactPage> {
                       onPressed: () {
                         di.get<ContactPageManager>().dateOfBirth.value =
                             DateTime.now();
+                        di<ContactPageManager>().formModified.value = true;
                         WidgetsBinding.instance.addPostFrameCallback((_) {
-                          dateOfBirthFocusNode.requestFocus();
+                          _dateOfBirthFocusNode.requestFocus();
                         });
                       },
                       label: Text("Add birthday"),
@@ -269,8 +320,9 @@ class _ContactPageState extends State<ContactPage> {
                     ElevatedButton.icon(
                       onPressed: () {
                         di.get<ContactPageManager>().middleName.value = "";
+                        di<ContactPageManager>().formModified.value = true;
                         WidgetsBinding.instance.addPostFrameCallback((_) {
-                          middleNameFocusNode.requestFocus();
+                          _middleNameFocusNode.requestFocus();
                         });
                       },
                       label: Text("Add middle name"),
