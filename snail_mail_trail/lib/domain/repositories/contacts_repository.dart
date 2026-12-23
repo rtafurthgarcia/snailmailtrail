@@ -1,4 +1,5 @@
 import 'package:snail_mail_trail/data/models.dart';
+import 'package:snail_mail_trail/data/other.dart';
 
 abstract class ContactsRepository {
   Future<List<Contact>> searchContacts(String keywords, bool importedOnly);

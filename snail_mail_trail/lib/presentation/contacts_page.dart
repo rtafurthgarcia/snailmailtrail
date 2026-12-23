@@ -88,7 +88,7 @@ class _ContactsPageState extends State<ContactsPage> with RouteAware {
           ),
           Expanded(
             child: AlphabetScrollView.builder(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(16.0),
               itemCount: contacts.length,
               sectionHeaderBuilder: (context, letter) => Container(
                 padding: const EdgeInsets.symmetric(

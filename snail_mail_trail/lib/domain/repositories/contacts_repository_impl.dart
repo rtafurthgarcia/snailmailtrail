@@ -1,17 +1,10 @@
 import 'package:rand/rand.dart';
+import 'package:snail_mail_trail/data/exceptions.dart';
 import 'package:snail_mail_trail/data/models.dart';
+import 'package:snail_mail_trail/data/other.dart';
 import 'package:snail_mail_trail/domain/services/database_service.dart';
 import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
 import 'package:snail_mail_trail/objectbox.g.dart';
-
-class StillLinkedMailException implements Exception {
-  StillLinkedMailException(this.message);
-
-  final String message;
-
-  @override
-  String toString() => "StillLinkedMailException: $message";
-}
 
 class ContactsRepositoryImpl implements ContactsRepository {
   final DatabaseService _database;

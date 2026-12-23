@@ -6,6 +6,7 @@ import 'package:snail_mail_trail/dependencies.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_page_manager.dart';
 import 'package:snail_mail_trail/presentation/contact_page.dart';
 import 'package:snail_mail_trail/presentation/contacts_page.dart';
+import 'package:snail_mail_trail/presentation/import_contacts_page.dart';
 import 'package:snail_mail_trail/presentation/mails_page.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -100,7 +101,11 @@ class _MainAppState extends State<MainApp> {
           ),
           PopupMenuButton(
             initialValue: selectedPopupItem,
-            onSelected: (value) => selectedPopupItemNotifier.value = value,
+            onSelected: (value) {
+              selectedPopupItemNotifier.value = value;
+              Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (context) => ImportContactsPage()));
+            },
             itemBuilder: (BuildContext context) => <PopupMenuEntry<PopUpItem>>[
               const PopupMenuItem<PopUpItem>(
                 value: PopUpItem.importContactsItem,
