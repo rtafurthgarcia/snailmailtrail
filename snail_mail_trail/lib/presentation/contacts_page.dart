@@ -1,3 +1,4 @@
+import 'package:alphabet_scroll_view/alphabet_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_page_manager.dart';
 import 'package:snail_mail_trail/presentation/widgets/contact_card_widget.dart';
@@ -29,8 +30,25 @@ class _ContactsPageState extends State<ContactsPage> with RouteAware {
   }
 
   @override
-  void didPopNext() {
-    di<ContactsPageManager>().loadContactsCommand.run();
+  void didPopNext() async {
+    await di<ContactsPageManager>().loadContactsCommand.runAsync();
+  }
+
+  void registerLoadErrorHandler() {
+    registerHandler(
+      select: (ContactsPageManager m) => m.loadContactsCommand.errors,
+      handler: (context, error, _) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            showCloseIcon: true,
+            content: Text(
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              "Failed to display contacts: $error",
+            ),
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -38,58 +56,33 @@ class _ContactsPageState extends State<ContactsPage> with RouteAware {
     callOnce((_) {
       di<ContactsPageManager>().loadContactsCommand.run();
     });
-    
-    // Use registerHandler to handle command errors
-    // Shows error dialog or snackbar when command fails
-    registerHandler(
-      select: (ContactsPageManager m) => m.loadContactsCommand.errors,
-      handler: (context, error, _) {
-        // Show error dialog
-        showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Error'),
-            content: Text(error.toString()),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('OK'),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: const Text('Retry'),
-              ),
-            ],
-          ),
-        );
-      },
+
+    registerLoadErrorHandler();
+    final contacts = watchValue(
+      (ContactsPageManager m) => m.loadContactsCommand,
+    );
+    final isLoading = watchValue(
+      (ContactsPageManager m) => m.loadContactsCommand.isRunning,
     );
 
-    final contacts = watchValue((ContactsPageManager m) => m.loadContactsCommand);
-    final isLoading = watchValue((ContactsPageManager m) => m.loadContactsCommand.isRunning);
-
-    if (! isLoading) {
-      return ListView.separated(
+    if (!isLoading) {
+      return AlphabetScrollView.builder(
         padding: const EdgeInsets.all(8),
         itemCount: contacts.length,
+        sectionHeaderBuilder: (context, letter) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(8.0)
+          ),
+          child: Text(letter),
+        ),
+        stickyHeaders: true, // default; give the header an opaque background
         itemBuilder: (BuildContext context, int index) {
           return ContactCard(contact: contacts[index]);
         },
-        separatorBuilder: (BuildContext context, int index) {
-          return index % 5 == 0
-              ? const SizedBox(
-                  height: 1.0,
-                  width: double.infinity,
-                  child: ColoredBox(color: Color(0xFF000000)),
-                )
-              : const SizedBox(
-                  height: 0.0,
-                  width: double.infinity,
-                  child: ColoredBox(color: Color(0xFF000000)),
-                );
-        },
+        letterOf: (int index) =>
+            contacts[index].firstName ?? contacts[index].lastName ?? "",
       );
     } else {
       return Center(child: CircularProgressIndicator());

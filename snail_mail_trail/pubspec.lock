@@ -9,6 +9,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "111.0.0"
+  alphabet_scroll_view:
+    dependency: "direct main"
+    description:
+      name: alphabet_scroll_view
+      sha256: "84fbd8886a132feaf2de2deb46200c25f11beeb39fc4af1ef55d5e0eafb86f23"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   analyzer:
     dependency: transitive
     description:
@@ -17,6 +25,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "14.7.0"
+  app_bar_search:
+    dependency: "direct main"
+    description:
+      name: app_bar_search
+      sha256: "5fcfe5176bebf4cfdb57f3679ea1b0d074cc1038457d12e630a65534a269f491"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.1"
   args:
     dependency: transitive
     description:
@@ -271,7 +287,7 @@ packages:
     source: hosted
     version: "6.0.0"
   flutter_localizations:
-    dependency: transitive
+    dependency: "direct main"
     description: flutter
     source: sdk
     version: "0.0.0"

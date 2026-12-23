@@ -1,3 +1,6 @@
+import 'package:app_bar_search/app_bar_search.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    as flutter_l10n;
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/dependencies.dart';
 import 'package:snail_mail_trail/presentation/contact_page.dart';
@@ -11,10 +14,20 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerDependencies();
 
-  runApp(MaterialApp(
-    home: const MainApp(),
-    navigatorObservers: [di.get<RouteObserver>()],
-  ));
+  runApp(
+    MaterialApp(
+      home: const MainApp(),
+      localizationsDelegates: [
+        GlobalMaterialLocalizations.delegate,
+        // app_bar_search still reads MaterialLocalizations from the deprecated
+        // package:flutter/material.dart, so those localizations must be
+        // provided in addition to the material_ui ones.
+        // ignore: deprecated_member_use
+        flutter_l10n.GlobalMaterialLocalizations.delegate,
+      ],
+      navigatorObservers: [di.get<RouteObserver>()],
+    ),
+  );
 }
 
 enum NavigationItem { mailsItem, contactsItem }
@@ -31,11 +44,13 @@ class MainApp extends WatchingStatefulWidget {
 class _MainAppState extends State<MainApp> {
   @override
   Widget build(BuildContext context) {
-    final selectedNavigationItemNotifier =
-        createOnce(() => ValueNotifier(NavigationItem.mailsItem));
+    final selectedNavigationItemNotifier = createOnce(
+      () => ValueNotifier(NavigationItem.mailsItem),
+    );
     final selectedNavigationItem = watch(selectedNavigationItemNotifier).value;
-    final selectedPopupItemNotifier =
-        createOnce(() => ValueNotifier<PopUpItem?>(null));
+    final selectedPopupItemNotifier = createOnce(
+      () => ValueNotifier<PopUpItem?>(null),
+    );
     final selectedPopupItem = watch(selectedPopupItemNotifier).value;
 
     var actions = List<Widget>.empty(growable: true);
@@ -77,11 +92,8 @@ class _MainAppState extends State<MainApp> {
           IconButton(
             tooltip: "Add a new contact",
             onPressed: () => {
-              Navigator.of( context).push(
-                MaterialPageRoute(
-                  builder: (context) => ContactPage(),
-                ),
-              )
+              Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (context) => ContactPage())),
             },
             icon: Icon(Icons.library_add),
           ),
@@ -100,19 +112,19 @@ class _MainAppState extends State<MainApp> {
 
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(
-          titleSpacing: 8.0,
-          title: selectedNavigationItem == NavigationItem.mailsItem
-              ? null
-              : ContactsSearchBar(),
+        extendBodyBehindAppBar: false,
+        appBar: AppBarSearch(
+          title: "Who?",
+          design: AppBarSearchDesign.pill,
           actions: actions,
+          onSubmitted: (value) => (),
         ),
+
         body: buildBody(context, selectedNavigationItem),
         bottomNavigationBar: NavigationBar(
           selectedIndex: selectedNavigationItem.index,
           onDestinationSelected: (int index) {
-            selectedNavigationItemNotifier.value =
-                NavigationItem.values[index];
+            selectedNavigationItemNotifier.value = NavigationItem.values[index];
           },
           destinations: [
             NavigationDestination(
@@ -162,48 +174,5 @@ class _MainAppState extends State<MainApp> {
     return selectedNavigationItem == NavigationItem.mailsItem
         ? MailsPage()
         : ContactsPage();
-  }
-}
-
-class ContactsSearchBar extends StatelessWidget {
-  const ContactsSearchBar({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SearchAnchor(
-      builder: (BuildContext context, SearchController controller) {
-        return Container(
-          margin: EdgeInsets.only(top: 8, bottom: 8),
-          child: SearchBar(
-            controller: controller,
-            elevation: const WidgetStatePropertyAll<double>(0),
-            padding: const WidgetStatePropertyAll<EdgeInsets>(
-              EdgeInsets.symmetric(horizontal: 16.0),
-            ),
-            onTap: () {
-              controller.openView();
-            },
-            onChanged: (_) {
-              controller.openView();
-            },
-            leading: Row(
-              children: [
-                const Icon(Icons.search),
-                const Text("Search contacts"),
-              ],
-            ),
-          ),
-        );
-      },
-      suggestionsBuilder: (BuildContext context, SearchController controller) {
-        return List<ListTile>.generate(5, (int index) {
-          final String item = 'item $index';
-          return ListTile(
-            title: Text(item),
-            onTap: () => controller.closeView(item),
-          );
-        });
-      },
-    );
   }
 }

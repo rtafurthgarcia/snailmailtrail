@@ -140,3 +140,11 @@ class Address {
 
   final contact = ToOne<Contact>();
 }
+
+class RelatedMails {
+  final int contactId;
+  final List<Mail> received;
+  final List<Mail> sent;
+
+  const RelatedMails({required this.contactId, required this.received, required this.sent});
+}

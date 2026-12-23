@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' as flutter_l10n;
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:snail_mail_trail/data/models.dart';
@@ -68,7 +69,18 @@ void main() {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(home: const MainApp()));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: const MainApp(),
+        localizationsDelegates: [
+          GlobalMaterialLocalizations.delegate,
+          // app_bar_search still reads MaterialLocalizations from the
+          // deprecated package:flutter/material.dart.
+          // ignore: deprecated_member_use
+          flutter_l10n.GlobalMaterialLocalizations.delegate,
+        ],
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -120,6 +132,61 @@ void main() {
   );
 
   testWidgets(
+    "Test that saving requires a first name, last name, or both",
+    (tester) async {
+      await openNewContactPage(tester);
+
+      // Saving with neither name entered is rejected.
+      await tester.tap(find.byKey(const Key('contact_save')));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Enter a first name, last name, or both'),
+        findsWidgets,
+      );
+      verifyNever(() => mockRepository.saveContactWithAddresses(any()));
+
+      // A first name alone satisfies the validation.
+      await tester.enterText(
+        find.byKey(const Key('contact_firstName')),
+        'John',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('contact_save')));
+      await tester.pumpAndSettle();
+
+      final saved = verify(
+        () => mockRepository.saveContactWithAddresses(captureAny()),
+      ).captured;
+      final contact = saved.single as Contact;
+      expect(contact.firstName, 'John');
+      expect(contact.lastName, isEmpty);
+    },
+  );
+
+  testWidgets(
+    "Test that a last name alone satisfies the name validation",
+    (tester) async {
+      await openNewContactPage(tester);
+
+      await tester.enterText(
+        find.byKey(const Key('contact_lastName')),
+        'Brown',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('contact_save')));
+      await tester.pumpAndSettle();
+
+      final saved = verify(
+        () => mockRepository.saveContactWithAddresses(captureAny()),
+      ).captured;
+      final contact = saved.single as Contact;
+      expect(contact.firstName, isEmpty);
+      expect(contact.lastName, 'Brown');
+    },
+  );
+
+  testWidgets(
     "Test adding an address to a contact",
     (tester) async {
       await openNewContactPage(tester);
@@ -139,6 +206,13 @@ void main() {
     "Test that only a single address per contact can have the same label",
     (tester) async {
       await openNewContactPage(tester);
+
+      // The form requires a name, so enter one to keep the "Add address"
+      // button enabled.
+      await tester.enterText(
+        find.byKey(const Key('contact_firstName')),
+        'John',
+      );
 
       // Add the first address and give it a label. The "Add address" button is
       // disabled while the most recently added address has no label, so each
@@ -188,6 +262,13 @@ void main() {
     "Test that only a single address can be the preferred one per contact",
     (tester) async {
       await openNewContactPage(tester);
+
+      // The form requires a name, so enter one to keep the "Add address"
+      // button enabled.
+      await tester.enterText(
+        find.byKey(const Key('contact_firstName')),
+        'John',
+      );
 
       // Add two addresses, labelling each one so the "Add address" button is
       // re-enabled in between.

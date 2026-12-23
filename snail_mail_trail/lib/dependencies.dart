@@ -1,4 +1,4 @@
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contacts_page_manager_impl.dart';
@@ -17,6 +17,15 @@ Future<void> registerDependencies() async {
     await db.initStore(isTest: false);
     return db;
   });
-  di.registerSingletonWithDependencies<ContactsRepository>(() => ContactsRepositoryImpl(di.get()), dependsOn: [DatabaseService]);
-  di.registerSingletonWithDependencies<ContactsPageManager>(() => ContactsPageManagerImpl(di.get()), dependsOn: [ContactsRepository]);
+  di.registerSingletonWithDependencies<ContactsRepository>(() {
+    final repo = ContactsRepositoryImpl(di.get());
+    if (kDebugMode) {
+      repo.seedContacts(60);
+    }
+    return repo;
+  }, dependsOn: [DatabaseService]);
+  di.registerSingletonWithDependencies<ContactsPageManager>(
+    () => ContactsPageManagerImpl(di.get()),
+    dependsOn: [ContactsRepository],
+  );
 }

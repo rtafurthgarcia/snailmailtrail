@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/data/models.dart';
@@ -6,13 +5,13 @@ import 'package:snail_mail_trail/presentation/contact_page.dart';
 import 'package:watch_it/watch_it.dart';
 
 class ContactCard extends WatchingWidget {
-  ContactCard({super.key, required this._contact});
+  const ContactCard({super.key, required this._contact});
   final Contact _contact;
 
   @override
   Widget build(BuildContext context) {
     final _isHovering = createOnce(() => ValueNotifier(false));
-    
+
     final isHovering = watch(_isHovering).value;
 
     return InkWell(

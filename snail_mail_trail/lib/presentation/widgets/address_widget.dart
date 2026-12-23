@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:watch_it/watch_it.dart';
-import 'package:world_picker/model/country_model.dart';
 import 'package:world_picker/services/world_picker_service.dart';
 
 enum PopUpItem {

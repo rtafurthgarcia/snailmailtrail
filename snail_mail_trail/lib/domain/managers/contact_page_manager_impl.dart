@@ -1,6 +1,5 @@
 import 'package:command_it/command_it.dart';
 import 'package:flutter/foundation.dart';
-import 'package:listen/src/listen.dart';
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/repositories/contacts_repository.dart';
@@ -24,7 +23,7 @@ class ContactPageManagerImpl implements ContactPageManager {
   final preferredAddress = ValueNotifier<Address?>(null);
   @override
   final formOk = ValueNotifier<bool>(true);
-
+  @override
   final formModified = ValueNotifier<bool>(false);
 
   ContactPageManagerImpl(this._repository);
@@ -79,7 +78,7 @@ class ContactPageManagerImpl implements ContactPageManager {
     formModified.value = true;
     
   }
-  
+
   @override
   late final addAddressCommand = Command.createSyncNoParamNoResult(() {
     addresses.add(Address());
@@ -104,6 +103,12 @@ class ContactPageManagerImpl implements ContactPageManager {
   }, initialValue: false);
 
   @override
-  // TODO: implement deleteContactCommand
-  Command<int, bool> get deleteContactCommand => throw UnimplementedError();
+  late final deleteContactCommand = Command.createAsyncNoParam(() {
+    if (_contact.id == 0) {
+      return Future.value(false);
+    }
+    
+    return _repository.deleteContact(_contact.id);
+    
+  }, initialValue: false);
 }

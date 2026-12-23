@@ -21,28 +21,6 @@ class TestDatabaseService implements DatabaseService {
   Future<void> initStore() async {}
 }
 
-Future<List<Contact>> seedContacts(Box<Contact> box, int count) {
-  final contacts = List.generate(
-    count,
-    (i) => Contact()
-      ..firstName = Rand.firstName()
-      ..lastName = Rand.lastName()
-      ..middleName = Rand.boolean() ? Rand.firstName() : null
-      ..dateOfBirth = Rand.dateTime(max: DateTime.now())
-      ..isMe = i == 0
-      ..addresses.add(
-        Address()
-          ..label = 'Home'
-          ..street = Rand.words()
-          ..city = Rand.city()
-          ..state = Rand.word()
-          ..postalCode = Rand.integer().toString(),
-      )
-  );
-  box.putMany(contacts);
-  return Future.value(contacts);
-}
-
 void main() {
   late Directory tempDir;
   late Store store;

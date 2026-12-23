@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
+import 'package:snail_mail_trail/domain/repositories/contacts_repository_impl.dart';
 import 'package:snail_mail_trail/presentation/widgets/address_widget.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -32,6 +33,18 @@ class _ContactPageState extends State<ContactPage> {
     super.dispose();
   }
 
+  String? _validateName() {
+    final formState = _formKey.currentState;
+    final firstName = formState?.fields['firstName']?.value as String?;
+    final lastName = formState?.fields['lastName']?.value as String?;
+    final hasFirstName = firstName != null && firstName.trim().isNotEmpty;
+    final hasLastName = lastName != null && lastName.trim().isNotEmpty;
+    if (!hasFirstName && !hasLastName) {
+      return 'Enter a first name, last name, or both';
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     callOnce((_) {
@@ -50,21 +63,8 @@ class _ContactPageState extends State<ContactPage> {
       (ContactPageManager m) => m.loadContactFromIdCommand.isRunning,
     );
 
-    final errors = watchValue(
-      (ContactPageManager m) => m.updateContactCommand.errors,
-    );
-
-    if (errors != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          showCloseIcon: true,
-          content: Text(
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
-            "Failed to save contact details: $errors",
-          ),
-        ),
-      );
-    }
+    registerUpdateErrorHandler();
+    registerDeleteErrorHandler();
 
     return MaterialApp(
       home: SafeArea(
@@ -133,7 +133,10 @@ class _ContactPageState extends State<ContactPage> {
               IconButton(
                 icon: const Icon(Icons.delete),
                 tooltip: "Delete contact",
-                onPressed: () {},
+                onPressed: () {
+                  di<ContactPageManager>().deleteContactCommand.run();
+                  Navigator.of(context).pop();
+                },
               ),
             ],
           ),
@@ -142,6 +145,55 @@ class _ContactPageState extends State<ContactPage> {
           ),
         ),
       ),
+    );
+  }
+
+  void registerUpdateErrorHandler() {
+    registerHandler(
+      select: (ContactPageManager m) => m.updateContactCommand.errors,
+      handler: (context, error, _) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            showCloseIcon: true,
+            content: Text(
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              "Failed to save contact details: $error",
+            ),
+            action: SnackBarAction(
+              label: "Retry",
+              onPressed: () {
+                di<ContactPageManager>().updateContactCommand.run();
+              },
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void registerDeleteErrorHandler() {
+    registerHandler(
+      select: (ContactPageManager m) => m.deleteContactCommand.errors,
+      handler: (context, error, _) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            showCloseIcon: true,
+            content: Text(
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              "Failed to delete contact: $error",
+            ),
+            action: error is StillLinkedMailException
+                ? SnackBarAction(
+                    label: "What mail(s)?",
+                    onPressed: () {
+                      //di<ContactPageManager>().deleteContactCommand.run();
+                      throw UnimplementedError();
+                    },
+                  )
+                : null,
+          ),
+        );
+      },
     );
   }
 
@@ -202,6 +254,7 @@ class _ContactPageState extends State<ContactPage> {
                       name: 'firstName',
                       initialValue: firstName ?? "",
                       autofocus: true,
+                      validator: (_) => _validateName(),
                       onChanged: (value) =>
                           di<ContactPageManager>().firstName.value = value,
                     ),
@@ -231,6 +284,7 @@ class _ContactPageState extends State<ContactPage> {
                       decoration: InputDecoration(labelText: "Last name"),
                       name: 'lastName',
                       initialValue: lastName ?? "",
+                      validator: (_) => _validateName(),
                       onChanged: (value) =>
                           di<ContactPageManager>().lastName.value = value,
                     ),
@@ -294,10 +348,7 @@ class _ContactPageState extends State<ContactPage> {
                     onPressed: isFormOk
                         ? () {
                             di<ContactPageManager>().addAddressCommand.run();
-
-                            WidgetsBinding.instance.addPostFrameCallback((_) {
-                              _newAddressFocusNode.requestFocus();
-                            });
+                            FocusScope.of(context).requestFocus(_newAddressFocusNode);
                           }
                         : null,
                     label: Text("Add address"),
@@ -309,9 +360,7 @@ class _ContactPageState extends State<ContactPage> {
                         di.get<ContactPageManager>().dateOfBirth.value =
                             DateTime.now();
                         di<ContactPageManager>().formModified.value = true;
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          _dateOfBirthFocusNode.requestFocus();
-                        });
+                        FocusScope.of(context).requestFocus(_dateOfBirthFocusNode);
                       },
                       label: Text("Add birthday"),
                       icon: Icon(Icons.add),
@@ -321,9 +370,7 @@ class _ContactPageState extends State<ContactPage> {
                       onPressed: () {
                         di.get<ContactPageManager>().middleName.value = "";
                         di<ContactPageManager>().formModified.value = true;
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          _middleNameFocusNode.requestFocus();
-                        });
+                        FocusScope.of(context).requestFocus(_middleNameFocusNode);
                       },
                       label: Text("Add middle name"),
                       icon: Icon(Icons.add),
