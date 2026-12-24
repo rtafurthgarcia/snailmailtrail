@@ -31,6 +31,8 @@ dependencies:
   app_bar_search: ^2.0.1
   alphabet_scroll_view: ^1.0.0
   text_highlight_codespark: ^2.2.0
+  flutter_contacts: ^2.6.4
+  file_picker: ^13.6.3
 
 dev_dependencies:
   flutter_test:

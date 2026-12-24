@@ -4,7 +4,6 @@ import 'package:snail_mail_trail/data/exceptions.dart';
 import 'package:snail_mail_trail/data/models.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager.dart';
 import 'package:snail_mail_trail/domain/managers/contact_page_manager_impl.dart';
-import 'package:snail_mail_trail/domain/repositories/contacts_repository_impl.dart';
 import 'package:snail_mail_trail/presentation/widgets/address_widget.dart';
 import 'package:watch_it/watch_it.dart';
 
