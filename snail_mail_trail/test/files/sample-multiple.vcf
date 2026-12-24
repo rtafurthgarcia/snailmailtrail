@@ -1,28 +1,266 @@
 BEGIN:VCARD
-VERSION:3.0
-FN:Alice Anderson
-N:Anderson;Alice;;;
-EMAIL;TYPE=INTERNET:alice@example.com
-TEL;TYPE=CELL:+1-555-0101
+VERSION:4.0
+KIND:individual
+FN:Marcus Johnson
+N:Johnson;Marcus;James;;
+NICKNAME:Marc
+GENDER:M
+BDAY:--08-22
+BIRTHPLACE:geo:30.2672,-97.7431
+LANG;PREF=1:en
+LANG;PREF=2:es
+ORG:CloudScale Solutions;Platform Engineering
+TITLE:Chief Technology Officer
+ROLE:Engineering Leadership
+TEL;TYPE=work,voice;PREF=1:+1-512-555-0141
+TEL;TYPE=home,voice:+1-512-555-0142
+TEL;TYPE=cell:+1-512-555-0143
+EMAIL;TYPE=work;PREF=1:marcus.johnson@cloudscale.io
+EMAIL;TYPE=home:marcus.j.home@email.com
+IMPP;PREF=1:xmpp:marcus@jabber.cloudscale.io
+IMPP:skype:marcus.johnson
+URL;TYPE=work:https://www.cloudscale.io/team/marcus
+SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/marcus-johnson
+SOCIALPROFILE;TYPE=twitter:https://twitter.com/marcj_cloud
+ADR;TYPE=work:;;500 Congress Avenue;Austin;TX;78701;USA
+ADR;TYPE=home:;;2212 Barton Hills Drive;Austin;TX;78704;USA
+GEO:geo:30.2672,-97.7431
+TZ:America/Chicago
+CALADRURI:mailto:marcus.johnson@cloudscale.io
+CALURI:https://calendar.cloudscale.io/marcus
+RELATED;TYPE=spouse:urn:uuid:20000000-0000-4000-8000-000000000001
+RELATED;TYPE=child:urn:uuid:30000000-0000-4000-8000-000000000001
+CATEGORIES:Cloud,Engineering,Leadership
+NOTE:Leads platform strategy and cloud-native transformation initiatives.
+PRODID:-//VCF Converter//VCard 4.0//EN
+REV:20241101T110000Z
+UID:urn:uuid:10000000-0000-4000-8000-000000000001
 END:VCARD
 BEGIN:VCARD
-VERSION:3.0
-FN:Bob Brown
-N:Brown;Bob;;;
-EMAIL;TYPE=INTERNET:bob@example.com
-TEL;TYPE=CELL:+1-555-0102
+VERSION:4.0
+KIND:individual
+FN:Priya Sharma
+N:Sharma;Priya;Anjali;;
+NICKNAME:Pri
+GENDER:F
+BDAY:--03-14
+BIRTHPLACE:geo:51.5074,-0.1278
+LANG;PREF=1:en
+LANG;PREF=2:hi
+ORG:NexPay Financial;Product Group
+TITLE:Senior Product Manager
+ROLE:Payments Platform
+TEL;TYPE=work,voice;PREF=1:+44-20-7946-0141
+TEL;TYPE=home,voice:+44-20-7946-0142
+TEL;TYPE=cell:+44-7700-900141
+EMAIL;TYPE=work;PREF=1:priya.sharma@nexpay.com
+EMAIL;TYPE=home:priya.personal@email.com
+IMPP;PREF=1:xmpp:priya@jabber.nexpay.com
+IMPP:skype:priya.sharma
+URL;TYPE=work:https://www.nexpay.com/team/priya
+SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/priya-sharma
+SOCIALPROFILE;TYPE=twitter:https://twitter.com/priyapm
+ADR;TYPE=work:;;25 Old Broad Street;London;;EC2N 1HN;United Kingdom
+ADR;TYPE=home:;;14 Camden Road;London;;NW1 9DP;United Kingdom
+GEO:geo:51.5074,-0.1278
+TZ:Europe/London
+CALADRURI:mailto:priya.sharma@nexpay.com
+CALURI:https://calendar.nexpay.com/priya
+RELATED;TYPE=spouse:urn:uuid:20000000-0000-4000-8000-000000000002
+RELATED;TYPE=child:urn:uuid:30000000-0000-4000-8000-000000000002
+CATEGORIES:FinTech,Product,Payments
+NOTE:Owns the real-time payments roadmap across web and mobile.
+PRODID:-//VCF Converter//VCard 4.0//EN
+REV:20241101T111500Z
+UID:urn:uuid:10000000-0000-4000-8000-000000000002
 END:VCARD
 BEGIN:VCARD
-VERSION:3.0
-FN:Carol Clark
-N:Clark;Carol;;;
-EMAIL;TYPE=INTERNET:carol@example.com
-TEL;TYPE=CELL:+1-555-0103
+VERSION:4.0
+KIND:individual
+FN:Diego Fernández-García
+N:Fernández-García;Diego;Alejandro;;
+NICKNAME:Didi
+GENDER:M
+BDAY:--11-03
+BIRTHPLACE:geo:40.4168,-3.7038
+LANG;PREF=1:es
+LANG;PREF=2:en
+ORG:MovilApps SL;Mobile Engineering
+TITLE:Lead Mobile Developer
+ROLE:iOS Chapter Lead
+TEL;TYPE=work,voice;PREF=1:+34-91-555-0141
+TEL;TYPE=home,voice:+34-91-555-0142
+TEL;TYPE=cell:+34-600-555-143
+EMAIL;TYPE=work;PREF=1:diego.fernandez@movilapps.es
+EMAIL;TYPE=home:diego.fg@email.com
+IMPP;PREF=1:xmpp:diego@jabber.movilapps.es
+IMPP:skype:diego.fernandez
+URL;TYPE=work:https://www.movilapps.es/equipo/diego
+SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/diego-fernandez-garcia
+SOCIALPROFILE;TYPE=twitter:https://twitter.com/diego_movil
+ADR;TYPE=work:;;Calle Gran Vía 28;Madrid;Comunidad de Madrid;28013;Spain
+ADR;TYPE=home:;;Calle de Alcalá 115;Madrid;Comunidad de Madrid;28009;Spain
+GEO:geo:40.4168,-3.7038
+TZ:Europe/Madrid
+CALADRURI:mailto:diego.fernandez@movilapps.es
+CALURI:https://calendar.movilapps.es/diego
+RELATED;TYPE=spouse:urn:uuid:20000000-0000-4000-8000-000000000003
+RELATED;TYPE=child:urn:uuid:30000000-0000-4000-8000-000000000003
+CATEGORIES:Mobile,iOS,Swift,Leadership
+NOTE:Specializes in scalable iOS architectures and offline-first apps.
+PRODID:-//VCF Converter//VCard 4.0//EN
+REV:20241101T113000Z
+UID:urn:uuid:10000000-0000-4000-8000-000000000003
 END:VCARD
 BEGIN:VCARD
-VERSION:3.0
-FN:Dave Davis
-N:Davis;Dave;;;
-EMAIL;TYPE=INTERNET:dave@example.com
-TEL;TYPE=CELL:+1-555-0104
+VERSION:4.0
+KIND:individual
+FN:Yuki Tanaka
+N:Tanaka;Yuki;;;
+NICKNAME:Yuki-chan
+GENDER:F
+BDAY:--07-09
+BIRTHPLACE:geo:35.6762,139.6503
+LANG;PREF=1:ja
+LANG;PREF=2:en
+ORG:Sakura Digital;Design Studio
+TITLE:Senior UX Designer
+ROLE:Design Systems Lead
+TEL;TYPE=work,voice;PREF=1:+81-3-5555-0141
+TEL;TYPE=home,voice:+81-3-5555-0142
+TEL;TYPE=cell:+81-90-5555-1432
+EMAIL;TYPE=work;PREF=1:yuki.tanaka@sakuradigital.jp
+EMAIL;TYPE=home:yuki.t.design@email.com
+IMPP;PREF=1:xmpp:yuki@jabber.sakuradigital.jp
+IMPP:skype:yuki.tanaka
+URL;TYPE=work:https://www.sakuradigital.jp/team/yuki
+SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/yuki-tanaka-ux
+SOCIALPROFILE;TYPE=twitter:https://twitter.com/yukiux
+ADR;TYPE=work:;;2-11-3 Shibuya;Tokyo;Tokyo;150-0002;Japan
+ADR;TYPE=home:;;1-8-5 Setagaya;Tokyo;Tokyo;154-0017;Japan
+GEO:geo:35.6762,139.6503
+TZ:Asia/Tokyo
+CALADRURI:mailto:yuki.tanaka@sakuradigital.jp
+CALURI:https://calendar.sakuradigital.jp/yuki
+RELATED;TYPE=spouse:urn:uuid:20000000-0000-4000-8000-000000000004
+RELATED;TYPE=child:urn:uuid:30000000-0000-4000-8000-000000000004
+CATEGORIES:UX,Design Systems,Research
+NOTE:Leads design systems and accessibility initiatives across products.
+PRODID:-//VCF Converter//VCard 4.0//EN
+REV:20241101T114500Z
+UID:urn:uuid:10000000-0000-4000-8000-000000000004
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+KIND:individual
+FN:Olivier Dubois
+N:Dubois;Olivier;Jean;;
+NICKNAME:Olive
+GENDER:M
+BDAY:--02-17
+BIRTHPLACE:geo:48.8566,2.3522
+LANG;PREF=1:fr
+LANG;PREF=2:en
+ORG:Atlas Cloud;Platform Engineering
+TITLE:DevOps Architect
+ROLE:SRE Practice Lead
+TEL;TYPE=work,voice;PREF=1:+33-1-5555-0141
+TEL;TYPE=home,voice:+33-1-5555-0142
+TEL;TYPE=cell:+33-6-5555-1432
+EMAIL;TYPE=work;PREF=1:olivier.dubois@atlascloud.fr
+EMAIL;TYPE=home:olivier.dubois@email.com
+IMPP;PREF=1:xmpp:olivier@jabber.atlascloud.fr
+IMPP:skype:olivier.dubois
+URL;TYPE=work:https://www.atlascloud.fr/equipe/olivier
+SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/olivier-dubois
+SOCIALPROFILE;TYPE=twitter:https://twitter.com/olivier_ops
+ADR;TYPE=work:;;12 Rue de la Paix;Paris;Île-de-France;75002;France
+ADR;TYPE=home:;;8 Rue des Martyrs;Paris;Île-de-France;75009;France
+GEO:geo:48.8566,2.3522
+TZ:Europe/Paris
+CALADRURI:mailto:olivier.dubois@atlascloud.fr
+CALURI:https://calendar.atlascloud.fr/olivier
+RELATED;TYPE=spouse:urn:uuid:20000000-0000-4000-8000-000000000005
+RELATED;TYPE=child:urn:uuid:30000000-0000-4000-8000-000000000005
+CATEGORIES:DevOps,SRE,Kubernetes,Cloud
+NOTE:Builds resilient CI/CD pipelines and Kubernetes platforms.
+PRODID:-//VCF Converter//VCard 4.0//EN
+REV:20241101T120000Z
+UID:urn:uuid:10000000-0000-4000-8000-000000000005
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+KIND:individual
+FN:Fatima Al-Sayed
+N:Al-Sayed;Fatima;Noor;;
+NICKNAME:Fati
+GENDER:F
+BDAY:--09-25
+BIRTHPLACE:geo:25.2048,55.2708
+LANG;PREF=1:ar
+LANG;PREF=2:en
+ORG:Desert Analytics;Data Science
+TITLE:Lead Data Scientist
+ROLE:ML Engineering
+TEL;TYPE=work,voice;PREF=1:+971-4-555-0141
+TEL;TYPE=home,voice:+971-4-555-0142
+TEL;TYPE=cell:+971-50-555-1432
+EMAIL;TYPE=work;PREF=1:fatima.alsayed@desertanalytics.ae
+EMAIL;TYPE=home:fatima.data@email.com
+IMPP;PREF=1:xmpp:fatima@jabber.desertanalytics.ae
+IMPP:skype:fatima.alsayed
+URL;TYPE=work:https://www.desertanalytics.ae/team/fatima
+SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/fatima-alsayed
+SOCIALPROFILE;TYPE=twitter:https://twitter.com/fatima_ml
+ADR;TYPE=work:;;Sheikh Zayed Road;Dubai;Dubai;;United Arab Emirates
+ADR;TYPE=home:;;Jumeirah Beach Road;Dubai;Dubai;;United Arab Emirates
+GEO:geo:25.2048,55.2708
+TZ:Asia/Dubai
+CALADRURI:mailto:fatima.alsayed@desertanalytics.ae
+CALURI:https://calendar.desertanalytics.ae/fatima
+RELATED;TYPE=spouse:urn:uuid:20000000-0000-4000-8000-000000000006
+RELATED;TYPE=child:urn:uuid:30000000-0000-4000-8000-000000000006
+CATEGORIES:Data Science,ML,AI
+NOTE:Applies machine learning to logistics and supply-chain optimization.
+PRODID:-//VCF Converter//VCard 4.0//EN
+REV:20241101T121500Z
+UID:urn:uuid:10000000-0000-4000-8000-000000000006
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+KIND:individual
+FN:Lucas Meyer
+N:Meyer;Lucas;Karl;;
+NICKNAME:Luke
+GENDER:M
+BDAY:--04-06
+BIRTHPLACE:geo:52.5200,13.4050
+LANG;PREF=1:de
+LANG;PREF=2:en
+ORG:Rhein Software GmbH;Core Services
+TITLE:Backend Engineer
+ROLE:API Platform
+TEL;TYPE=work,voice;PREF=1:+49-30-5555-0141
+TEL;TYPE=home,voice:+49-30-5555-0142
+TEL;TYPE=cell:+49-151-5555-1432
+EMAIL;TYPE=work;PREF=1:lucas.meyer@rheinsoft.de
+EMAIL;TYPE=home:lucas.meyer@email.com
+IMPP;PREF=1:xmpp:lucas@jabber.rheinsoft.de
+IMPP:skype:lucas.meyer
+URL;TYPE=work:https://www.rheinsoft.de/team/lucas
+SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/lucas-meyer-dev
+SOCIALPROFILE;TYPE=twitter:https://twitter.com/lucas_backend
+ADR;TYPE=work:;;Unter den Linden 21;Berlin;Berlin;10117;Germany
+ADR;TYPE=home:;;Warschauer Straße 58;Berlin;Berlin;10243;Germany
+GEO:geo:52.5200,13.4050
+TZ:Europe/Berlin
+CALADRURI:mailto:lucas.meyer@rheinsoft.de
+CALURI:https://calendar.rheinsoft.de/lucas
+RELATED;TYPE=spouse:urn:uuid:20000000-0000-4000-8000-000000000007
+RELATED;TYPE=child:urn:uuid:30000000-0000-4000-8000-000000000007
+CATEGORIES:Backend,Go,APIs
+NOTE:Designs high-throughput REST and gRPC services.
+PRODID:-//VCF Converter//VCard 4.0//EN
+REV:20241101T123000Z
+UID:urn:uuid:10000000-0000-4000-8000-000000000007
 END:VCARD

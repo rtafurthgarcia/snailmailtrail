@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_contacts/flutter_contacts.dart' as f_c;
@@ -7,24 +6,21 @@ import 'package:snail_mail_trail/data/models.dart';
 
 class ImportExportService {
   static Contact _convertImport(f_c.Contact contactToImport) {
-    if (!(Platform.isAndroid || Platform.isIOS || Platform.isMacOS)) {
-      throw UnsupportedError(
-        'Local contacts import is not supported on this platform.',
-      );
-    }
-
     final importedContact = Contact()
       ..firstName = contactToImport.name?.first
       ..lastName = contactToImport.name?.last
       ..middleName = contactToImport.name?.middle
-      ..dateOfBirth = contactToImport.events.firstOrNull == null
+      ..dateOfBirth =
+          contactToImport.events.where((e) => e.year != null).firstOrNull !=
+              null
           ? DateTime(
               contactToImport.events.first.year!,
               contactToImport.events.first.month,
               contactToImport.events.first.day,
             )
-          : null
-      ..addresses.setAll(
+          : null;
+    if (importedContact.addresses.isNotEmpty) {
+      importedContact.addresses.setAll(
         0,
         contactToImport.addresses.map((address) {
           final importedAddress = Address()
@@ -52,11 +48,18 @@ class ImportExportService {
           return importedAddress;
         }),
       );
+    }
 
     return importedContact;
   }
 
   static Future<List<Contact>> importLocalContacts() async {
+    if (!(Platform.isAndroid || Platform.isIOS || Platform.isMacOS)) {
+      throw UnsupportedError(
+        'Local contacts import is not supported on this platform.',
+      );
+    }
+
     // Request permissions
     final status = await f_c.FlutterContacts.permissions.request(
       f_c.PermissionType.read,
@@ -73,10 +76,7 @@ class ImportExportService {
 
   static Future<List<Contact>> importVCFFile(String filePath) async {
     final file = File(filePath);
-    final fileContent = file.openRead()
-      .transform(utf8.decoder)
-      .toString();
-    
+    final fileContent = await file.readAsString();
     List<f_c.Contact> contacts = f_c.FlutterContacts.vCard.import(fileContent);
     return contacts.map(_convertImport).toList();
   }
